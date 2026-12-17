@@ -204,18 +204,30 @@ h2{font-size:24px;line-height:1.1;margin:0 0 4px;font-weight:800}
 .slot .sc{position:absolute;top:-8px;left:-6px;background:var(--jade);color:#fff;font-weight:800;font-size:12px;border-radius:99px;padding:2px 9px}
 
 /* bản đồ */
-:root{--sea:#c9e9f1;--sea2:#8fc6da;--wave:#ffffff;--nb:#dcd5c7;--coast:#e2f4f8;--edge:#a78371;--land:#f7efe2;--landDone:#bfe6d3;--landHere:#ffe3a1;--border:#c9ab9b}
-:root[data-theme=dark]{--sea:#16323c;--sea2:#0b1c22;--wave:#2d5563;--nb:#1f1c1a;--coast:#1d4250;--edge:#80624f;--land:#3a2c26;--landDone:#1f5a4b;--landHere:#6b5420;--border:#5a463d}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--sea:#16323c;--sea2:#0b1c22;--wave:#2d5563;--nb:#1f1c1a;--coast:#1d4250;--edge:#80624f;--land:#3a2c26;--landDone:#1f5a4b;--landHere:#6b5420;--border:#5a463d}}
+:root{--sky:#dcf0f7;--cloud:#ffffff;--slab1:#dcbf9c;--slab2:#c09a73;--slab3:#93704f;--nbslab:#bdb3a2;--sea:#c9e9f1;--sea2:#8fc6da;--wave:#ffffff;--nb:#dcd5c7;--coast:#e2f4f8;--edge:#a78371;--land:#f7efe2;--landDone:#bfe6d3;--landHere:#ffe3a1;--border:#c9ab9b}
+:root[data-theme=dark]{--sky:#0d1c22;--cloud:#2a3b42;--slab1:#5b4538;--slab2:#47352b;--slab3:#33261f;--nbslab:#141211;--sea:#16323c;--sea2:#0b1c22;--wave:#2d5563;--nb:#1f1c1a;--coast:#1d4250;--edge:#80624f;--land:#3a2c26;--landDone:#1f5a4b;--landHere:#6b5420;--border:#5a463d}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--sky:#0d1c22;--cloud:#2a3b42;--slab1:#5b4538;--slab2:#47352b;--slab3:#33261f;--nbslab:#141211;--sea:#16323c;--sea2:#0b1c22;--wave:#2d5563;--nb:#1f1c1a;--coast:#1d4250;--edge:#80624f;--land:#3a2c26;--landDone:#1f5a4b;--landHere:#6b5420;--border:#5a463d}}
 .view.mapv{padding:0;overflow:hidden}
-#map{position:absolute;inset:0;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;display:block}
-#map.drag{cursor:grabbing}
+#mapwrap{position:absolute;inset:0;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;background:var(--sky)}
+#mapwrap.drag{cursor:grabbing}
+#map{position:absolute;left:0;display:block;transform-origin:50% 100%;pointer-events:none}
+#ovl{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+#ovl .pin{pointer-events:auto}#ovl .off{display:none!important}
+.sky{position:absolute;left:0;right:0;top:0;height:30%;pointer-events:none;background:linear-gradient(var(--sky) 0,var(--sky) 22%,color-mix(in srgb,var(--sky) 60%,transparent) 55%,transparent);overflow:hidden}
+.cl{position:absolute;display:block;width:90px;height:26px;border-radius:30px;background:var(--cloud);opacity:.9;animation:cloud 70s linear infinite}
+.cl::before,.cl::after{content:'';position:absolute;background:inherit;border-radius:50%}
+.cl::before{width:44px;height:40px;left:14px;top:-20px}.cl::after{width:34px;height:30px;left:46px;top:-13px}
+.cl.c1{top:30%;left:-20%}.cl.c2{top:14%;left:30%;transform:scale(.7);animation-duration:95s;animation-delay:-40s;opacity:.75}.cl.c3{top:42%;left:70%;transform:scale(1.15);animation-duration:120s;animation-delay:-80s}
+@keyframes cloud{from{translate:-140px 0}to{translate:560px 0}}
+#map .slab{stroke-linejoin:round}#map .s1{fill:var(--slab1)}#map .s2{fill:var(--slab2)}#map .s3{fill:var(--slab3)}
+#map .nbslab{fill:var(--nbslab)}
+#map .vnlight{pointer-events:none}
 #map .nb{fill:var(--nb);stroke:var(--nb);stroke-width:1.5;vector-effect:non-scaling-stroke}
 #map .coast{fill:none;stroke:var(--coast);stroke-width:10;stroke-linejoin:round;vector-effect:non-scaling-stroke}
-#map .vnshade{fill:rgba(80,45,20,.2)}
+#map .vnshade{fill:rgba(30,40,50,.18)}
 #map .vnedge{fill:none;stroke:var(--edge);stroke-width:1.7;stroke-linejoin:round;vector-effect:non-scaling-stroke;pointer-events:none}
 #deco,.mlbl,.compass,#mfx{pointer-events:none}
-#map.far #deco use:not([href='#dWave']):not([href='#dSail']){display:none}
+#mapwrap.far #deco use:not([href='#dWave']):not([href='#dSail']):not([href='#dMt']){display:none}
 .mlbl text{text-anchor:middle;font:800 12px 'Be Vietnam Pro',sans-serif;letter-spacing:4px;fill:var(--mute);opacity:.6}
 .mlbl.sean text{font:italic 600 16px 'Be Vietnam Pro',sans-serif;letter-spacing:2px;fill:#4f88a0;opacity:.8}.mlbl.sean.s text{font-size:12.5px}
 .compass text{font:800 9px 'Be Vietnam Pro',sans-serif;fill:var(--mute)}
@@ -225,15 +237,15 @@ h2{font-size:24px;line-height:1.1;margin:0 0 4px;font-weight:800}
 #map .pv{fill:var(--land);stroke:var(--border);stroke-width:1;vector-effect:non-scaling-stroke;transition:fill .4s}
 #map .pv.done{fill:var(--landDone)}#map .pv.here{fill:var(--landHere)}
 #map .isl circle{fill:var(--land);stroke:var(--border);vector-effect:non-scaling-stroke}
-#map .isl-l text{font:700 12px 'Be Vietnam Pro',sans-serif;fill:var(--mute);text-anchor:middle}
+#ovl .isl-l text{font:700 12px 'Be Vietnam Pro',sans-serif;fill:var(--mute);text-anchor:middle}
 #trail{stroke:var(--red);stroke-opacity:.35;stroke-width:2.5;stroke-dasharray:2 7;stroke-linecap:round;vector-effect:non-scaling-stroke}
 #route{stroke:var(--red);stroke-width:3;stroke-dasharray:6 6;vector-effect:non-scaling-stroke}
 .pin{cursor:pointer}.pin .hit{fill:transparent}
-.pin .o{fill:#fff;stroke:var(--red);stroke-width:3.5}
+.pin .o{fill:url(#pinR);stroke:#6e0f14;stroke-width:.8}.pin .in{fill:#fff}.pin .gl{fill:none;stroke:rgba(255,255,255,.55);stroke-width:1.7;stroke-linecap:round}
 .pin .ck{fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;display:none}
-.pin.done .o{fill:var(--jade);stroke:#fff;stroke-width:2.5}.pin.done .ck{display:block}
+.pin.done .o{fill:url(#pinG);stroke:#063d33}.pin.done .in{display:none}.pin.done .ck{display:block}
 .pin .lb{font:700 12px 'Be Vietnam Pro',sans-serif;text-anchor:middle;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:3.5px;stroke-linejoin:round;display:none;pointer-events:none}
-#map.zoomed .pin .lb{display:block}
+#mapwrap.zoomed .pin .lb{display:block}
 #me{pointer-events:none}
 #me .spr{transform:scale(1.22)}
 #me .pulse{fill:var(--red);animation:mepulse 1.8s ease-out infinite;transform-box:fill-box;transform-origin:center}
@@ -325,6 +337,33 @@ nav button.on{background:var(--red);color:#fff}
 .welcome .opt span{font-size:14px;color:var(--mute)}
 .welcome .opt i{font-style:normal;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;flex:none;color:#fff}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* ===== Giao diện 2.6: kính mờ, nút nổi khối, hoa văn trống đồng ===== */
+:root{--glass:rgba(255,255,255,.62);--glassB:rgba(255,255,255,.7);--glassS:0 12px 30px rgba(60,20,0,.22)}
+:root[data-theme=dark]{--glass:rgba(39,29,26,.72);--glassB:rgba(255,255,255,.09);--glassS:0 12px 30px rgba(0,0,0,.5)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--glass:rgba(39,29,26,.72);--glassB:rgba(255,255,255,.09);--glassS:0 12px 30px rgba(0,0,0,.5)}}
+header{background:linear-gradient(180deg,#d8363c 0%,#b3222a 70%,#9c1b22 100%);box-shadow:0 3px 0 #6e1116,0 10px 24px rgba(90,10,10,.28);overflow:hidden}
+header::before{content:'';position:absolute;right:-56px;top:-78px;width:200px;height:200px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(255,214,120,.32) 0 7px,transparent 8px),repeating-radial-gradient(circle,transparent 0 12px,rgba(255,214,120,.22) 12px 13.5px,transparent 13.5px 20px),conic-gradient(from 0deg,rgba(255,214,120,.18) 0 4deg,transparent 4deg 30deg);background-size:100% 100%,100% 100%,100% 100%;-webkit-mask:radial-gradient(circle,#000 62%,transparent 64%);mask:radial-gradient(circle,#000 62%,transparent 64%)}
+header::after{content:'';position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,transparent,#f4b41a 15%,#ffe39a 50%,#f4b41a 85%,transparent)}
+header>*{position:relative;z-index:1}
+.pill{background:rgba(60,0,0,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 -2px 0 rgba(0,0,0,.18);border:1px solid rgba(255,214,120,.25)}
+.btn.red{background:linear-gradient(180deg,#e2463f,#b51f27);box-shadow:0 4px 0 var(--red2),0 8px 18px rgba(150,20,20,.28),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn.jade{background:linear-gradient(180deg,#169181,#0b5d51);box-shadow:0 4px 0 var(--jade2),0 8px 18px rgba(10,80,70,.25),inset 0 1px 0 rgba(255,255,255,.3)}
+.btn.gold{background:linear-gradient(180deg,#ffd65e,#eba713);box-shadow:0 4px 0 #b47e00,0 8px 18px rgba(180,120,0,.25),inset 0 1px 0 rgba(255,255,255,.55)}
+.btn.ghost{box-shadow:0 3px 0 var(--line),inset 0 1px 0 rgba(255,255,255,.5)}
+.msearch input,.mbtn{background:var(--glass);-webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4);border:1px solid var(--glassB);box-shadow:var(--glassS),inset 0 1px 0 var(--glassB)}
+.mbtn{border-radius:50%;transition:transform .12s}.mbtn:active{transform:scale(.92)}
+.msearch input{border-radius:999px;padding-left:18px}
+.herecard{background:var(--glass);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);border:1px solid var(--glassB);box-shadow:0 16px 36px rgba(40,10,0,.3),inset 0 1px 0 var(--glassB);border-radius:22px}
+.herecard::before{content:'';position:absolute;left:22px;right:22px;top:-1.5px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--red),var(--gold),var(--jade))}
+nav{background:var(--glass);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);border:1px solid var(--glassB);box-shadow:0 14px 32px rgba(40,10,0,.32),inset 0 1px 0 var(--glassB);border-radius:24px}
+nav button{border-radius:18px;transition:background .2s,color .2s,transform .12s}nav button:active{transform:scale(.97)}
+nav button.on{background:linear-gradient(180deg,#e2463f,#b51f27);box-shadow:0 3px 0 var(--red2),inset 0 1px 0 rgba(255,255,255,.35)}
+#toast{background:rgba(42,22,16,.9);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(255,214,120,.35);box-shadow:0 12px 28px rgba(0,0,0,.32);border-radius:16px}
+.sheet{border-top:3px solid transparent;background:linear-gradient(var(--bg),var(--bg)) padding-box,linear-gradient(90deg,var(--red),var(--gold),var(--jade)) border-box;box-shadow:0 -12px 40px rgba(0,0,0,.25)}
+.mode{transition:transform .12s,box-shadow .2s}.mode.on{box-shadow:0 6px 16px rgba(192,38,45,.22),inset 0 0 0 2px var(--red)}
+.mlbl text{paint-order:stroke;stroke:var(--sky);stroke-width:3px;stroke-opacity:.5}
 </style>
 </head>
 <body>
@@ -1997,22 +2036,22 @@ function setSprite(kind, go) {
   s.setAttribute('class', 'spr ' + (go ? 'go' : 'idle') + ' k-' + kind);
 }
 /* hạt bụi / khói / sóng phía sau phương tiện */
-function puff(x, y, cls, r = 3) {
-  const fx = $("#mfx"); if (!fx) return;
-  const k = MAPS.vb.w / mapR().width, g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-  g.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${k.toFixed(4)})`);
+function puff(mx, my, cls, r = 3, ox = 0, oy = 0) {
+  const fx = $('#mfx'); if (!fx) return;
+  const [sx, sy, f] = m2s(mx, my), g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+  g.setAttribute('transform', `translate(${(sx + ox * f * 1.22).toFixed(1)} ${(sy + oy * f).toFixed(1)}) scale(${f.toFixed(3)})`);
   g.innerHTML = cls === 'wake' ? `<ellipse class="fx wake" rx="${r * 2}" ry="${r * .8}"/>` : `<circle class="fx ${cls}" r="${r}"/>`;
   fx.appendChild(g); setTimeout(() => g.remove(), 900);
 }
 /* đồ trang trí bản đồ: núi, rừng dừa, ruộng, sóng, thuyền (kích thước cố định trên màn hình) */
 const DECO_DEFS = `
-  <g id="dMt"><path d="M-13 5L-3-9l4 5 4-6L15 5z" fill="#a9bf8f" stroke="#73905f" stroke-width=".9" stroke-linejoin="round"/><path d="M-3-9l2.9 4.3-1.7-1.1-1.3 1.6-1.4-1.6-1.8 1.1zM5-10l3.4 4.6-1.9-.9-1.5 1.3-1.2-1.4-1.6.8z" fill="#fff"/></g>
-  <g id="dPalm"><path d="M0 6q1-7-1.5-13" stroke="#8a5a2b" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M-1.5-7q-6-3-9 1q5-1 9-1zm0 0q6-3.5 9.5.5q-5-1.2-9.5-.5zm0 0q-3-6-8-6q4 2 8 6zm0 0q3-6 7.5-5.5q-4 1.8-7.5 5.5z" fill="#3f9a4f"/></g>
-  <g id="dRice"><path d="M-12 4l4-8h20l-4 8z" fill="#bfe08a" stroke="#86b257" stroke-width=".8"/><path d="M-8 2l3-6M-3 2l3-6M2 2l3-6M7 2l3-6" stroke="#86b257" stroke-width=".9"/></g>
-  <g id="dWave"><path d="M-10 0q2.5-3 5 0t5 0 5 0 5 0" stroke="var(--wave)" stroke-width="1.6" fill="none" stroke-linecap="round"/></g>
-  <g id="dSail"><path d="M-8 2h16l-3 3.5h-10z" fill="#8a5a2b"/><path d="M0 1v-13l7 11z" fill="#fff6e3" stroke="#c8a77a" stroke-width=".6"/><path d="M-1 1v-10l-5 9z" fill="#f2c94c"/></g>
-  <g id="dKarst"><path d="M-12 4c0-6 2-10 4-10s3 6 3 10M-6 4c0-8 2-13 5-13s4 8 4 13M2 4c0-5 2-8 4-8s4 4 4 8z" fill="#5e9a6a" stroke="#3f7350" stroke-width=".8"/></g>
-  <g id="dTree"><path d="M0 5v-5" stroke="#8a5a2b" stroke-width="1.8"/><circle cy="-4" r="5" fill="#5fae5f"/><circle cx="-3" cy="-1" r="3.4" fill="#4e9d52"/><circle cx="3" cy="-1" r="3.4" fill="#4e9d52"/></g>`;
+  <g id="dMt"><ellipse rx="22" ry="4" fill="#000" opacity=".14"/><path d="M2 0L11-17l12 17z" fill="#93b07a"/><path d="M11-17L23 0h-6z" fill="#6c8c58"/><path d="M-20 0L-5-30L3 0z" fill="#a8c48e"/><path d="M-5-30L10 0H3z" fill="#6f915a"/><path d="M-5-30l4 6.5-2-.9-1.9 1.8-1.8-1.6-2.3 1.1z" fill="#fff"/><path d="M11-17l2.6 4.2-1.5-.6-1.3 1.2-1.2-1.1-1.5.7z" fill="#fff"/></g>
+  <g id="dTree"><ellipse rx="8" ry="2.6" fill="#000" opacity=".15"/><path d="M0 0v-7" stroke="#7a4e25" stroke-width="2.4"/><path d="M0-25L-8-9h16z" fill="#5fb064"/><path d="M0-25L8-9H0z" fill="#3f8c4b"/><path d="M0-31L-6-17h12z" fill="#6cc070"/><path d="M0-31L6-17H0z" fill="#46985a"/></g>
+  <g id="dPalm"><ellipse rx="8" ry="2.6" fill="#000" opacity=".15"/><path d="M0 0q1.6-12-2.2-22" stroke="#8a5a2b" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M-2.2-22q-8-4-12 1q7-1.5 12-1zm0 0q8-4.5 12.5.6q-7-1.6-12.5-.6zm0 0q-4-8-11-8q5.5 2.6 11 8zm0 0q4-8 10-7.4q-5.4 2.4-10 7.4z" fill="#3f9a4f"/><circle cx="-1" cy="-21" r="1.6" fill="#7a4e25"/></g>
+  <g id="dRice"><path d="M-14 3l5-9h23l-5 9z" fill="#b8dc7e"/><path d="M-14 3h23l5-9" fill="none" stroke="#7fae4f" stroke-width="1"/><path d="M-9 1l3.5-6M-3.5 1l3.5-6M2 1l3.5-6M7 1l3.5-6" stroke="#7fae4f" stroke-width="1"/></g>
+  <g id="dWave"><path d="M-10 0q2.5-3 5 0t5 0 5 0 5 0" stroke="var(--wave)" stroke-width="1.8" fill="none" stroke-linecap="round"/></g>
+  <g id="dSail"><ellipse rx="10" ry="2.4" fill="#000" opacity=".12"/><path d="M-9-1h18l-3.5 4h-11z" fill="#8a5a2b"/><path d="M0-2v-17l9 15z" fill="#fff6e3" stroke="#c8a77a" stroke-width=".6"/><path d="M-1-2v-13l-6.5 12z" fill="#f2c94c"/></g>
+  <g id="dKarst"><ellipse rx="15" ry="3.4" fill="#000" opacity=".15"/><path d="M-14 0c0-9 2-16 5-16s4 9 4 16z" fill="#6aa676"/><path d="M-9-16c3 0 4 9 4 16h-3c0-7-.5-13-1-16z" fill="#437a52"/><path d="M-6 0c0-12 2.5-21 6-21s5 11 5 21z" fill="#77b382"/><path d="M0-21c3.5 0 5 11 5 21H1c0-9-.5-17-1-21z" fill="#46805a"/><path d="M4 0c0-6 2-10 4.5-10S13-5 13 0z" fill="#6aa676"/></g>`;
 const DECO = [
   ['dMt', 23.05, 105.05], ['dMt', 22.35, 103.75], ['dMt', 22.25, 103.2], ['dMt', 21.25, 104.05], ['dMt', 21.65, 102.95], ['dMt', 22.75, 106.15], ['dMt', 21.85, 104.55], ['dMt', 20.75, 105.2], ['dMt', 19.25, 104.6], ['dMt', 17.6, 106.05], ['dMt', 16.2, 107.5], ['dMt', 14.75, 107.95], ['dMt', 13.85, 108.25], ['dMt', 12.15, 108.25], ['dMt', 15.3, 108.05], ['dMt', 18.4, 105.4],
   ['dTree', 22.0, 105.75], ['dTree', 21.4, 106.4], ['dTree', 20.2, 104.9], ['dTree', 17.0, 106.6], ['dTree', 12.9, 107.9], ['dTree', 11.7, 107.2], ['dTree', 14.2, 107.6],
@@ -2086,60 +2125,88 @@ function placeOf(id) {
 const here = () => placeOf(S.at);
 
 const MAPS = { vb: { x: 0, y: 0, w: 520 }, ptrs: new Map(), moved: false, start: null, pinch: 0, anim: 0, busy: false };
-const mapR = () => $('#map').getBoundingClientRect();
-function clampVB() {
-  const v = MAPS.vb, r = mapR(); if (!r.width) return;
-  v.w = Math.max(110, Math.min(MAPW * 1.05, v.w));
-  const h = v.w * r.height / r.width, px = v.w * .35, py = h * .35;
-  v.x = Math.max(-px, Math.min(MAPW - v.w + px, v.x)); v.y = Math.max(-py, Math.min(MAPH - h + py, v.y));
+/* Camera nghiêng 2.5D: mặt đất (SVG #map) được nghiêng bằng CSS perspective, quanh mép dưới.
+   Các vật đứng (ghim, núi, nhân vật, chữ) nằm ở lớp #ovl và được chiếu theo cùng công thức. */
+const TILT = { deg: 34, kH: 1.9, kW: 2.4, kP: 1.35, fy: .5 };
+const mapR = () => $('#mapwrap').getBoundingClientRect();
+function geo() {
+  const r = mapR(), W = r.width, H = r.height, HH = H * TILT.kH, P = H * TILT.kP, a = TILT.deg * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);
+  const G = { r, W, H, HH, P, c, s }, Y = TILT.fy * H - H, y = Y * P / (P * c + Y * s);
+  G.eyF = y + HH; G.fF = P / (P - y * s); return G;
 }
+function e2s(G, ex, ey) { const y = ey - G.HH, f = G.P / (G.P - y * G.s); return [G.W / 2 + (ex - G.W / 2) * f, G.H + y * G.c * f, f]; }
+function s2e(G, sx, sy) { const Y = Math.max(-G.H * .82, Math.min(0, sy - G.H)), y = Y * G.P / (G.P * G.c + Y * G.s), f = G.P / (G.P - y * G.s); return [(sx - G.W / 2) / f + G.W / 2, y + G.HH]; }
+function m2s(mx, my, G = geo()) { const v = MAPS.vb, k = G.W / v.w; return e2s(G, (mx - v.x) * k, (my - v.y) * k); }
+function s2m(sx, sy, G = geo()) { const v = MAPS.vb, e = s2e(G, sx, sy), k = v.w / G.W; return [v.x + e[0] * k, v.y + e[1] * k]; }
+function camGet(G = geo()) { const v = MAPS.vb; return { x: v.x + v.w / 2, y: v.y + G.eyF * v.w / G.W, w: v.w / G.fF }; }
+function camSet(x, y, w, G = geo()) { const v = MAPS.vb; v.w = w * G.fF; v.x = x - v.w / 2; v.y = y - G.eyF * v.w / G.W; }
+function clampVB(G = geo()) { if (!G.W) return; const c = camGet(G); camSet(Math.max(-80, Math.min(MAPW + 80, c.x)), Math.max(-40, Math.min(MAPH + 60, c.y)), Math.max(110, Math.min(1800, c.w)), G); }
 function applyVB() {
-  const el = $('#map'); if (!el) return; const r = mapR(); if (!r.width) return;
-  clampVB(); const v = MAPS.vb, h = v.w * r.height / r.width, k = v.w / r.width;
-  el.setAttribute('viewBox', `${v.x.toFixed(1)} ${v.y.toFixed(1)} ${v.w.toFixed(1)} ${h.toFixed(1)}`);
-  el.querySelectorAll('[data-x]').forEach(g => g.setAttribute('transform', `translate(${g.dataset.x} ${g.dataset.y}) scale(${k.toFixed(4)})`));
-  el.classList.toggle('zoomed', k < .75); el.classList.toggle('far', k > 1.5);
+  const el = $('#map'), ov = $('#ovl'), wrap = $('#mapwrap'); if (!el || !ov) return; const G = geo(); if (!G.W) return;
+  clampVB(G); const v = MAPS.vb, k = G.W / v.w;
+  const EW = G.W * TILT.kW, ox = (EW - G.W) / 2;
+  el.setAttribute('viewBox', `${(v.x - ox / k).toFixed(2)} ${v.y.toFixed(2)} ${(v.w * TILT.kW).toFixed(2)} ${(v.w * G.HH / G.W).toFixed(2)}`);
+  const st = el.style; st.width = EW + 'px'; st.left = -ox + 'px'; st.height = G.HH + 'px'; st.top = (G.H - G.HH) + 'px'; st.transform = `perspective(${G.P.toFixed(0)}px) rotateX(${TILT.deg}deg)`;
+  ov.querySelectorAll('[data-x]').forEach(g => {
+    const [sx, sy, f] = e2s(G, (g.dataset.x - v.x) * k, (g.dataset.y - v.y) * k), vis = sy > G.H * .1 && sy < G.H + 90 && sx > -90 && sx < G.W + 90;
+    if (vis) g.setAttribute('transform', `translate(${sx.toFixed(1)} ${sy.toFixed(1)}) scale(${f.toFixed(3)})`);
+    if (g.style.display !== (vis ? '' : 'none')) g.style.display = vis ? '' : 'none';
+  });
+  const kk = v.w / G.W / G.fF; wrap.classList.toggle('zoomed', kk < .75); wrap.classList.toggle('far', kk > 1.5);
 }
 /* dời tâm để điểm cần xem không bị thẻ dưới đáy/bảng thông tin che (frac: phần chiều cao bị che ở dưới) */
-function focusY(y, w, frac = .2) { const r = mapR(); return y + r.height * frac / 2 * (w / r.width); }
-function flyAll() { const r = mapR(), top = 64, bot = 220, band = Math.max(200, r.height - top - bot), k = 1560 / band, w = Math.max(k * r.width, 1200); return fly(600, 770 - (top + band / 2) * (w / r.width) + r.height / 2 * (w / r.width), w, 650); }
-function centerOn(x, y, w) { const r = mapR(); MAPS.vb.w = w; MAPS.vb.x = x - w / 2; MAPS.vb.y = y - w * r.height / r.width / 2; applyVB(); }
+function focusY(y, w, frac = .2) { const r = mapR(); return y + r.height * frac / 2 * (w / r.width) * .8; }
+function flyAll() { return fly(610, 1010, 1150, 650); }
+function centerOn(x, y, w) { camSet(x, y, w); applyVB(); }
 function fly(x, y, w, dur = 600) {
   return new Promise(res => {
-    cancelAnimationFrame(MAPS.anim); const r = mapR(), v = MAPS.vb, h0 = v.w * r.height / r.width;
-    const x0 = v.x + v.w / 2, y0 = v.y + h0 / 2, w0 = v.w, t0 = performance.now();
+    cancelAnimationFrame(MAPS.anim); const c0 = camGet(), x0 = c0.x, y0 = c0.y, w0 = c0.w, t0 = performance.now();
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) dur = 1;
     const step = now => { const k = Math.min(1, (now - t0) / dur), e = k < .5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2; const ww = Math.exp(Math.log(w0) + (Math.log(w) - Math.log(w0)) * e); centerOn(x0 + (x - x0) * e, y0 + (y - y0) * e, ww); if (k < 1) MAPS.anim = requestAnimationFrame(step); else res(); };
     MAPS.anim = requestAnimationFrame(step);
   });
 }
 function zoomAt(cx, cy, f) {
-  const r = mapR(), v = MAPS.vb, px = v.x + (cx - r.left) * v.w / r.width, py = v.y + (cy - r.top) * v.w / r.width;
-  v.w *= f; v.w = Math.max(110, Math.min(MAPW * 1.05, v.w));
-  v.x = px - (cx - r.left) * v.w / r.width; v.y = py - (cy - r.top) * v.w / r.width; applyVB();
+  const G = geo(), v = MAPS.vb, sx = cx - G.r.left, sy = cy - G.r.top, e = s2e(G, sx, sy), m = s2m(sx, sy, G);
+  const nw = Math.max(110 * G.fF, Math.min(1800 * G.fF, v.w * f)); v.w = nw; v.x = m[0] - e[0] * nw / G.W; v.y = m[1] - e[1] * nw / G.W; applyVB();
 }
 function buildMap() {
   const ALLVN = Object.values(VNMAP).join('');
-  const isl = (pts, label, lx, ly) => `<g class="isl">${pts.map(([lng, lat]) => `<circle cx="${MX(lng).toFixed(0)}" cy="${MY(lat).toFixed(0)}" r="4"/>`).join('')}</g><g class="isl-l" data-x="${MX(lx).toFixed(0)}" data-y="${MY(ly).toFixed(0)}"><text>${label}</text></g>`;
+  const isl = pts => `<g class="isl">${pts.map(([lng, lat]) => `<circle cx="${MX(lng).toFixed(0)}" cy="${MY(lat).toFixed(0)}" r="4"/>`).join('')}</g>`;
+  const isll = (label, lx, ly) => `<g class="isl-l" data-x="${MX(lx).toFixed(0)}" data-y="${MY(ly).toFixed(0)}"><text>${label}</text></g>`;
+  const NBALL = Object.values(NBMAP).join('');
   $('#v-home').innerHTML = `
-    <svg id="map" xmlns="http://www.w3.org/2000/svg" role="application" aria-label="Bản đồ Việt Nam với 63 địa danh">
-      <defs><radialGradient id="seaG" gradientUnits="userSpaceOnUse" cx="760" cy="760" r="1400"><stop offset="0" style="stop-color:var(--sea)"/><stop offset="1" style="stop-color:var(--sea2)"/></radialGradient>
-        <pattern id="wavesP" width="70" height="46" patternUnits="userSpaceOnUse"><path d="M6 14q5-4 10 0t10 0M40 36q5-4 10 0t10 0" fill="none" style="stroke:var(--wave)" stroke-width="1.8" stroke-linecap="round" opacity=".5"/></pattern>${DECO_DEFS}</defs>
-      <rect x="-2000" y="-2000" width="${MAPW + 4000}" height="${MAPH + 4000}" fill="url(#seaG)"/><rect x="-2000" y="-2000" width="${MAPW + 4000}" height="${MAPH + 4000}" fill="url(#wavesP)"/>
-      <path class="coast" d="${Object.values(NBMAP).join('')}${ALLVN}"/>
+   <div id="mapwrap">
+    <svg id="map" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs><radialGradient id="seaG" gradientUnits="userSpaceOnUse" cx="760" cy="900" r="1500"><stop offset="0" style="stop-color:var(--sea)"/><stop offset="1" style="stop-color:var(--sea2)"/></radialGradient>
+        <linearGradient id="lightG" gradientUnits="userSpaceOnUse" x1="200" y1="0" x2="1100" y2="1540"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".1"/></linearGradient>
+        <pattern id="wavesP" width="70" height="46" patternUnits="userSpaceOnUse"><path d="M6 14q5-4 10 0t10 0M40 36q5-4 10 0t10 0" fill="none" style="stroke:var(--wave)" stroke-width="1.8" stroke-linecap="round" opacity=".5"/></pattern></defs>
+      <rect x="-3000" y="-3000" width="${MAPW + 6000}" height="${MAPH + 6000}" fill="url(#seaG)"/><rect x="-3000" y="-3000" width="${MAPW + 6000}" height="${MAPH + 6000}" fill="url(#wavesP)"/>
+      <path class="coast" d="${NBALL}${ALLVN}"/>
+      <path class="nbslab" d="${NBALL}" transform="translate(0 4)"/>
       <g id="nb">${Object.values(NBMAP).map(d => `<path class="nb" d="${d}"/>`).join('')}</g>
-      <path class="vnshade" d="${ALLVN}" transform="translate(3 5)"/>
+      <path class="vnshade" d="${ALLVN}" transform="translate(6 16)"/>
+      <path class="slab s3" d="${ALLVN}" transform="translate(0 10)"/><path class="slab s2" d="${ALLVN}" transform="translate(0 6.5)"/><path class="slab s1" d="${ALLVN}" transform="translate(0 3)"/>
       <g id="pvs">${Object.entries(VNMAP).map(([p, d]) => `<path class="pv" data-p="${esc(p)}" d="${d}"/>`).join('')}</g>
+      <path class="vnlight" d="${ALLVN}" fill="url(#lightG)"/>
       <path class="vnedge" d="${ALLVN}"/>
-      ${isl(HOANG_SA, 'QĐ. Hoàng Sa (Việt Nam)', 112.0, 15.25)}${isl(TRUONG_SA, 'QĐ. Trường Sa (Việt Nam)', 112.05, 11.95)}
-      <g id="deco">${DECO.map(([u, lat, lng]) => `<use href="#${u}" data-x="${MX(lng).toFixed(0)}" data-y="${MY(lat).toFixed(0)}"/>`).join('')}</g>
-      ${MAPLBL.map(([t, lat, lng, c]) => `<g class="mlbl ${c}" data-x="${MX(lng).toFixed(0)}" data-y="${MY(lat).toFixed(0)}"><text>${t}</text></g>`).join('')}${COMPASS}
+      ${isl(HOANG_SA)}${isl(TRUONG_SA)}
       <path id="trail" fill="none"/><path id="route" fill="none"/><path id="rdone"/>
-      <g id="pins">${LANDMARKS.map(l => `<g class="pin" data-act="pin" data-id="${l.id}" data-x="${MX(l.lng).toFixed(1)}" data-y="${MY(l.lat).toFixed(1)}"><circle class="hit" r="20"/><ellipse class="psd" cy="4" rx="8.5" ry="3"/><circle class="o" r="9"/><path class="ck" d="M-4 0l3 3 5-6"/><text class="lb" y="24">${esc(l.short)}</text></g>`).join('')}</g>
-      <g id="homeMk" data-x="0" data-y="0" style="display:none"><circle r="13"/><text y="1">🏠</text></g>
+    </svg>
+    <div class="sky"><i class="cl c1"></i><i class="cl c2"></i><i class="cl c3"></i></div>
+    <svg id="ovl" xmlns="http://www.w3.org/2000/svg" role="application" aria-label="Bản đồ Việt Nam với 63 địa danh">
+      <defs>${DECO_DEFS}
+        <linearGradient id="pinR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f25d50"/><stop offset="1" stop-color="#a11a21"/></linearGradient>
+        <linearGradient id="pinG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3fd0aa"/><stop offset="1" stop-color="#0a5a4c"/></linearGradient></defs>
+      <g id="deco">${DECO.map(([u, lat, lng]) => `<use href="#${u}" data-x="${MX(lng).toFixed(0)}" data-y="${MY(lat).toFixed(0)}"/>`).join('')}</g>
+      ${MAPLBL.map(([t, lat, lng, c]) => `<g class="mlbl ${c}" data-x="${MX(lng).toFixed(0)}" data-y="${MY(lat).toFixed(0)}"><text>${t}</text></g>`).join('')}
+      ${isll('QĐ. Hoàng Sa (Việt Nam)', 112.0, 15.25)}${isll('QĐ. Trường Sa (Việt Nam)', 112.05, 11.95)}
+      <g id="pins">${LANDMARKS.map(l => `<g class="pin" data-act="pin" data-id="${l.id}" data-x="${MX(l.lng).toFixed(1)}" data-y="${MY(l.lat).toFixed(1)}"><ellipse class="psd" rx="7.5" ry="2.7"/><circle class="hit" cy="-15" r="19"/><path class="o" d="M0 0C-2.6-7-10.5-11.5-10.5-20a10.5 10.5 0 0 1 21 0C10.5-11.5 2.6-7 0 0z"/><circle class="in" cy="-20" r="4.6"/><path class="ck" d="M-4.4-20l3 3 5.4-6"/><path class="gl" d="M-6.8-23.5a7.4 7.4 0 0 1 4.6-4.6"/><text class="lb" y="14">${esc(l.short)}</text></g>`).join('')}</g>
+      <g id="homeMk" class="off" data-x="0" data-y="0"><ellipse rx="10" ry="3.4" fill="#000" opacity=".2"/><path d="M-9 0v-11l9-8 9 8V0z" fill="#fff3dc" stroke="#b07a45" stroke-width="1.2"/><path d="M-11.5-10L0-21l11.5 11" fill="none" stroke="#c0392b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><rect x="-2.6" y="-7" width="5.2" height="7" fill="#8a5a2b"/></g>
       <g id="mfx"></g>
       <g id="me" data-x="0" data-y="0"><ellipse class="pulse" rx="15" ry="5.5"/><g class="gshd"></g><g class="lift"><g class="hop"><g class="face"><g class="spr idle"></g></g></g></g></g>
     </svg>
+   </div>
     <div class="mapui">
       <div class="msearch"><input type="search" id="q" placeholder="Tìm tỉnh hoặc địa danh…" autocomplete="off" aria-label="Tìm tỉnh hoặc địa danh"><button class="mbtn" data-act="list" aria-label="Danh sách địa danh"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg></button></div>
       <div id="sres"></div>
@@ -2152,7 +2219,7 @@ function buildMap() {
     </div>
     <div class="herecard" id="herecard"></div>`;
   setSprite('idle', false);
-  const el = $('#map');
+  const el = $('#mapwrap');
   el.addEventListener('pointerdown', e => {
     if (MAPS.busy) return; cancelAnimationFrame(MAPS.anim);
     MAPS.ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
@@ -2161,9 +2228,9 @@ function buildMap() {
   });
   addEventListener('pointermove', e => {
     const p = MAPS.ptrs.get(e.pointerId); if (!p) return;
-    const r = mapR(), v = MAPS.vb;
+    const v = MAPS.vb;
     if (MAPS.ptrs.size === 1) {
-      v.x -= (e.clientX - p.x) * v.w / r.width; v.y -= (e.clientY - p.y) * v.w / r.width;
+      const G = geo(), a = s2m(p.x - G.r.left, p.y - G.r.top, G), b = s2m(e.clientX - G.r.left, e.clientY - G.r.top, G); v.x += a[0] - b[0]; v.y += a[1] - b[1];
       if (Math.hypot(e.clientX - MAPS.start.x, e.clientY - MAPS.start.y) > 7) { MAPS.moved = true; el.classList.add('drag'); }
       p.x = e.clientX; p.y = e.clientY; applyVB();
     } else if (MAPS.ptrs.size === 2) {
@@ -2188,7 +2255,7 @@ function renderHome() {
   document.querySelectorAll('#pvs .pv').forEach(p => { p.classList.toggle('done', doneP.has(p.dataset.p)); p.classList.toggle('here', p.dataset.p === at.province); });
   document.querySelectorAll('#pins .pin').forEach(g => { g.classList.toggle('done', !!S.done[g.dataset.id]); g.classList.toggle('here', g.dataset.id === S.at); });
   const me = $('#me'); if (!MAPS.busy) { me.dataset.x = MX(at.lng).toFixed(1); me.dataset.y = MY(at.lat).toFixed(1); }
-  const hm = $('#homeMk'); if (S.home) { hm.style.display = ''; hm.dataset.x = MX(S.home.lng).toFixed(1); hm.dataset.y = MY(S.home.lat).toFixed(1); } else hm.style.display = 'none';
+  const hm = $('#homeMk'); hm.classList.toggle('off', !S.home); if (S.home) { hm.dataset.x = MX(S.home.lng).toFixed(1); hm.dataset.y = MY(S.home.lat).toFixed(1); }
   const pts = (S.log || []).map(placeOf).filter(Boolean);
   $('#trail').setAttribute('d', pts.length > 1 ? pts.slice(1).map((q, i) => { const p = pts[i], lm = (S.logm || [])[(S.logm || []).length - (pts.length - 1 - i)], seg = lm === 'plane' ? bendLine(p, q, .22, 16) : lm === 'boat' ? routeLegs(p, q, { m: 'boat' }).flatMap(l => l.pts) : landPath(p, q); return 'M' + seg.map(c => c[0].toFixed(0) + ' ' + c[1].toFixed(0)).join('L'); }).join('') : '');
   const d = S.done[S.at], nt = nearestTodo();
@@ -2210,7 +2277,7 @@ function updateGo(root, id) {
 }
 function openPin(id, flyTo) {
   const l = byId(id), d = S.done[id], isHere = id === S.at;
-  if (flyTo) { const w = Math.min(MAPS.vb.w, 420); fly(MX(l.lng), focusY(MY(l.lat), w, .6), w, 500); }
+  if (flyTo) { const w = Math.min(camGet().w, 420); fly(MX(l.lng), focusY(MY(l.lat), w, .6), w, 500); }
   $('#sres').innerHTML = ''; $('#q').value = '';
   let act;
   if (isHere) act = `<p class="small" style="margin:0 0 10px">📍 Bạn đang ở đây.</p><button class="btn red big" data-close data-act="detail" data-id="${id}">${IC.cam} Khám phá & chụp ảnh</button>`;
@@ -2322,8 +2389,8 @@ async function travel(id, free, m) {
   const legs = routeLegs(a, b, o, free), P = [].concat(...legs.map(l => l.pts)), r = mapR();
   const ax = P[0][0], bx = P[P.length - 1][0], by = P[P.length - 1][1];
   const xs = P.map(q => q[0]), ys = P.map(q => q[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
-  const span = Math.max((x1 - x0) * 1.35, (y1 - y0) * 1.35 * r.width / (r.height * .8), 200);
-  await fly((x0 + x1) / 2, (y0 + y1) / 2 + span * .03, span, 550);
+  const span = Math.max((x1 - x0) * 1.4, (y1 - y0) * 1.5 * r.width / (r.height * .78), 200);
+  await fly((x0 + x1) / 2, (y0 + y1) / 2 - (y1 - y0) * .14, span * .85, 550);
   /* độ dài tích lũy để đi đều theo quãng đường */
   const L = [0]; for (let i = 1; i < P.length; i++) L.push(L[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]));
   const TOT = L[L.length - 1] || 1, breaks = []; { let n = 0; legs.forEach(l => { n += l.pts.length; breaks.push({ at: L[Math.min(n, P.length) - 1], kind: l.kind }); }); }
@@ -2359,7 +2426,7 @@ async function travel(id, free, m) {
     } else face.setAttribute('transform', left ? 'scale(-1 1)' : '');
     rd.setAttribute('d', poly(P.slice(0, idx).concat([[x, y]])));
     const FX = FXT[kind];
-    if (FX && !reduce && now - lastE > FX[0] && k < .97) { lastE = now; puff(x + (left ? 1 : -1) * FX[2] * kpx, y - (kind === 'boat' ? 0 : 2 + Math.random() * 3) * kpx, FX[1], FX[3]); }
+    if (FX && !reduce && now - lastE > FX[0] && k < .97) { lastE = now; puff(x, y, FX[1], FX[3], (left ? 1 : -1) * FX[2], -(kind === 'boat' ? 0 : 2 + Math.random() * 3)); }
     applyVB(); if (k < 1) requestAnimationFrame(step); else res(); }; requestAnimationFrame(step); });
   setSprite('idle', false); me.classList.remove('moving'); gshd.innerHTML = ''; gshd.removeAttribute('transform'); lift.removeAttribute('transform');
   hopOnce(); $('#route').setAttribute('d', ''); rd.setAttribute('d', '');
@@ -2615,7 +2682,7 @@ document.addEventListener('click', async e => {
   switch (act) {
     case 'tab': SFX.tap(); if (el.dataset.v === 'passport') renderPassport(); else renderHome(); show(el.dataset.v); break;
     case 'detail': SFX.tap(); curId = id; renderDetail(id); show('detail'); break;
-    case 'pin': if (MAPS.moved && el.closest('#map')) break; if (MAPS.busy) break; SFX.tap(); if (curView !== 'home') { renderHome(); show('home'); } openPin(id, el.dataset.fly === '1' || curView !== 'home'); break;
+    case 'pin': if (MAPS.moved && el.closest('#mapwrap')) break; if (MAPS.busy) break; SFX.tap(); if (curView !== 'home') { renderHome(); show('home'); } openPin(id, el.dataset.fly === '1' || curView !== 'home'); break;
     case 'go': travel(id, false, el.dataset.m); break;
     case 'mode': PICK = el.dataset.m; el.parentNode.querySelectorAll('.mode').forEach(b => b.classList.toggle('on', b === el)); updateGo(el.closest('.sheet'), id); SFX.tap(); break;
     case 'gpsstart': locateStart(); break;
@@ -2623,8 +2690,8 @@ document.addEventListener('click', async e => {
     case 'setstart': setStartAt(id); break;
     case 'ride': travel(id, true); break;
     case 'list': SFX.tap(); openList(); break;
-    case 'zin': { const r = mapR(); zoomAt(r.left + r.width / 2, r.top + r.height / 2, 1 / 1.5); break; }
-    case 'zout': { const r = mapR(); zoomAt(r.left + r.width / 2, r.top + r.height / 2, 1.5); break; }
+    case 'zin': { const r = mapR(); zoomAt(r.left + r.width / 2, r.top + r.height * TILT.fy, 1 / 1.5); break; }
+    case 'zout': { const r = mapR(); zoomAt(r.left + r.width / 2, r.top + r.height * TILT.fy, 1.5); break; }
     case 'zall': flyAll(); break;
     case 'zme': { const l = here(); fly(MX(l.lng), focusY(MY(l.lat), 420), 420, 500); break; }
     case 'install': if (INSTALL) { INSTALL.prompt(); try { await INSTALL.userChoice; } catch (err) {} INSTALL = null; renderPassport(); } break;
@@ -2663,7 +2730,7 @@ function start(hotData) {
   load(hotData);
   if (REL && navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
   shownCoins = S.coins; renderHeader(false); renderHome(); renderPassport();
-  requestAnimationFrame(() => { const l = here(); centerOn(MX(l.lng), focusY(MY(l.lat), 520), 520); });
+  requestAnimationFrame(() => { const l = here(); centerOn(MX(l.lng), focusY(MY(l.lat), 400), 400); });
   new ResizeObserver(() => applyVB()).observe($('#v-home'));
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { Object.keys(stampCache).forEach(k => delete stampCache[k]); renderHome(); renderPassport(); });
   if (!S.seen) setTimeout(welcome, 400);
