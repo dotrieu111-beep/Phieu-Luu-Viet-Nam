@@ -1,9 +1,10 @@
 # Săn Ảnh Xuyên Việt (Phiêu Lưu Việt Nam)
 
-Game du lịch trên điện thoại: mỗi địa danh trong 63 tỉnh thành (theo địa giới trước 1/7/2025) có một ảnh mẫu vẽ bằng mã. Người chơi đến tận nơi, xác thực GPS, căn góc chụp khớp ảnh mẫu để nhận xu và tem hộ chiếu. Có Chế độ Test để chơi thử ở nhà.
+Game du lịch ảo xuyên Việt: nhân vật đi trên bản đồ Việt Nam qua 63 địa danh ở 63 tỉnh thành (theo địa giới trước 1/7/2025). Đi đường tốn xu theo quãng đường (xe máy, xe khách, tàu hỏa, máy bay, tàu cao tốc ra đảo). Đến nơi, người chơi kéo và phóng to máy ảnh trong game cho khớp khung ảnh mẫu để nhận xu, sao và tem hộ chiếu. Không cần camera hay GPS.
 
-- Web app cài được lên màn hình chính (PWA), chơi được khi không có mạng.
-- Không tài khoản, không quảng cáo, không thống kê; ảnh và vị trí xử lý ngay trên máy (xem `static/privacy.html`).
+- Web app cài được lên màn hình chính (PWA), chơi được khi không có mạng, trên điện thoại lẫn máy tính.
+- Không tài khoản, không quảng cáo, không thống kê, không xin quyền nào (xem `static/privacy.html`).
+- Mỗi địa danh có cẩm nang khi đi thật: tỉnh/thành hiện nay, mùa nên đi, lưu ý, đường đi trên Google Maps.
 
 ## Cấu trúc
 
@@ -26,7 +27,7 @@ python3 tools/build.py
 cd dist && python3 -m http.server 8000
 ```
 
-Mở http://localhost:8000. Camera và GPS chỉ hoạt động trên HTTPS hoặc `localhost`. Thêm `?debug` vào địa chỉ để bật móc kiểm thử `window.__saxv`.
+Mở http://localhost:8000. Thêm `?debug` vào địa chỉ để bật móc kiểm thử `window.__saxv`.
 
 ## Phát hành lên GitHub Pages
 
@@ -36,11 +37,15 @@ Mở http://localhost:8000. Camera và GPS chỉ hoạt động trên HTTPS ho�
 
 Mỗi lần ra bản mới: sửa `game.html`, tăng `VERSION`, đẩy lên `main`. Service worker tự nhận bản mới và báo người chơi mở lại game.
 
-## Việc cần làm trước khi quảng bá rộng
+## Cách chấm điểm
 
-- Đối chiếu tọa độ 63 địa danh trên bản đồ; hiện là tọa độ gần đúng, bán kính check-in tối thiểu 3 km cộng sai số GPS.
-- Thử trên vài điện thoại thật (Android Chrome, iPhone Safari): quyền camera, GPS, cài lên màn hình chính, chia sẻ bưu thiếp.
+Toàn cảnh mỗi địa danh là tranh vẽ 1200×1600; khung ảnh mẫu là một ô 3:4 chiếm 58–72% toàn cảnh, cố định theo từng địa danh. Điểm = 60% màu sắc (biểu đồ màu HSV toàn ảnh và 4 góc) + 40% bố cục (độ trùng khít giữa khung ngắm và khung mẫu). Đạt từ 70%; 2 sao từ 85%, 3 sao từ 95%. Lệch khung khoảng 10% còn chừng 75 điểm.
+
+## Việc nên làm tiếp
+
+- Thử trên vài điện thoại thật (Android Chrome, iPhone Safari): kéo, chụm hai ngón trên bản đồ và máy ảnh, cài lên màn hình chính, chia sẻ bưu thiếp.
+- Chọn giấy phép cho mã nguồn.
 
 ## Giấy phép
 
-Phông chữ Be Vietnam Pro và Patrick Hand: SIL Open Font License 1.1. Giấy phép cho mã nguồn game: chưa chọn.
+Phông chữ Be Vietnam Pro và Patrick Hand: SIL Open Font License 1.1. Đường biên tỉnh: Natural Earth (phạm vi công cộng). Giấy phép cho mã nguồn game: chưa chọn.

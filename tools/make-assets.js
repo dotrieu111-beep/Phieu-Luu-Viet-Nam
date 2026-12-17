@@ -37,7 +37,7 @@ const root = path.join(__dirname, '..');
     imgs.forEach((im, i) => { g.save(); g.translate(790 + i * 135, 320 + (i % 2) * 30); g.rotate((i - 1) * .12); g.shadowColor = 'rgba(80,30,10,.25)'; g.shadowBlur = 24; g.fillStyle = '#fff'; g.fillRect(-130, -190, 260, 340); g.shadowBlur = 0; g.drawImage(im, -114, -174, 228, 284); g.restore(); });
     g.fillStyle = '#c0262d'; g.font = "800 76px 'Be Vietnam Pro'"; g.fillText('Săn Ảnh', 70, 230); g.fillText('Xuyên Việt', 70, 316);
     g.fillStyle = '#2a1a14'; g.font = "500 32px 'Be Vietnam Pro'"; g.fillText('63 tỉnh thành · 63 khung hình', 72, 390);
-    g.fillStyle = '#7a665b'; g.font = "36px 'Patrick Hand'"; g.fillText('Đến tận nơi, căn đúng góc,', 72, 450); g.fillText('nhận tem hộ chiếu', 72, 494);
+    g.fillStyle = '#7a665b'; g.font = "36px 'Patrick Hand'"; g.fillText('Du lịch trên bản đồ, căn đúng khung,', 72, 450); g.fillText('nhận tem hộ chiếu', 72, 494);
     return { i192: icon(192), i512: icon(512), m512: icon(512, true), apple: icon(180, true), fav: icon(64), og: og.c.toDataURL('image/png') };
   });
   const w = (f, d) => fs.writeFileSync(path.join(root, 'static', f), Buffer.from(d.split(',')[1], 'base64'));

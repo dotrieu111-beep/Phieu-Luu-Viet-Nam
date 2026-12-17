@@ -15,8 +15,8 @@ VERSION = open(os.path.join(ROOT, 'VERSION')).read().strip()
 SITE_URL = os.environ.get('SITE_URL', '').rstrip('/')
 
 TITLE = 'Săn Ảnh Xuyên Việt'
-DESC = ('Game du lịch trên điện thoại: đến 63 địa danh ở 63 tỉnh thành Việt Nam, '
-        'căn góc chụp khớp ảnh mẫu để nhận xu và tem hộ chiếu. Chơi được ngoại tuyến.')
+DESC = ('Game du lịch ảo xuyên Việt: đi trên bản đồ qua 63 địa danh ở 63 tỉnh thành, '
+        'căn máy ảnh trong game khớp khung ảnh mẫu để nhận xu và tem hộ chiếu. Chơi được ngoại tuyến.')
 
 
 def fail(msg):

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Săn Ảnh Xuyên Việt</title>
-<meta name="claude:search" content="Săn Ảnh Xuyên Việt là game du lịch trên điện thoại: người chơi nhận ảnh mẫu của 63 địa danh ở 63 tỉnh thành Việt Nam, đến nơi hoặc dùng chế độ test, căn góc chụp khớp ảnh mẫu để nhận xu và tem hộ chiếu. Giao diện như sổ tay du lịch kết hợp máy ảnh Polaroid, có ảnh mờ dẫn đường, chấm điểm màu sắc và bố cục ngay trên trình duyệt. Thể loại geo-hunt, photo matching, scavenger hunt.">
+<meta name="claude:search" content="Săn Ảnh Xuyên Việt là game du lịch ảo trên bản đồ Việt Nam: người chơi đi qua 63 địa danh ở 63 tỉnh thành, đến nơi thì căn máy ảnh trong game khớp khung ảnh mẫu để nhận xu và tem hộ chiếu. Giao diện như sổ tay du lịch kết hợp máy ảnh Polaroid, có ảnh mờ dẫn đường, chấm điểm màu sắc và bố cục ngay trên trình duyệt. Thể loại geo-hunt, photo matching, scavenger hunt.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&family=Patrick+Hand&display=swap" rel="stylesheet">
@@ -36,12 +36,6 @@ header{background:var(--red);color:#fff;padding:calc(10px + env(safe-area-inset-
 #coins.bump{animation:bump .5s}
 @keyframes bump{30%{transform:scale(1.35);color:var(--gold)}}
 .sp{flex:1}
-.sw{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;cursor:pointer;user-select:none;min-height:44px;border-radius:10px}
-.sw input{position:absolute;opacity:0;pointer-events:none}
-.sw i{width:42px;height:24px;border-radius:99px;background:rgba(0,0,0,.28);position:relative;transition:background .2s;flex:none}
-.sw i::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .2s}
-.sw input:checked+i{background:var(--gold)}
-.sw input:checked+i::after{transform:translateX(18px)}
 
 /* views */
 main{position:relative;flex:1;overflow:hidden;overflow:clip}
@@ -86,8 +80,6 @@ h2{font-size:24px;line-height:1.1;margin:0 0 4px;font-weight:800}
 .dist{font-weight:700;color:var(--jade)}
 .trip p{margin:4px 0 8px;font-size:14.5px;line-height:1.5}.trip b{color:var(--ink)}
 .trip .btn{margin-top:4px;text-decoration:none}
-.gpsbadge{position:absolute;bottom:-7px;left:50%;transform:translateX(-50%);font-size:10px;font-weight:800;border-radius:99px;padding:1px 7px;white-space:nowrap;background:var(--jade);color:#fff}.gpsbadge.t{background:#b9a99b}
-.nearbar{display:flex;gap:8px;align-items:center;margin-top:8px}.nearbar .fchip{flex:none}.nearbar span{font-size:12.5px;color:var(--mute)}
 .lm .meta{font-size:13px;color:var(--mute);display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
 .chip{display:inline-flex;align-items:center;gap:4px;background:var(--soft);border-radius:99px;padding:2px 9px;font-size:13px;font-weight:700;color:var(--ink)}
 .lm .stamp{position:absolute;right:-10px;top:-14px;width:74px;height:74px;pointer-events:none;transform:rotate(14deg);opacity:.95}
@@ -143,9 +135,6 @@ h2{font-size:24px;line-height:1.1;margin:0 0 4px;font-weight:800}
 .vf .grid.off{display:none}
 .corner{position:absolute;width:26px;height:26px;border:3px solid var(--gold);pointer-events:none}
 .c1{left:10px;top:10px;border-right:0;border-bottom:0}.c2{right:10px;top:10px;border-left:0;border-bottom:0}.c3{left:10px;bottom:10px;border-right:0;border-top:0}.c4{right:10px;bottom:10px;border-left:0;border-top:0}
-.nocam{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;padding:24px;background:linear-gradient(#2a211d,#171210);z-index:3}
-.nocam[hidden]{display:none}
-.nocam p{margin:0;font-size:15px;color:#e8dcd3}
 .flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
 .flash.go{animation:flash .45s}
 @keyframes flash{0%{opacity:.95}100%{opacity:0}}
@@ -155,7 +144,6 @@ h2{font-size:24px;line-height:1.1;margin:0 0 4px;font-weight:800}
 .camctl{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:10px 16px calc(18px + env(safe-area-inset-bottom));gap:10px}
 .side{display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;color:#fff;font-size:12px;font-weight:600;min-height:44px;text-align:center}
 .side span.i{width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.14);display:grid;place-items:center}
-.side.test span.i{background:var(--gold);color:#3a2400}
 .shutter{width:80px;height:80px;border-radius:50%;border:5px solid #fff;background:var(--red);box-shadow:0 0 0 4px rgba(255,255,255,.2);transition:transform .1s}
 .shutter:active{transform:scale(.92)}
 .shutter[disabled]{background:#555}
@@ -215,6 +203,59 @@ h2{font-size:24px;line-height:1.1;margin:0 0 4px;font-weight:800}
 .slot .stamp{position:absolute;width:46px;right:-6px;bottom:16px;transform:rotate(-14deg);pointer-events:none}
 .slot .sc{position:absolute;top:-8px;left:-6px;background:var(--jade);color:#fff;font-weight:800;font-size:12px;border-radius:99px;padding:2px 9px}
 
+/* bản đồ */
+:root{--sea:#bfe3ee;--land:#f7efe2;--landDone:#bfe6d3;--landHere:#ffe3a1;--border:#c9ab9b}
+:root[data-theme=dark]{--sea:#11262d;--land:#3a2c26;--landDone:#1f5a4b;--landHere:#6b5420;--border:#5a463d}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--sea:#11262d;--land:#3a2c26;--landDone:#1f5a4b;--landHere:#6b5420;--border:#5a463d}}
+.view.mapv{padding:0;overflow:hidden}
+#map{position:absolute;inset:0;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;display:block}
+#map.drag{cursor:grabbing}
+#map .sea{fill:var(--sea)}
+#map .pv{fill:var(--land);stroke:var(--border);stroke-width:1;vector-effect:non-scaling-stroke;transition:fill .4s}
+#map .pv.done{fill:var(--landDone)}#map .pv.here{fill:var(--landHere)}
+#map .isl circle{fill:var(--land);stroke:var(--border);vector-effect:non-scaling-stroke}
+#map .isl-l text{font:700 12px 'Be Vietnam Pro',sans-serif;fill:var(--mute);text-anchor:middle}
+#trail{stroke:var(--red);stroke-opacity:.35;stroke-width:2.5;stroke-dasharray:2 7;stroke-linecap:round;vector-effect:non-scaling-stroke}
+#route{stroke:var(--red);stroke-width:3;stroke-dasharray:6 6;vector-effect:non-scaling-stroke}
+.pin{cursor:pointer}.pin .hit{fill:transparent}
+.pin .o{fill:#fff;stroke:var(--red);stroke-width:3.5}
+.pin .ck{fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;display:none}
+.pin.done .o{fill:var(--jade);stroke:#fff;stroke-width:2.5}.pin.done .ck{display:block}
+.pin .lb{font:700 12px 'Be Vietnam Pro',sans-serif;text-anchor:middle;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:3.5px;stroke-linejoin:round;display:none;pointer-events:none}
+#map.zoomed .pin .lb{display:block}
+#me{pointer-events:none}
+#me .body{fill:var(--red);stroke:#fff;stroke-width:3}
+#me .veh{font-size:17px;text-anchor:middle;dominant-baseline:middle}
+#me .pulse{fill:var(--red);opacity:.25;animation:mepulse 1.6s ease-out infinite;transform-box:fill-box;transform-origin:center}
+#me.moving .pulse{display:none}
+@keyframes mepulse{0%{transform:scale(.4);opacity:.5}100%{transform:scale(1.6);opacity:0}}
+.mapui{position:absolute;top:10px;left:10px;right:10px;z-index:3}
+.msearch{display:flex;gap:8px}
+.msearch input{flex:1;font:inherit;font-size:16px;min-height:46px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 14px;box-shadow:var(--shadow)}
+.mbtn{width:46px;height:46px;flex:none;border-radius:13px;border:1px solid var(--line);background:var(--card);color:var(--ink);box-shadow:var(--shadow);display:grid;place-items:center;font-size:22px;font-weight:800;line-height:1}
+#sres{margin-top:6px;background:var(--card);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+#sres:empty{display:none}
+#sres button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:11px 14px;font-size:15px;min-height:44px}
+#sres button span{color:var(--mute);font-size:13px}#sres p{margin:0;padding:12px 14px;color:var(--mute)}
+.mapbtns{position:absolute;right:10px;top:68px;display:flex;flex-direction:column;gap:8px;z-index:2}
+.herecard{position:absolute;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:2;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 24px rgba(40,10,0,.2);padding:10px;display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px;align-items:center}
+.herecard{transition:opacity .3s,transform .3s}.herecard.away{opacity:0;transform:translateY(20px);pointer-events:none}
+.herecard .th{padding:4px 4px 10px;transform:rotate(-3deg);cursor:pointer}
+.herecard h3{margin:0;font-size:16px;line-height:1.2}
+.herecard .pv{font-size:12.5px;color:var(--mute);margin:2px 0 8px}
+.herecard .btn{min-height:40px;font-size:14px;padding:6px 8px;white-space:nowrap}
+.pinsheet{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center;margin-bottom:14px}
+.pinsheet .pol{transform:rotate(-3deg);padding:5px 5px 14px}
+.trip-row{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:12px}
+.trip-row>div{flex:1;font-size:14.5px}.trip-row .veh{font-size:28px}
+.lrow{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:8px 2px;min-height:44px}
+.lrow .pol{padding:3px 3px 8px}.lrow b{display:block;font-size:15px;line-height:1.25}.lrow span{font-size:12.5px;color:var(--mute)}.lrow i{font-style:normal;color:#e0a400;font-weight:800}
+.stars{color:#e0a400;letter-spacing:2px}.stars i{font-style:normal;color:var(--line)}
+.starb{position:absolute;bottom:-8px;left:50%;transform:translateX(-50%);font-size:12px;font-weight:800;border-radius:99px;padding:0 7px;background:var(--gold);color:#5a3a00;white-space:nowrap}
+.camhelp{margin:8px 16px 0;text-align:center;font-size:12.5px;color:#cbbdb3}
+#vfc{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:move}
+.vf{touch-action:none}
+
 /* nav */
 nav{position:absolute;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:6;background:var(--card);border-radius:20px;box-shadow:0 8px 24px rgba(40,10,0,.22);display:grid;grid-template-columns:1fr 1fr;padding:6px;gap:6px;transition:transform .3s,opacity .3s;border:1px solid var(--line)}
 nav.hide{transform:translateY(130%);opacity:0;pointer-events:none}
@@ -244,10 +285,10 @@ nav button.on{background:var(--red);color:#fff}
     <div class="pill" title="Xu"><svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#f4b41a" stroke="#c48a00" stroke-width="2"/><circle cx="12" cy="12" r="6" fill="none" stroke="#c48a00" stroke-width="1.5"/><rect x="10.5" y="10.5" width="3" height="3" fill="#c48a00"/></svg><span id="coins">0</span></div>
     <div class="pill" title="Hộ chiếu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="5" y="2.5" width="14" height="19" rx="2"/><circle cx="12" cy="10" r="3.5"/><path d="M9 17h6"/></svg><span id="pp">0/6 địa danh</span></div>
     <div class="sp"></div>
-    <label class="sw" title="Chế độ Test: bỏ qua GPS, cho tải ảnh từ máy và dùng ảnh mẫu thử nghiệm"><input type="checkbox" id="testSw"><i></i><span>Test</span></label>
+    <div class="pill" title="Quãng đường đã đi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h8a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h8"/></svg><span id="kmv">0 km</span></div>
   </header>
   <main>
-    <section class="view on" id="v-home"></section>
+    <section class="view on mapv" id="v-home"></section>
     <section class="view" id="v-passport"></section>
     <section class="view" id="v-detail"></section>
     <section class="view" id="v-result"></section>
@@ -261,25 +302,24 @@ nav button.on{background:var(--red);color:#fff}
     <div class="camtop">
       <button class="iconbtn" data-act="closecam" aria-label="Đóng máy ảnh"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
       <b id="camTitle">Máy ảnh</b>
-      <button class="iconbtn" data-act="grid" aria-label="Bật tắt lưới"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg></button>
     </div>
     <div class="vfwrap" id="vfwrap">
       <div class="vf" id="vf">
-        <video id="video" playsinline muted autoplay></video>
-        <div class="nocam" id="nocam" hidden></div>
+        <canvas id="vfc"></canvas>
         <img class="ghost" id="ghost" alt="">
         <div class="grid" id="gridov"></div>
         <i class="corner c1"></i><i class="corner c2"></i><i class="corner c3"></i><i class="corner c4"></i>
         <div class="flash" id="flash"></div>
       </div>
     </div>
-    <div class="slider"><label for="opac">Ảnh mờ dẫn đường</label><input type="range" id="opac" min="0" max="80" value="40"><output id="opacV">40%</output></div>
+    <p class="camhelp">Kéo để di chuyển khung · chụm hai ngón, lăn chuột hoặc kéo thanh để phóng to</p>
+    <div class="slider"><label for="zoom">Thu phóng</label><input type="range" id="zoom" min="100" max="238" value="100"><output id="zoomV">1,0×</output></div>
+    <div class="slider"><label for="opac">Ảnh mờ dẫn đường</label><input type="range" id="opac" min="0" max="80" value="30"><output id="opacV">30%</output></div>
     <div class="camctl">
-      <button class="side" data-act="upload"><span class="i"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg></span>Tải ảnh lên</button>
+      <button class="side" data-act="vreset"><span class="i"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></span>Toàn cảnh</button>
       <button class="shutter" id="shutter" data-act="snap" aria-label="Chụp ảnh"></button>
-      <button class="side" id="sideR" data-act="flip"></button>
+      <button class="side" data-act="grid"><span class="i"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg></span>Lưới</button>
     </div>
-    <input type="file" id="file" accept="image/*" hidden>
   </div>
 
   <canvas id="fx"></canvas>
@@ -571,7 +611,7 @@ LANDMARKS.forEach((l, i) => {
   if (l.unlockCost == null) l.unlockCost = Math.round((80 + i * 6) / 10) * 10;
   if (l.rewardCoins == null) l.rewardCoins = Math.round((150 + i * 6) / 10) * 10;
 });
-const HINT_COST = 20, PASS = 70, PASS_GPS = 60, MIN_RADIUS = 3, GPS_TTL = 10 * 60e3, KEY = 'sanAnhXuyenViet.v1', REGION_BONUS = 500;
+const HINT_COST = 20, PASS = 70, START_COINS = 100, KEY = 'sanAnhXuyenViet.v1', REGION_BONUS = 500;
 const REGIONS = ['Miền Bắc', 'Miền Trung', 'Miền Nam'];
 /* ---------- Thông tin thực tế: tỉnh/thành hiện nay (sau sắp xếp 1/7/2025), thời điểm nên đi, mẹo ---------- */
 const NEW_PROVINCE = {
@@ -650,9 +690,6 @@ const PRACTICAL = {
   'mui-ca-mau':['Mùa khô (tháng 12–4), đường thủy thuận lợi.','Từ TP. Cà Mau có thể đi đường bộ hoặc ca nô; mang thuốc chống muỗi khi đi rừng đước.']
 };
 LANDMARKS.forEach(l => { l.newProvince = NEW_PROVINCE[l.province] || l.province; const p = PRACTICAL[l.id] || []; l.bestTime = p[0] || ''; l.tip = p[1] || ''; });
-/* bán kính thực tế: tọa độ trong game là gần đúng nên không nhỏ hơn MIN_RADIUS; cộng thêm sai số GPS (tối đa 1 km) */
-const radiusOf = l => Math.max(l.radiusKm, MIN_RADIUS);
-const passMark = () => S.test ? PASS : PASS_GPS;
 const mapsDir = l => `https://www.google.com/maps/dir/?api=1&destination=${l.lat},${l.lng}`;
 const provLine = l => l.newProvince && l.newProvince !== l.province ? `${esc(l.province)} <span class="nay">nay thuộc ${esc(l.newProvince)}</span>` : esc(l.province);
 
@@ -1644,11 +1681,20 @@ Object.assign(DRAW, {
 /* ---------- Ảnh mẫu: vẽ theo yêu cầu + bộ nhớ đệm (tiết kiệm RAM cho 63 địa danh) ---------- */
 const FULL = new Map(), FEAT = {}, THUMB = {};
 const BLANK = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3 4"><rect width="3" height="4" fill="#e9dfd2"/></svg>');
-function renderTarget(id) {
-  const l = byId(id), cv = mk(W, H), c = cv.getContext('2d');
-  DRAW[l.draw](c);
-  c.globalCompositeOperation = 'multiply'; const v = c.createRadialGradient(W / 2, H / 2, H * .35, W / 2, H / 2, H * .75); v.addColorStop(0, '#fff'); v.addColorStop(1, '#d9c9b3'); c.fillStyle = v; c.fillRect(0, 0, W, H); c.globalCompositeOperation = 'source-over';
-  return cv;
+const WW = 1200, WH = 1600, WORLD = new Map();
+/* toàn cảnh địa danh: tranh vẽ ở độ phân giải gấp đôi; sc=1 dùng cho ảnh thu nhỏ */
+function worldAt(id, sc) { const l = byId(id), cv = mk(W * sc, H * sc), c = cv.getContext('2d'); c.scale(sc, sc); DRAW[l.draw](c); return cv; }
+function world(id) {
+  if (WORLD.has(id)) { const v = WORLD.get(id); WORLD.delete(id); WORLD.set(id, v); return v; }
+  const cv = worldAt(id, 2); WORLD.set(id, cv); while (WORLD.size > 2) WORLD.delete(WORLD.keys().next().value); return cv;
+}
+const hashStr = t => { let h = 2166136261; for (const ch of t) h = Math.imul(h ^ ch.codePointAt(0), 16777619); return h >>> 0; };
+/* khung ảnh mẫu: một ô 3:4 chiếm 58–72% toàn cảnh, vị trí cố định theo từng địa danh */
+function cropOf(id) { const r = rng(hashStr(id)), k = .58 + r() * .14, w = WW * k, h = WH * k; return { x: (WW - w) * (.5 + (r() - .5) * .85), y: (WH - h) * (.5 + (r() - .5) * .85), w, h }; }
+function vignette(c) { c.globalCompositeOperation = 'multiply'; const v = c.createRadialGradient(W / 2, H / 2, H * .35, W / 2, H / 2, H * .75); v.addColorStop(0, '#fff'); v.addColorStop(1, '#d9c9b3'); c.fillStyle = v; c.fillRect(0, 0, W, H); c.globalCompositeOperation = 'source-over'; }
+function renderTarget(id, lo) {
+  const src = lo ? worldAt(id, 1) : world(id), f = (lo ? 1 : 2) / 2, k = cropOf(id), cv = mk(W, H), c = cv.getContext('2d');
+  c.imageSmoothingQuality = 'high'; c.drawImage(src, k.x * f, k.y * f, k.w * f, k.h * f, 0, 0, W, H); vignette(c); return cv;
 }
 function thumbFrom(cv) { const t = mk(180, 240), x = t.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(cv, 0, 0, 180, 240); return t.toDataURL('image/jpeg', .8); }
 function full(id) {
@@ -1658,7 +1704,7 @@ function full(id) {
   while (FULL.size > 4) FULL.delete(FULL.keys().next().value);
   return v;
 }
-function thumb(id) { if (!THUMB[id]) { const cv = renderTarget(id); THUMB[id] = thumbFrom(cv); FEAT[id] = FEAT[id] || features(cv); } return THUMB[id]; }
+function thumb(id) { if (!THUMB[id]) { const cv = renderTarget(id, true); THUMB[id] = thumbFrom(cv); FEAT[id] = FEAT[id] || features(cv); } return THUMB[id]; }
 const featOf = id => FEAT[id] || (full(id), FEAT[id]);
 let pumpT = null;
 function pumpThumbs() {
@@ -1714,11 +1760,16 @@ const inter = (a, b) => { let s = 0; for (let i = 0; i < a.length; i++) s += Mat
 const ham = (a, b) => { let s = 0; for (let i = 0; i < a.length; i++) s += a[i] === b[i] ? 1 : 0; return s / a.length; };
 function ncc(a, b) { const n = a.length; let ma = 0, mb = 0; for (let i = 0; i < n; i++) { ma += a[i]; mb += b[i]; } ma /= n; mb /= n; let sab = 0, saa = 0, sbb = 0; for (let i = 0; i < n; i++) { const x = a[i] - ma, y = b[i] - mb; sab += x * y; saa += x * x; sbb += y * y; } return sab / Math.sqrt(saa * sbb || 1); }
 const clamp01 = v => Math.max(0, Math.min(1, v));
-function scorePhoto(src, id) {
+const CAL = { c0: .8, c1: .99, l0: .75, l1: .98 };
+/* độ trùng khít hai khung (IoU) */
+const iou = (a, b) => { const ix = Math.max(0, Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x)), iy = Math.max(0, Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y)), i = ix * iy; return i / (a.w * a.h + b.w * b.h - i); };
+/* rect: khung ngắm trên toàn cảnh (máy ảnh trong game) — bố cục đo bằng độ trùng khít với khung mẫu */
+function scorePhoto(src, id, rect) {
   const A = features(src), B = featOf(id);
   const colorRaw = .5 * inter(A.hg, B.hg) + .5 * (A.hq.reduce((s, h, i) => s + inter(h, B.hq[i]), 0) / 4);
   const layoutRaw = .3 * ham(A.ah, B.ah) + .3 * ham(A.dh, B.dh) + .4 * (ncc(A.grid, B.grid) + 1) / 2;
-  const color = clamp01(colorRaw / .9), layout = clamp01((layoutRaw - .55) / .35); // hiệu chỉnh trên 63 địa danh: ảnh sai địa danh hiếm khi đạt 70%
+  const color = clamp01((colorRaw - CAL.c0) / (CAL.c1 - CAL.c0));
+  const layout = rect ? clamp01((iou(rect, cropOf(id)) - .5) / .5) : clamp01((layoutRaw - CAL.l0) / (CAL.l1 - CAL.l0)); // lệch khung ~10% còn khoảng 75%
   return { color: Math.round(color * 100), layout: Math.round(layout * 100), total: Math.round((.6 * color + .4 * layout) * 100), colorRaw, layoutRaw };
 }
 
@@ -1743,14 +1794,17 @@ const SFX = {
 /* ============================================================
    5. TRẠNG THÁI & LƯU TRỮ (localStorage)
    ============================================================ */
-const defState = () => ({ coins: 0, unlocked: ['hoan-kiem'], done: {}, hints: {}, badges: {}, test: false, seen: false });
+const defState = () => ({ coins: START_COINS, at: 'hoan-kiem', km: 0, trips: 0, log: ['hoan-kiem'], done: {}, hints: {}, badges: {}, seen: false, v: 3 });
 let S = defState(), lsOK = true;
 function load(hotData) {
   let raw = null;
   try { raw = localStorage.getItem(KEY); } catch (e) { lsOK = false; }
   let d = null; try { d = raw ? JSON.parse(raw) : null; } catch (e) { d = null; }
   if (!d && hotData && hotData.s) d = hotData.s;
+  const old = d && d.v !== 3; // bản cũ (GPS) → lối chơi bản đồ, giữ xu và tem, xem lại hướng dẫn
   S = Object.assign(defState(), d || {});
+  if (!byId(S.at)) S.at = 'hoan-kiem';
+  if (old) { S.v = 3; S.seen = false; delete S.unlocked; delete S.test; if (S.coins < START_COINS) S.coins = START_COINS; }
 }
 function save() {
   try { localStorage.setItem(KEY, JSON.stringify(S)); }
@@ -1759,8 +1813,6 @@ function save() {
     try { const ids = Object.keys(S.done).filter(k => S.done[k].photo); if (ids.length) { delete S.done[ids[0]].photo; localStorage.setItem(KEY, JSON.stringify(S)); } } catch (e2) { lsOK = false; }
   }
 }
-const isUnlocked = id => S.unlocked.includes(id);
-const status = l => S.done[l.id] ? 'done' : isUnlocked(l.id) ? 'open' : 'locked';
 
 /* ============================================================
    6. TIỆN ÍCH UI
@@ -1785,7 +1837,9 @@ function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.ad
 function sheet(html, onMount) {
   const s = document.createElement('div'); s.className = 'scrim'; s.innerHTML = `<div class="sheet" role="dialog"><div class="grab"></div>${html}</div>`;
   $('#app').appendChild(s); requestAnimationFrame(() => s.classList.add('on'));
-  const close = () => { s.classList.remove('on'); setTimeout(() => s.remove(), 300); };
+  const esc = e => { if (e.key === 'Escape' && s === [...document.querySelectorAll('.scrim')].pop()) close(); };
+  const close = () => { removeEventListener('keydown', esc); s.classList.remove('on'); setTimeout(() => s.remove(), 300); };
+  addEventListener('keydown', esc);
   s.addEventListener('click', e => { if (e.target === s || e.target.closest('[data-close]')) close(); });
   onMount && onMount(s, close); return close;
 }
@@ -1804,7 +1858,7 @@ function renderCoins(animate) {
 function renderHeader(animate) {
   renderCoins(animate);
   $('#pp').textContent = `${Object.keys(S.done).length}/${LANDMARKS.length} địa danh`;
-  $('#testSw').checked = !!S.test;
+  $('#kmv').textContent = (S.km || 0).toLocaleString('vi-VN') + ' km';
 }
 
 /* tem hộ chiếu (vẽ canvas) */
@@ -1849,82 +1903,176 @@ function show(v) {
   const el = $('#v-' + v); if (el) el.scrollTop = 0;
 }
 
-/* --- Màn 1: Hành trình --- */
-const F = { region: 'all', st: 'all', q: '', near: false };
-let ME = null; // {lat,lng,acc,t} | false khi lỗi
+/* --- Màn 1: Bản đồ hành trình --- */
 const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
-function renderHome() {
-  const done = Object.keys(S.done).length, pct = done / LANDMARKS.length * 100;
-  const next = LANDMARKS.find(l => status(l) === 'open') || LANDMARKS.find(l => status(l) === 'locked' && S.coins >= l.unlockCost) || LANDMARKS.find(l => status(l) === 'locked');
-  const heroId = next ? next.id : 'hoan-kiem';
-  const cnt = rg => { const ls = LANDMARKS.filter(l => rg === 'all' || l.region === rg); return `${ls.filter(l => S.done[l.id]).length}/${ls.length}`; };
-  const chip = (k, v, label) => `<button class="fchip ${F[k] === v ? 'on' : ''}" data-act="filt" data-k="${k}" data-v="${v}">${label}</button>`;
-  $('#v-home').innerHTML = `
-    <div class="hero">
-      <div>
-        <h1>Săn Ảnh Xuyên Việt</h1>
-        <p class="sub">63 tỉnh thành (theo địa giới cũ), 63 khung hình. Đến đúng nơi, căn đúng góc để nhận xu và tem hộ chiếu.</p>
-        <div class="bar"><b style="width:${pct}%"></b></div>
-        <p class="small" style="margin:6px 0 0">${done === LANDMARKS.length ? 'Bạn đã đi trọn dải đất hình chữ S!' : next ? `Chặng tiếp theo: <b>${esc(next.short)}</b> · ${esc(next.province)}` : ''}</p>
-      </div>
-      <div class="pol">${thImg(heroId, '')}<div class="cap">${esc(byId(heroId).province)}</div></div>
-    </div>
-    <div class="filters">
-      <input type="search" id="q" placeholder="Tìm tỉnh hoặc địa danh…" value="${esc(F.q)}" autocomplete="off" aria-label="Tìm tỉnh hoặc địa danh">
-      <div class="frow">${chip('region', 'all', `Cả nước <i>${cnt('all')}</i>`)}${REGIONS.map(rg => chip('region', rg, `${rg.replace('Miền ', '')} <i>${cnt(rg)}</i>`)).join('')}</div>
-      <div class="frow">${chip('st', 'all', 'Mọi trạng thái')}${chip('st', 'open', 'Đang săn')}${chip('st', 'locked', 'Đang khóa')}${chip('st', 'done', 'Có tem')}</div>
-      <div class="nearbar"><button class="fchip ${F.near ? 'on' : ''}" data-act="near">${IC.pin} Gần tôi nhất</button><span>${F.near && ME ? `Sắp xếp theo khoảng cách từ vị trí của bạn (±${Math.round(ME.acc)} m)` : ME === false ? 'Không lấy được vị trí — kiểm tra quyền định vị.' : 'Tìm địa danh gần nơi bạn đang đứng.'}</span></div>
-    </div>
-    <div id="route"></div>`;
-  $('#q').addEventListener('input', e => { F.q = e.target.value; renderList(); });
-  renderList();
-}
-function renderList() {
-  const q = norm(F.q.trim());
-  const list = LANDMARKS.filter(l => (F.region === 'all' || l.region === F.region) && (F.st === 'all' || status(l) === F.st) && (!q || norm(l.name + ' ' + l.province + ' ' + l.short).includes(q)));
-  let i = 0, html = '';
-  if (F.near && ME) {
-    list.forEach(l => l._d = haversine(ME.lat, ME.lng, l.lat, l.lng)); list.sort((a, b) => a._d - b._d);
-    html = `<div class="rg"><span>Gần bạn nhất</span></div>` + list.map(l => cardHTML(l, i++ % 2 ? 'r' : 'l')).join('');
-  } else Object.keys(AREAS).forEach(area => {
-    const ls = list.filter(l => l.area === area); if (!ls.length) return;
-    html += `<div class="rg"><span>${area}</span></div>` + ls.map(l => cardHTML(l, i++ % 2 ? 'r' : 'l')).join('');
-  });
-  $('#route').innerHTML = list.length ? `<svg class="path" id="pathsvg"></svg>${html}` : `<p class="empty">Không có địa danh nào khớp bộ lọc.<br><button class="btn ghost" data-act="filtreset" style="max-width:220px;margin:12px auto 0">Xóa bộ lọc</button></p>`;
-  requestAnimationFrame(drawRoute); pumpThumbs();
-}
-function cardHTML(l, side) {
-  const st = status(l), d = S.done[l.id];
-  let btn, meta;
-  if (st === 'locked') {
-    const can = S.coins >= l.unlockCost;
-    btn = `<button class="btn ${can ? 'gold' : 'ghost'}" data-act="unlock" data-id="${l.id}">${IC.coin} Mở khóa (${l.unlockCost} Xu)</button>`;
-    meta = `<span class="chip">Thưởng ${l.rewardCoins} Xu</span>`;
-  } else if (st === 'open') {
-    btn = `<button class="btn red" data-act="detail" data-id="${l.id}">${IC.cam} Săn ảnh ngay</button>`;
-    meta = `<span class="chip">${IC.coin} +${l.rewardCoins}</span>`;
-  } else {
-    btn = `<button class="btn ghost" data-act="detail" data-id="${l.id}">Chụp lại</button>`;
-    meta = `<span>Khớp cao nhất</span><span class="best">${d.best}%</span>`;
-  }
-  return `<article class="lm ${side} ${st}" data-act="${st === 'locked' ? 'unlockinfo' : 'detail'}" data-id="${l.id}">
-    <div class="pol th">${thImg(l.id, 'Ảnh mẫu ' + esc(l.name))}${st === 'locked' ? `<div class="lock">${IC.lock}</div>` : ''}</div>
-    <div><h3>${esc(l.name)}</h3><div class="pv">${provLine(l)}${ME ? ` · <span class="dist">${fmtKm(haversine(ME.lat, ME.lng, l.lat, l.lng))}</span>` : ''}</div><div class="meta">${meta}</div>${btn}</div>
-    ${st === 'done' ? `<img class="stamp" src="${stampURL(l.id)}" alt="Tem hộ chiếu">` : ''}
-  </article>`;
-}
-function drawRoute() {
-  const root = $('#route'), svg = $('#pathsvg'); if (!root || !svg) return;
-  const R = root.getBoundingClientRect(), cards = [...root.querySelectorAll('.lm')]; if (!cards.length || !R.width) return;
-  const pts = cards.map(el => { const b = el.getBoundingClientRect(), left = el.classList.contains('l'); const x = left ? (b.right - R.left) + (R.right - b.right) / 2 : (b.left - R.left) / 2; return [x, b.top - R.top + b.height / 2, el.classList.contains('done') ? 'done' : el.classList.contains('open') ? 'open' : 'locked']; });
-  const h = root.scrollHeight; svg.setAttribute('viewBox', `0 0 ${R.width} ${h}`); svg.style.height = h + 'px';
-  let d = `M${pts[0][0]} 0 L${pts[0][0]} ${pts[0][1]}`;
-  for (let k = 1; k < pts.length; k++) { const [x0, y0] = pts[k - 1], [x1, y1] = pts[k], m = (y1 - y0) / 2; d += ` C${x0} ${y0 + m} ${x1} ${y1 - m} ${x1} ${y1}`; }
-  const col = { done: '#0e6b5c', open: '#c0262d', locked: '#b9a99b' };
-  svg.innerHTML = `<path d="${d}" fill="none" stroke="#c0262d" stroke-opacity=".45" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>` +
-    pts.map(([x, y, s]) => `<circle cx="${x}" cy="${y}" r="9" fill="${col[s]}" stroke="#fff" stroke-width="3"/>`).join('');
-}
+const MX = lng => (lng - 102) * 96.13, MY = lat => (23.5 - lat) * 100;
+const MAPW = 1500, MAPH = 1540;
+const VNMAP = {"Kon Tum":"M521 908l3-1l5-11l0-6l3-8l-1-4l-2-3l1-1l-2-4l6-9l-9-7l-2-7l8-2l5 0l1-2l-1-3l4-4l1-6l3-1l0-7l-8-8l0-4l3-1l4 1l4 3l3 7l5 0l7 7l10 0l5 4l7 5l-1 9l7 9l5-3l1-7l9 1l9 9l5 8l12 7l5 17l-12 3l-7-1l-1 1l2 4l-2 5l-7 9l-18 10l-41 14l-6 5l-8 13l-12 9l-3-7l-6-1l-1-8l-3-4l4-12l-1-10l4-8l2-1l1 1z","Đắk Nông":"M518 1125l3 0l3-5l6-4l4-13l1-14l-2-11l29 0l2 4l1 9l3 2l0 3l9 5l-2 6l-2-1l-2 2l0 7l4 4l6 2l8 9l-1 6l-6-1l-4 3l-1-1l-2 5l0 2l3 2l1 3l6 7l-1 9l-7 8l-3-3l-5 1l-2-7l-12 1l-3-2l-1-4l-1 0l-3 1l-1 3l-11 8l-12 5l-5-1l1-5l-4-12l-10-10l-2-29l8-2l7 8z","Đắk Lắk":"M533 1078l-1-8l-5-7l-2-8l2-4l-2-3l10-24l11-7l12-2l14 0l11-4l29 10l4 4l6 18l4 4l14 3l8 12l7 5l21 8l-6 5l-5 1l-2 2l-2 6l0 5l-3 8l-8-2l-8 2l-1 7l1 11l-7 3l-10-3l-9 6l-8 1l-6 3l-2 4l-9-1l-3 2l1-5l-5-6l-4-4l-5-1l-4-4l0-7l2-2l2 1l2-6l-9-5l0-3l-3-2l-1-9l-2-4l-29 0z","Gia Lai":"M535 1024l4-11l0-13l-9-19l-7-9l-1-9l2-5l12-9l8-13l6-5l41-14l18-10l7-9l2-5l-2-4l1-1l7 1l12-3l5 4l2 14l-5 24l0 7l2 7l5 7l1 10l8 16l2 9l0 23l5 20l-1 4l-17 12l-2 3l-1 4l-14-3l-4-4l-4-13l-4-8l-27-10l-7 0l-10 3l-12 0l-12 2l-11 7z","Bình Phước":"M469 1144l9-4l17-18l8-3l2 29l9 8l5 14l-1 5l-6 3l-4 7l0 2l2 6l-18 8l-6 12l-9 9l-16-6l-7 3l0-3l-3-2l-1 3l-4 1l-2-5l0-6l-9-5l-2-4l-4-3l3-1l-2-9l-4-3l-3-7l4-11l-5-11l5 0l3 2l3-2l17 0l2 0l5-8l2-2l10 1z","Tây Ninh":"M424 1184l2-2l3 1l3 10l-11 13l-3 10l0 8l4 7l3 3l0 9l-6 9l-5-4l-2 3l-10 3l-1-1l2-1l-4-9l-4-2l-2 3l-10-12l-8-4l-1-5l-4-2l2-14l-1-11l-2-1l-3-2l-1-4l4-5l9 2l8-13l20 5l5 4l8-1l5 3z","Long An":"M358 1248l3 0l1 2l8 14l3 3l3-1l2-6l8 8l13 4l3 1l-6-19l1-1l7 1l8-3l1-3l2 0l15 10l4 3l1 6l-3 8l1 3l14 8l5-1l3 2l1 8l-1 3l-4 2l-3-2l1 3l-7 5l-2-5l1 5l3 0l-3 3l-12 0l-2-1l0-5l-8-4l-7-7l-13-1l-7 5l-15-3l-38-36l0-2l10-2l9-5z","Đồng Tháp":"M334 1256l5-1l1 3l32 31l9 6l-1 7l-11 13l1 5l-6-3l-7-7l-8-2l-6-4l-5-7l-12-7l-2-10l-7-1l-1-3l-4-4l-2-5l-2-6l5 1l6 4l4-7l5-5l6 2z","An Giang":"M296 1255l2 4l10 2l2 6l7 12l7 1l2 10l12 7l6 8l-4 5l-6 12l-4 1l-5 4l-6-5l-7 8l-34-18l-16-14l9 0l3-1l8-10l13-8l0-4l-5-10l-1-3l2-3l5-4z","Kiên Giang":"M252 1297l10 1l16 14l34 18l10 8l17 18l0 6l-2 5l-13 13l-1 2l3 4l0 5l-9-1l1 8l-3 6l2 5l-5-1l-21-11l-6 0l-8 2l-5-2l3-21l3-11l7 0l3-4l8-5l3 8l0-9l-2-5l-8-9l-4-2l-6 1l-3-2l-6-9l-4-2l-6 1l-5 8l-4 0l-2-12l-4-4l-1 2l0-3l-4-6l3-2l0-3l-6 4l-1 0l0-4l4-1l7-10l5 0zM200 1313l0 12l-5 15l2 3l0 6l-4-2l-5-20l-2-4l-7-5l-2-5l9 0l5-7l2-1l7 8z","Điện Biên":"M63 184l-2-5l-1-12l-3-7l-11-6l-1-4l1-2l-5-4l-4-6l-17-13l-5-5l0-3l-4-7l5-3l5 2l3-9l7-7l5-1l14 2l12 12l5 3l8 5l4 6l1 7l1 2l6 1l3 6l10-1l10 6l3 0l9 4l1 0l-2-3l6-7l4-1l4 2l1 6l4 3l1 6l3 2l5 8l2 25l-2 6l-7 6l-3 7l-7 4l2 7l5 5l0 6l-3 8l2 8l-2 2l-3 0l-6-3l-3 0l0 6l-4 4l-2 15l-8-2l-3-2l-9-17l-7-3l-2-7l-4-3l0-6l-3-2l-5 0l3-4l4-2l1-8l3-6l-6 2l4-7l8-8l-3-16l-10 4l-1-2l-1-10l-1-2l-2 2l0 8l-4 6l-3 2l-6 0z","Sơn La":"M214 261l-3-4l-10-3l-3 0l-5 5l-14 4l-3 2l-4 0l-3 5l0 6l-5 2l1 5l-4 1l-9-7l-9-2l-5-7l-1 0l-6 3l-10-4l-3 0l2-15l4-4l0-6l3 0l6 3l3 0l2-2l-2-8l3-8l0-6l-5-5l0-4l-2-2l1-2l6-3l2-5l9-11l1-6l-3-31l3-5l3-1l3 2l7 16l14 14l7 0l9 3l15 3l6-1l5-4l4 1l2 5l-3 9l-1 6l2 6l3 2l10 6l11-5l9 3l6-1l4 6l5 0l3 8l1 11l4 4l-3 4l0 4l3 6l8 8l9 7l0 2l-1 2l-8 4l-13 0l-2 3l0 7l-3 4l-5 2l-11-7l-3 0l-1-2l-10-4l-4-6l-6-1l-11-12l-5 0z","Thanh Hóa":"M240 299l4-3l7-10l3 0l11 7l5-2l3-4l10 4l12 1l7-1l7 7l9 6l14 7l9 2l26 21l10 4l6 4l7 2l1 4l-11 9l0 5l-2 3l0 6l-2-2l-4 4l6-1l-4 6l-2 0l-4 8l-1 5l0-2l-3 1l0 1l2-2l1 4l0 15l-2-1l-1 3l-1 0l3 8l1 1l-3-1l2 2l0 3l-12-4l-9-8l-5-6l-3-2l-9 0l-7-8l-2 0l-4 4l-1-11l-9-9l-3-8l0-4l4-5l-1-2l-22-9l0-8l2-1l-6-5l1-5l-9-4l-12 2l-4-1l0-6l3-3l0-3l-7-5l-2-3l-15 0l-7-3l0-2l6-4l2-3l5 2z","Nghệ An":"M281 352l4-1l18 8l3 2l-4 6l0 4l3 8l9 9l1 11l4-4l2 0l7 8l9 0l3 2l5 6l9 8l12 4l-3 1l0 2l-3 1l-1 12l-4 3l-2-1l-6 9l2 9l4 4l4 2l-1 2l-3-2l1 2l4 1l3 5l-1 4l1 1l0 6l-6 4l0 2l-1 2l-2 1l-15-3l-9 1l-13-4l-10 1l-6-8l-4 0l-8-3l-6-1l-2-3l-3-1l-7 0l-8-2l-3-2l-4-1l-8-7l-6-7l-8-1l-6-7l-9-5l-5 0l-1-5l-5-3l-10-5l-6 0l-6-3l-2-3l-4-1l10-9l8-2l2-6l3-1l-2-8l-5-4l-2-8l9 3l2 0l2-4l9-2l5 3l2 3l4-3l4-1l3 4l9 5l4 0l3-2l3 1l6-11l13-7l1-6l-6-1l0-3l10-7l1-2l5 0z","Hà Tĩnh":"M303 490l2-2l10-1l13 4l9-1l15 3l2-1l1-2l0-2l2-3l5-2l0-9l2 1l4 16l5 8l3 4l4 0l2 7l13 12l0 2l-2 0l7-1l11 7l7 7l1 2l-3-1l-2 2l3 0l1 4l1-4l3 0l3-3l1 1l0 5l8 11l-16-1l-5 6l-2 0l-13-2l-7-3l-1-3l-3-5l-9-3l-7 1l-12 4l-5 4l-8 1l-4-5l-1-4l-7-7l-1-5l-5-2l-2 1l-2 4l-5-2l-2-3l-1-5l-5 0l-8-7l1-5l-7-6l-1-2l3-13l2-2l2 0z","Quảng Bình":"M378 600l-11-12l-9-5l-8-15l-3-3l-2-4l1-8l8-1l5-4l12-4l7-1l9 3l3 5l1 3l7 3l13 2l2 0l5-6l16 1l1 2l-7 6l-2 0l2 1l-1 2l3 10l2 4l0 1l-11-7l-9 0l14 4l-5 1l0 2l3 2l-2-2l3-1l8 3l13 21l12 13l23 18l-10 6l-8 12l-3 1l-19 0l-5 2l-1-4l-3 3l-4-1l-4-3l-2-5l0-2l-8-11l0-5l-2-2l0-3l-3-1l-3 5l-4-2l-16-13l-8-11z","Quảng Trị":"M451 707l-2-1l-3-7l0-8l-6-2l-4-5l0-29l5-2l16 1l6-2l8-12l10-6l10 7l2 3l-1 4l8 9l-6 6l5 0l0-2l2-2l19 16l-10 13l-18 6l0 4l5 6l-10 10l0 7l-10-1l-2-5l-4-3l-2-4l-2 1l1-9l-2-3l-2 0l-3 5l-5 6l-5-1z","Thừa Thiên Huế":"M494 732l-2-7l-5-4l0-5l10-12l-5-6l-1-3l2-2l17-5l10-13l19 15l3 1l-4 0l-12-6l-3 0l12 7l3-1l4 3l-2 0l-1 2l5-1l-1 3l1 2l4-2l13 14l-4 0l3 8l7 2l4-3l-1-4l1-1l7 4l3-3l5 11l-4-2l0 2l14 2l-6 2l-11-2l-7 0l-6 11l-3 2l-5 1l-7 7l-4-7l-3-1l-6 3l-16 0l0-1l-10 1l-3 0l-5-7l-10-5z","Quảng Nam":"M502 765l8-5l7-2l6-9l-1-5l16 0l6-3l3 1l4 7l9-8l10 1l7-1l1 7l2 3l5 1l9-2l10 1l2 3l8 6l1 2l-2 1l3-1l2 7l3 6l15 22l3 2l3-1l-1 4l-1-2l-3 1l0 3l2 2l5-5l0 4l6 5l-9 2l-18 5l-12 2l-7 11l0 4l4 7l-3 4l-9-1l-1 7l-5 3l-7-9l1-9l-7-5l-5-4l-10 0l-7-7l-5 0l-2-6l-5-4l-9-2l-4 1l-2-1l-1-6l-2 0l-1-3l-4 0l-3 2l-1-1l-5-9l-7-6l-2-7l-7-5l2-8l3-1l2 1z","Hà Giang":"M317 13l1 0l5 8l7 2l4 8l5 3l1 6l-3 1l-2 8l-5 1l-7 9l-6 4l15 10l11 18l-7 1l-15-2l-15-5l-5 12l-6 9l-2 8l-2 2l-5-2l-3 2l-1 7l-8 10l-8-1l-7-8l-4-1l-5 4l-1-10l-11-9l-3-13l0-2l3-1l-5-7l-5-2l-1-2l8-6l10-9l4 3l2-1l5 1l5-2l6-7l4-2l-2-17l6-3l1-4l2-1l4 2l12-8l9-4l5 2l1-2l2-5l6-5z","Cao Bằng":"M340 40l1 4l14 2l6 3l9 11l3-3l8 0l3-5l13 0l7 3l2 7l3 3l6 0l14-4l2-4l9 3l3 5l6-2l6 7l5 0l1 2l-5 4l-6 16l-3 1l-4-4l-3 1l-5 16l1 4l-4 2l-9 0l-12-7l-5 2l-3 2l-3 0l-2-2l0-4l-3-3l0-3l-3-1l-8 1l-10 6l-3-1l-4-3l-5-11l1-9l-5-1l-3 1l-12 12l-11-18l-15-10l6-4l7-9l5-1l2-8l3-1z","Lào Cai":"M225 81l2 0l1 2l5 2l5 6l0 1l-3 1l0 2l3 13l11 9l0 9l1 1l3-3l1 9l-3 2l-5 5l-10-5l-5 2l-2 3l6 13l-2 5l-3 2l-15-6l-4 7l-4-2l-10-2l-6-4l-7 11l4 7l-2 5l-1 2l-7 0l-14-14l-7-16l-3-2l-3 1l3-12l3-4l9-5l4-5l3-7l-5-6l-9 0l-6-3l-1-3l3-5l-1-5l-5-7l0-5l4-7l5-3l19 20l5 3l2 4l4 2l3-2l4-19l6-7l14-3l-1 4l1 4l10 5z","Lai Châu":"M145 92l4-7l6 9l0 4l-3 4l1 3l6 3l9 0l5 6l-3 7l-4 5l-9 5l-4 6l-2 10l-3 5l1 9l-5-8l-3-2l-1-6l-4-3l-3-7l-6 0l-6 7l2 3l-1 0l-9-4l-3 0l-10-6l-10 1l-3-6l-6-1l-1-2l-1-7l-4-6l-8-5l-5-3l-12-12l-14-2l-5 1l6-6l-3-4l4-1l3-7l2-2l2 0l5 2l2 5l2 1l2-3l3 3l8 2l5 4l8 3l7 12l12 5l1-1l0-5l10-5l-1-4l1-3l10-6l7-12l8 5l0 5l4 7l6 4z","Lạng Sơn":"M436 110l1 5l8 4l3 9l-2 3l3 10l-2 9l1 4l7-5l5 3l8 1l5 5l7-2l3 3l0 2l-4 5l2 3l6 1l10 8l4 1l6-1l3 3l3 8l-10 7l-1 1l3 7l-4 5l-11 5l-7-2l-2-6l-8-1l-9-15l-8 5l-8-6l-8 1l-5 6l-5 9l-4 3l-3 1l-5-1l-5-6l-13-4l1-5l8-11l-7-11l-4-2l-2-9l0-15l7-6l6-15l-3-6l-3-9l6-4l14 7l7 0l6-2z","Quảng Ninh":"M513 189l1 1l8-5l3 2l0 3l5 2l2-3l8 0l7-1l5-4l3 0l6 2l2 4l13 11l-6 5l-1-2l1-3l-2-4l-3 0l-1 2l0-2l-3 4l-1-4l-1 1l1 3l-2-2l0 1l-1-2l-3 0l-1 1l3 2l0 3l-2 1l-1 4l-5 1l-3-1l-1 3l-2 0l0 4l-2 0l1 1l-2-1l-2 5l-3-1l-3-5l0 4l1 1l-1 0l-5 0l-5-3l-1 1l3 3l-7 2l-1 3l0 5l3 1l-1 6l-2 2l1 1l-1 1l2 5l-2 1l-13 2l-1 1l2 1l-4 3l1 1l-5 1l-8-3l3-4l5-4l-4 1l-2 2l-1-2l-1 2l-1-2l-1 3l-1-3l-1 0l1 2l-1 0l1 1l-4-2l3 5l-2 2l-5 0l-6-4l-3 0l8 8l-4 0l-2-3l1 3l-2 3l-3-6l-3 1l-3-3l4-2l-2-4l-2-1l1 2l-5-2l-2 1l1 1l-27-5l0-5l6-3l4-5l27 3l13-4l4-13l6-3l6-1l8-4l4-5l-3-7l1-1l10-7zM488 270l-1-1l1 3l-2 0l-2-1l4 6l-2-1l-1 4l0-3l-3 0l2 0l0-2l-2 1l-2-1l1 2l-2-2l-7-7l0-2l3-1l2-3l0 2l4 2l1-2l2 0l1 3l4 1l2 2l-3 0zM465 262l4 6l1 2l-2 1l-2-1l-3-8l0 4l-4-2l1-7l4 1l1 4zM531 259l3-6l0 3l-7 12l-2 1l2-6l-1-1l3-1l2-2zM552 248l5 3l-2 0l0 3l-3 2l2-4l-2-2l0-2zM532 248l2-1l-4 11l-11 2l9-6l1-6l2 1l1-3l0 2zM540 238l1 1l-5 13l-2-1l4-10l2-3zM536 229l3-1l-2 3l-4 3l-2 0l-5 6l-8 5l-2-1l5-14l1 1l2-2l0-7l7 5l1 3l4-1zM559 214l0 1l-10 4l7-5l3 0zM564 211l13-1l-6 3l-1-1l-9 3l1-2l1 1l2-1l-5-1l4-1zM516 267l2 3l-4-1l-1-3l3 1zM517 261l1 2l-2 1l-3-2l4-1zM560 248l3-1l-4 4l1-3z","Sóc Trăng":"M405 1388l8 3l-1 3l-2 3l-2 0l0-3l-5-5l0 1l3 3l-3 0l-6-10l-4-9l12 14zM375 1358l17 17l1 6l10 15l2 7l-4 5l2 2l-1 4l-30 11l-5-13l-3-1l-9 1l-9-4l-2-4l-1-15l10-3l15-8l7-20zM448 1476l-2 0l2 4l-6 1l0 3l-1 1l-3-3l1-3l9-6l0 3z","Tiền Giang":"M454 1323l3 3l-3 1l-3-2l-17-5l7 2l13 1zM444 1306l3-3l2 4l2 0l3-4l2 0l4 8l1 8l-2 3l-28-2l-12-4l-21 4l-12-2l-4 1l-2 2l-10-2l-1-4l11-13l1-7l11 1l7-5l14 1l6 7l8 4l1 5l13 1l3-3z","Bà Rịa – Vũng Tàu":"M497 1304l4 3l-2 0l-2 4l-3 1l-5 6l-1-7l7-3l2-4zM481 1288l2 2l-1 4l1 2l-1 1l-2-4l1-5zM483 1299l1-3l0-7l-2-3l1 1l9-4l2-2l1-4l10-4l3 1l1 6l5 2l11-12l2 0l3 4l7 19l-7 7l-8 3l-9 2l-6 7l-8-3l2-2l-3-5l-4 0l0 1l-3-2l-5 1l0-3l-2 4l-1-4z","TP. Hồ Chí Minh":"M475 1306l3 3l-8 4l-1-6l2-5l-1 1l-1-2l1-1l4-2l2 1l-3 8l2-1zM472 1297l-2 0l-3-3l1-5l-1-2l3 0l4 3l-1 6l-2-4l1 5zM479 1293l3 5l-5 5l0-3l-2-5l0-5l-6-5l-5 2l-5-6l-3 2l3 7l-3 5l0-7l-2-2l-2-1l-5 1l-14-8l-1-3l3-8l-1-6l-4-3l-11-6l5-7l2-7l9-1l6 9l3 1l10 15l7-1l4 0l4 8l0 5l-5-1l-3 2l-4-2l0 6l8 5l5-1l7 6l2 4zM483 1300l-3 2l1-2l2-1l0 1zM469 1304l-6-1l4 4l0 2l-2 0l-6-5l-2-11l2-1l1-2l-3-7l3 1l6 5l1 3l-2 2l3 4l-3 3l3 0l1 3z","Khánh Hòa":"M704 1128l2 2l-2 1l-1-1l-1 1l-3-1l-3-3l3 1l0-2l5 2zM710 1067l-2 1l1 4l4 9l5 3l-2 2l0 7l-1 1l-3-6l2-3l-2-4l-1 2l-2 0l0 3l-3-2l4-5l-3-9l-14 15l0 10l1 1l2-4l-1-1l2 0l-1 7l6 4l-1 4l4 3l1 3l-2-1l-3 4l-10-11l-3 1l1 2l-2-1l3 4l2 0l1 7l3 2l0 2l-2-1l-1 4l-3-2l3 3l0 2l1 3l-2-1l-1 2l2 0l2 5l-2 3l1 6l3 5l3 3l-2 6l3 4l-7-1l0-14l-4-11l-1 2l1 3l0 3l3 4l0 3l-3 6l-4 2l-1 4l1 3l3 1l4-5l-2 4l1 4l-6 0l-5-3l-3-8l-17-5l-6-17l-3-4l-6-2l-1-9l-3-3l-1-7l0-10l1-1l4 0l4-2l8 2l3-8l0-5l3-7l5-1l7-6l5-1l9-8l16-1l4 2zM711 1090l0 4l-8-5l1-2l4 0l3 3z","Cà Mau":"M329 1449l-1 1l-9 19l-6 5l-7 2l-8 11l-23 6l-13-3l-1-1l4-1l8-4l-2-3l1-1l8 1l5-3l-6 2l-5-1l0-2l8-2l-1-6l-10 4l-3-1l-1-4l3-12l2-59l5 2l8-2l6 0l24 12l3 4l-2 4l3 3l-4 6l1 3l3 2l2 10l7 5l1 3z","Bạc Liêu":"M372 1425l-32 12l-9 9l-2 3l-1-3l-7-5l-2-10l-3-2l-1-3l4-6l-3-3l2-4l-3-4l2-2l-2-3l3-6l-1-8l16 1l10-2l1 15l2 4l9 4l9-1l3 1l5 13z","Hậu Giang":"M369 1350l-2-1l2 3l6 6l-7 20l-15 8l-13 4l-14 1l0-5l-3-4l1-2l13-13l2-8l-1-4l-9-9l26-8l14 12z","Vĩnh Long":"M384 1361l-6-7l-9-4l-14-12l2-2l-1-3l2-2l9 5l5 0l3-2l1-5l-3-3l-3-6l13 2l11 3l6 5l2 7l6 5l-4 2l-1 4l-6 3l0 4l-7 2l-6 4z","Trà Vinh":"M408 1342l25 25l3 8l4 1l-1 13l-7 6l-9 1l-14-9l-18-17l-7-9l6-4l7-2l0-4l6-3l1-4l4-2z","Bến Tre":"M425 1318l6 4l23 8l7 4l0 5l-6 6l-3 0l1-3l-2 0l-2 5l1 2l-2 0l-1 4l-4 0l-13-9l-11-16l-3-3l-3-1l5 5l2 5l9 12l22 14l-2 6l1-3l-2-1l0 3l-2 2l-5 1l-8-9l-11-6l-24-26l-18-6l2-2l3-1l10 2l24-4l6 2zM432 1361l5 5l-2 0l-10-10l7 5z","Đồng Nai":"M480 1288l-1 5l-2-4l-7-6l-5 1l-8-5l0-6l4 2l3-2l5 1l1-3l-5-13l-5-6l0-5l4-3l7 3l5-3l2-6l-4-7l0-2l3-7l8-7l3-5l3-8l19-9l7 1l2 5l6 3l-2 4l2 3l6 1l8 4l-3 2l-3 5l-11 25l3 3l7 1l2 2l3 7l0 6l-7 9l-3-4l-2 0l-11 12l-5-2l-1-6l-2-1l-11 4l-2 5l-8 4l-2 0l-1-3l-3-3l0 2l3 2l-2 4z","Bình Thuận":"M664 1218l-7-1l-5 3l-5 12l-7-1l-8 1l-4 3l-3 3l-3 7l-10 3l-2 7l-3 1l-1 3l-2-3l-2-1l-15 3l-4 5l-6 17l-6-2l-6 0l-11 7l-17 8l-7-19l7-9l0-6l-4-8l-7-1l-4-4l8-18l8-14l15 5l25 1l3 2l1 7l1 1l6-7l12-4l7-5l1-2l-2-9l3-4l4-1l12-1l7 2l3-5l5 0l4 2l1 6l4 2l1 5l9 2l4 7zM667 1295l2 1l0 4l-3-1l0-3l1-1z","Ninh Thuận":"M692 1171l4 5l-1 3l-1 0l-8 14l-7-1l-2-6l-2 1l2 3l0 6l-3 0l2 7l-1 10l-2 3l-3 3l-4 0l-2-1l-4-7l-8-1l-2-6l-4-3l-2-6l-8-1l-1-5l0-3l7-9l0-2l-4-6l0-3l4-13l2-19l2-2l7 3l9 21l16 4l3 8l3 2l8 1z","Phú Yên":"M696 980l1 8l5 5l-2 1l1 3l-7-12l-1 2l7 12l3-1l-1 4l4 1l-4 6l-3-2l3-3l-4-3l-2 0l-1 3l1 3l-1 4l5 4l2-1l0 1l0 2l-2 0l1 3l-2-1l-1 1l3 6l1-6l1 1l-1 16l2 5l14 17l-1 5l-3 1l2-2l-1-1l-5 5l-4-2l-14 0l-4 2l-7 7l-5 1l-16-6l-10-5l-10-14l1-4l4-5l10-6l6-6l-5-22l0-13l8 2l7 0l10-5l8-8l7-3z","Bình Định":"M680 883l1 8l-2 3l0 1l1-3l5 11l1 10l5 8l1 5l-1 2l5 9l-2-1l-2-3l-2 0l-1 1l6 6l2 7l1 11l4 4l0 12l-3 0l0-6l-2-7l-3 8l1 0l3 3l-3 4l1 4l-7 3l-10 10l-8 3l-7 0l-8-2l-2-21l-8-14l-1-10l-6-10l-1-11l5-24l-2-14l14-7l23-1l2 1z","Quảng Ngãi":"M650 810l2 7l0-2l4 0l-3-2l2-4l-1-2l2 0l1 6l5 3l0 5l6 4l-2 2l-2 1l2 2l-2-1l-1 6l-3 0l3 1l0 2l1-3l3 17l6 14l-2 0l3 2l7 9l1 6l-2-2l0 2l-2-1l-23 1l-14 7l-5-4l-7-19l-8-3l-7-10l-9-9l3-5l-5-8l6-10l3-3l11-2l18-5l9-2z","Đà Nẵng":"M596 729l-6 6l0 3l6 5l3-2l0 5l-3 4l5-2l1 1l-2-7l1-4l-3-1l2-3l7 3l2-3l1 3l-3 3l-5-1l0 4l2 8l-9-1l-13 2l-4-2l-1-9l-7 1l-7-1l9-13l7 0l11 2l6-1z","Ninh Bình":"M396 347l-3 7l-3-2l-2-2l3-3l-1-3l-7-2l-6-4l-10-4l-26-21l1-2l3 1l10 6l2-2l0-8l4-2l8 2l11 8l2 7l8 3l4-1l5 3l0 9l-3 10z","Nam Định":"M433 320l1 1l1-2l2 2l2 6l-18 2l1 1l-4 2l-9 12l-6 5l1-4l-3 6l-6 3l0-4l5-17l-1-5l-5-3l-5 1l-8-4l-1-11l2-4l3 3l2-1l4-7l11-1l3 2l1 6l4 0l1 2l-1 6l8-3l10 8l5-2z","Thái Bình":"M442 285l3 3l0 3l-11 5l3 1l3-2l-1 3l1 4l-4 2l-2 2l4-2l4 1l-1 7l-1 1l-1-1l-1 0l3 4l0 6l-1 2l-5-5l-3 0l-1 2l-3 1l-10-8l-8 3l1-6l-1-2l-4 0l-1-6l-3-2l-1-6l-3-3l-1-5l-2 0l0-2l3-2l6 0l5-3l16-2l5 12l5-1l3-3l4-1z","Hải Phòng":"M447 248l3 1l-2 0l2 5l7 2l-1 6l-2-2l-2 2l4 3l1 5l-2 1l-1-2l3 6l2 0l3 7l-4-3l-5 2l-5-1l4 3l-3 3l-5 1l-3-3l1 1l-4 1l-2 3l-6 1l-5-12l5-1l6-5l0-2l-4-3l0-3l4-3l1-6l4-1l2-7l4 1z","Hòa Bình":"M369 308l-8-2l-4 2l0 8l-4 2l-8-6l-3-1l-1 2l-5 0l-18-9l-9-6l-6-7l-8 1l-12-1l-10-4l0-7l2-3l13 0l8-4l1-2l0-2l-7-5l-10-10l-3-6l0-4l3-4l3 5l9 4l10 7l18 2l0-6l-2-3l7-1l8 1l4 2l3 6l-3 7l1 3l11 9l5 10l7 4l3 3l5 15z","Tuyên Quang":"M299 180l-2-5l0-6l-9-11l0-5l-1-4l-10-8l-3-8l8-10l1-7l3-2l5 2l2-2l2-8l6-9l5-12l15 5l15 2l7-1l4 7l0 5l-11 17l-1 15l2 7l5 13l-2 8l-1 26l5 7l-11 4l-7 0l-7-1l-8-11l-12-8z","Yên Bái":"M274 133l3 8l10 8l1 4l0 5l9 11l0 6l2 5l-4 2l-12 4l-4 4l-1 8l3 12l-3 3l-6 4l-5 0l-4-6l-6 1l-9-3l-11 5l-10-6l-3-2l-2-6l4-17l-4-4l-7 4l-6 1l-15-3l-9-3l3-6l-4-8l7-11l6 4l10 2l4 2l4-7l15 6l3-2l2-5l-6-13l2-3l5-2l8 5l3 0l4-5l3-2l-1-9l2-1l5 2l6 7l8 1z","Vĩnh Phúc":"M330 222l2-3l-6-10l-5-2l-2-8l7 1l7 0l11-4l16 12l2 4l1 20l-1 8l-9-6l-17-1l-4-4l-2-7z","Phú Thọ":"M319 199l2 8l5 2l6 11l-2 2l-2-3l-6 1l-1 6l-5 5l2 6l-2 8l4 9l0 4l-1 1l-17-3l-10-7l-11-5l-5-8l-1-11l-3-8l6-4l3-3l-3-12l0-5l3-5l5-3l9-3l4-2l12 8l8 11z","Hà Nội":"M364 293l-3-3l-7-4l-5-10l-11-9l-1-3l3-7l-3-6l-7-3l-12 1l-2-3l0-4l2-5l-2-6l5-5l1-6l6-1l4 10l4 4l17 1l9 6l1-8l-1-8l1-10l3-1l4 1l7 3l2 6l-2 6l0 6l2 4l6 6l1 3l-1 3l-9 2l-2 6l3 2l-1 8l4 2l3 7l2 1l-3 3l-5 0l-5 2l-4 0l-4 9z","Bắc Kạn":"M342 155l-5-13l-2-7l1-15l11-17l0-5l-4-7l12-12l3-1l4 0l1 2l-1 7l5 12l6 4l11-6l10-1l3 6l1 5l2 2l3 0l6 16l-6 14l-7 6l-1 10l-7 2l-3 4l-9 6l-7 2l-2 3l-3-5l-1-15l-4-4l-3-1l-6 1l-5 6l-3 1z","Hưng Yên":"M409 280l-5 3l-6 0l-3 2l0 2l-5 1l-3-4l0-5l-4-1l-3-7l-4-2l1-8l-3-2l2-6l11-3l12 0l1 7l-3 8l0 4l12 11z","Bắc Ninh":"M399 250l-14 1l0-6l-6-6l-2-4l0-6l2-4l10 4l17 3l7 5l2 8l-2 5l-7 1l-7-1z","Bắc Giang":"M487 214l-7 5l-1 8l-3 4l-12 3l-7 0l-20-3l-6-4l-6 0l-9 4l-3 6l-7-5l-17-3l-10-4l-2-8l5-8l6-1l3-4l0-4l-3-12l1-1l9 1l2 2l0 8l13 4l5 6l5 1l3-1l4-3l5-9l5-6l8-1l8 6l8-5l9 15l8 1l2 6l4 2z","Thái Nguyên":"M344 196l-4-4l-2-6l2-23l2-8l3-1l4-5l5-2l3 0l6 5l1 14l2 6l3-3l6-2l10-6l3-4l7-2l3 14l4 2l7 11l-8 11l-3-5l-10-1l3 13l0 4l-3 4l-6 1l-5 8l-7-3l-4-1l-3 1l-3-6l-16-12z","Hải Dương":"M425 278l-16 2l-11-10l-2-3l4-10l-1-7l7 1l7-1l2-5l-2-8l3-6l6-3l7-1l8 4l-4 5l-6 3l0 5l13 2l3 1l-1 6l-5 2l-1 6l-4 5l4 4l0 2l-6 5l-5 1z","Hà Nam":"M380 316l-11-8l-5-15l4-9l12-1l6-4l2 1l-1 4l3 4l7-1l0 4l4 4l1 6l-11 1l-5 7l-4-2l-2 4l0 5z","Bình Dương":"M441 1247l-7-11l-8 2l-8-15l0-11l11-17l4 3l2 4l9 5l0 6l2 5l4-1l1-3l3 2l0 3l7-3l16 6l-3 8l4 8l-2 6l-5 3l-7-3l-4 3l0 5l5 6l0 3l-12 1l-9-15l-3 0z","Lâm Đồng":"M646 1132l-3 4l-1 17l-4 13l0 3l4 6l0 2l-7 9l1 8l-2 4l-1 1l-7-2l-12 1l-4 1l-3 3l0 3l2 8l-8 6l-12 4l-5 6l-2 0l0-6l-4-3l-28-2l-19-8l-6-1l-2-3l2-4l-6-3l-2-5l-7-1l-2-7l4-8l6-3l5 1l12-5l5-4l8-8l3 0l1 4l3 2l12-1l2 7l5-1l3 3l2-2l5-6l2-7l-7-9l-1-4l-3-1l2-7l1 1l4-3l6 1l3-3l9 1l2-4l6-3l8-1l7-5l3-1l9 3l9-3l2 12z","Cần Thơ":"M329 1346l-9-10l-8-6l7-8l6 5l5-4l4-1l6-12l4-5l5 3l8 2l7 7l6 3l3 6l3 3l0 4l-4 3l-7-1l-7-4l-2 2l1 3l-2 2l-26 8z"};
+const HOANG_SA = [[111.6, 16.5], [112.3, 16.05], [111.25, 16.45], [112.7, 16.65], [111.9, 16.2], [112.1, 16.9], [111.5, 15.8]];
+const TRUONG_SA = [[114.3, 10.4], [112.9, 9.6], [114.1, 11.1], [115.5, 10.8], [113.8, 8.9], [112.2, 8.65], [114.7, 9.9], [116, 9.4], [111.9, 10.4], [113.3, 10.0]];
+const ISLANDS = { 'ly-son': 1, 'phu-quoc': 1 };
+const MODES = {
+  moto: { n: 'Xe máy', e: '🛵', v: 35, c: .08, x: 0 },
+  bus: { n: 'Xe khách', e: '🚌', v: 50, c: .09, x: 0 },
+  train: { n: 'Tàu hỏa', e: '🚆', v: 55, c: .1, x: 0 },
+  plane: { n: 'Máy bay', e: '✈️', v: 650, c: .11, x: 2.5 },
+  boat: { n: 'Tàu cao tốc', e: '⛴️', v: 30, c: .12, x: .5 }
+};
+const kmTo = (a, b) => haversine(a.lat, a.lng, b.lat, b.lng);
+function modeOf(a, b, km) { if (ISLANDS[a.id] || ISLANDS[b.id]) return km < 300 ? 'boat' : 'plane'; return km <= 120 ? 'moto' : km <= 450 ? 'bus' : km <= 900 ? 'train' : 'plane'; }
+const tripCost = (km, m) => Math.max(10, Math.round((10 + km * MODES[m].c) / 5) * 5);
+const fmtDur = h => { const m = Math.max(10, Math.round(h * 6) * 10); return m < 60 ? m + ' phút' : Math.floor(m / 60) + ' giờ' + (m % 60 ? ' ' + m % 60 + ' phút' : ''); };
+function tripOf(id) { const a = byId(S.at), b = byId(id), km = kmTo(a, b), m = modeOf(a, b, km); return { km, m, cost: tripCost(km, m), h: km / MODES[m].v + MODES[m].x }; }
+const todo = () => LANDMARKS.filter(l => !S.done[l.id] && l.id !== S.at);
+function nearestTodo() { let best = null, bk = 1e9; todo().forEach(l => { const k = kmTo(byId(S.at), l); if (k < bk) { bk = k; best = l; } }); return best; }
+/* hết xu mà không đủ tiền đi bất cứ nơi nào chưa chụp: cho đi nhờ xe miễn phí tới điểm gần nhất */
+const stuck = () => !S.done[S.at] ? false : todo().every(l => tripOf(l.id).cost > S.coins);
 
+const MAPS = { vb: { x: 0, y: 0, w: 520 }, ptrs: new Map(), moved: false, start: null, pinch: 0, anim: 0, busy: false };
+const mapR = () => $('#map').getBoundingClientRect();
+function clampVB() {
+  const v = MAPS.vb, r = mapR(); if (!r.width) return;
+  v.w = Math.max(110, Math.min(MAPW * 1.05, v.w));
+  const h = v.w * r.height / r.width, px = v.w * .35, py = h * .35;
+  v.x = Math.max(-px, Math.min(MAPW - v.w + px, v.x)); v.y = Math.max(-py, Math.min(MAPH - h + py, v.y));
+}
+function applyVB() {
+  const el = $('#map'); if (!el) return; const r = mapR(); if (!r.width) return;
+  clampVB(); const v = MAPS.vb, h = v.w * r.height / r.width, k = v.w / r.width;
+  el.setAttribute('viewBox', `${v.x.toFixed(1)} ${v.y.toFixed(1)} ${v.w.toFixed(1)} ${h.toFixed(1)}`);
+  el.querySelectorAll('[data-x]').forEach(g => g.setAttribute('transform', `translate(${g.dataset.x} ${g.dataset.y}) scale(${k.toFixed(4)})`));
+  el.classList.toggle('zoomed', k < .75);
+}
+/* dời tâm để điểm cần xem không bị thẻ dưới đáy/bảng thông tin che (frac: phần chiều cao bị che ở dưới) */
+function focusY(y, w, frac = .2) { const r = mapR(); return y + r.height * frac / 2 * (w / r.width); }
+function flyAll() { const r = mapR(), top = 64, bot = 220, band = Math.max(200, r.height - top - bot), k = 1560 / band, w = Math.max(k * r.width, 1200); return fly(600, 770 - (top + band / 2) * (w / r.width) + r.height / 2 * (w / r.width), w, 650); }
+function centerOn(x, y, w) { const r = mapR(); MAPS.vb.w = w; MAPS.vb.x = x - w / 2; MAPS.vb.y = y - w * r.height / r.width / 2; applyVB(); }
+function fly(x, y, w, dur = 600) {
+  return new Promise(res => {
+    cancelAnimationFrame(MAPS.anim); const r = mapR(), v = MAPS.vb, h0 = v.w * r.height / r.width;
+    const x0 = v.x + v.w / 2, y0 = v.y + h0 / 2, w0 = v.w, t0 = performance.now();
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) dur = 1;
+    const step = now => { const k = Math.min(1, (now - t0) / dur), e = k < .5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2; const ww = Math.exp(Math.log(w0) + (Math.log(w) - Math.log(w0)) * e); centerOn(x0 + (x - x0) * e, y0 + (y - y0) * e, ww); if (k < 1) MAPS.anim = requestAnimationFrame(step); else res(); };
+    MAPS.anim = requestAnimationFrame(step);
+  });
+}
+function zoomAt(cx, cy, f) {
+  const r = mapR(), v = MAPS.vb, px = v.x + (cx - r.left) * v.w / r.width, py = v.y + (cy - r.top) * v.w / r.width;
+  v.w *= f; v.w = Math.max(110, Math.min(MAPW * 1.05, v.w));
+  v.x = px - (cx - r.left) * v.w / r.width; v.y = py - (cy - r.top) * v.w / r.width; applyVB();
+}
+function buildMap() {
+  const isl = (pts, label, lx, ly) => `<g class="isl">${pts.map(([lng, lat]) => `<circle cx="${MX(lng).toFixed(0)}" cy="${MY(lat).toFixed(0)}" r="4"/>`).join('')}</g><g class="isl-l" data-x="${MX(lx).toFixed(0)}" data-y="${MY(ly).toFixed(0)}"><text>${label}</text></g>`;
+  $('#v-home').innerHTML = `
+    <svg id="map" xmlns="http://www.w3.org/2000/svg" role="application" aria-label="Bản đồ Việt Nam với 63 địa danh">
+      <rect x="-2000" y="-2000" width="${MAPW + 4000}" height="${MAPH + 4000}" class="sea"/>
+      <g id="pvs">${Object.entries(VNMAP).map(([p, d]) => `<path class="pv" data-p="${esc(p)}" d="${d}"/>`).join('')}</g>
+      ${isl(HOANG_SA, 'QĐ. Hoàng Sa (Việt Nam)', 112.0, 15.25)}${isl(TRUONG_SA, 'QĐ. Trường Sa (Việt Nam)', 112.05, 11.95)}
+      <path id="trail" fill="none"/><path id="route" fill="none"/>
+      <g id="pins">${LANDMARKS.map(l => `<g class="pin" data-act="pin" data-id="${l.id}" data-x="${MX(l.lng).toFixed(1)}" data-y="${MY(l.lat).toFixed(1)}"><circle class="hit" r="20"/><circle class="o" r="9"/><path class="ck" d="M-4 0l3 3 5-6"/><text class="lb" y="24">${esc(l.short)}</text></g>`).join('')}</g>
+      <g id="me" data-x="0" data-y="0"><circle class="pulse" r="16"/><path class="body" d="M0 4c-9-11-14-16-14-23a14 14 0 0 1 28 0c0 7-5 12-14 23z" transform="translate(0 -8)"/><text class="veh" y="-21">🎒</text></g>
+    </svg>
+    <div class="mapui">
+      <div class="msearch"><input type="search" id="q" placeholder="Tìm tỉnh hoặc địa danh…" autocomplete="off" aria-label="Tìm tỉnh hoặc địa danh"><button class="mbtn" data-act="list" aria-label="Danh sách địa danh"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg></button></div>
+      <div id="sres"></div>
+    </div>
+    <div class="mapbtns">
+      <button class="mbtn" data-act="zin" aria-label="Phóng to">+</button>
+      <button class="mbtn" data-act="zout" aria-label="Thu nhỏ">−</button>
+      <button class="mbtn" data-act="zall" aria-label="Xem toàn quốc"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+      <button class="mbtn" data-act="zme" aria-label="Về vị trí của tôi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button>
+    </div>
+    <div class="herecard" id="herecard"></div>`;
+  const el = $('#map');
+  el.addEventListener('pointerdown', e => {
+    if (MAPS.busy) return; cancelAnimationFrame(MAPS.anim);
+    MAPS.ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (MAPS.ptrs.size === 1) { MAPS.moved = false; MAPS.start = { x: e.clientX, y: e.clientY }; }
+    if (MAPS.ptrs.size === 2) { const [a, b] = [...MAPS.ptrs.values()]; MAPS.pinch = Math.hypot(a.x - b.x, a.y - b.y); MAPS.moved = true; }
+  });
+  addEventListener('pointermove', e => {
+    const p = MAPS.ptrs.get(e.pointerId); if (!p) return;
+    const r = mapR(), v = MAPS.vb;
+    if (MAPS.ptrs.size === 1) {
+      v.x -= (e.clientX - p.x) * v.w / r.width; v.y -= (e.clientY - p.y) * v.w / r.width;
+      if (Math.hypot(e.clientX - MAPS.start.x, e.clientY - MAPS.start.y) > 7) { MAPS.moved = true; el.classList.add('drag'); }
+      p.x = e.clientX; p.y = e.clientY; applyVB();
+    } else if (MAPS.ptrs.size === 2) {
+      p.x = e.clientX; p.y = e.clientY; const [a, b] = [...MAPS.ptrs.values()], d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (MAPS.pinch && d) zoomAt((a.x + b.x) / 2, (a.y + b.y) / 2, MAPS.pinch / d); MAPS.pinch = d;
+    }
+  });
+  const up = e => { MAPS.ptrs.delete(e.pointerId); if (MAPS.ptrs.size < 2) MAPS.pinch = 0; if (!MAPS.ptrs.size) el.classList.remove('drag'); if (MAPS.ptrs.size === 1) { const q = [...MAPS.ptrs.values()][0]; MAPS.start = { x: q.x, y: q.y }; } };
+  addEventListener('pointerup', up); addEventListener('pointercancel', up);
+  el.addEventListener('wheel', e => { e.preventDefault(); if (!MAPS.busy) zoomAt(e.clientX, e.clientY, Math.exp(e.deltaY * .0015)); }, { passive: false });
+  $('#q').addEventListener('input', e => renderSearch(e.target.value));
+}
+function renderSearch(qs) {
+  const q = norm(qs.trim()), box = $('#sres');
+  if (!q) { box.innerHTML = ''; return; }
+  const list = LANDMARKS.filter(l => norm(l.name + ' ' + l.province + ' ' + l.short + ' ' + l.newProvince).includes(q)).slice(0, 6);
+  box.innerHTML = list.length ? list.map(l => `<button data-act="pin" data-fly="1" data-id="${l.id}">${S.done[l.id] ? '✅' : '📍'} <b>${esc(l.name)}</b> <span>${esc(l.province)}</span></button>`).join('') : '<p>Không có địa danh nào khớp.</p>';
+}
+function renderHome() {
+  if (!$('#map')) buildMap();
+  const at = byId(S.at), doneP = new Set(LANDMARKS.filter(l => S.done[l.id]).map(l => l.province));
+  document.querySelectorAll('#pvs .pv').forEach(p => { p.classList.toggle('done', doneP.has(p.dataset.p)); p.classList.toggle('here', p.dataset.p === at.province); });
+  document.querySelectorAll('#pins .pin').forEach(g => { g.classList.toggle('done', !!S.done[g.dataset.id]); g.classList.toggle('here', g.dataset.id === S.at); });
+  const me = $('#me'); if (!MAPS.busy) { me.dataset.x = MX(at.lng).toFixed(1); me.dataset.y = MY(at.lat).toFixed(1); }
+  const pts = (S.log || []).map(id => byId(id)).filter(Boolean);
+  $('#trail').setAttribute('d', pts.length > 1 ? 'M' + pts.map(l => `${MX(l.lng).toFixed(1)} ${MY(l.lat).toFixed(1)}`).join('L') : '');
+  const d = S.done[S.at], nt = nearestTodo();
+  $('#herecard').innerHTML = `
+    <div class="pol th" data-act="detail" data-id="${S.at}">${thImg(S.at, '')}</div>
+    <div><div class="small">Bạn đang ở</div><h3>${esc(at.name)}</h3><div class="pv">${provLine(at)}${d ? ` · <span class="best">${'★'.repeat(d.stars || 1)} ${d.best}%</span>` : ''}</div>
+      <div class="row"><button class="btn red" data-act="detail" data-id="${S.at}">${IC.cam} ${d ? 'Chụp lại' : 'Chụp ảnh'}</button>${nt ? `<button class="btn ghost" data-act="pin" data-fly="1" data-id="${nt.id}">Đi tiếp ➜</button>` : ''}</div></div>`;
+  applyVB(); pumpThumbs();
+}
+function openPin(id, flyTo) {
+  const l = byId(id), d = S.done[id], here = id === S.at;
+  if (flyTo) { const w = Math.min(MAPS.vb.w, 420); fly(MX(l.lng), focusY(MY(l.lat), w, .55), w, 500); }
+  $('#sres').innerHTML = ''; $('#q').value = '';
+  let act;
+  if (here) act = `<p class="small" style="margin:0 0 10px">📍 Bạn đang ở đây.</p><button class="btn red big" data-close data-act="detail" data-id="${id}">${IC.cam} Khám phá & chụp ảnh</button>`;
+  else {
+    const t = tripOf(id), M = MODES[t.m], can = S.coins >= t.cost, ride = !can && stuck() && nearestTodo() && nearestTodo().id === id;
+    act = `<div class="trip-row"><span class="veh">${M.e}</span><div><b>${M.n}</b> · ${fmtKm(t.km)} · khoảng ${fmtDur(t.h)}<div class="small">Từ ${esc(byId(S.at).short)}</div></div><span class="chip">${IC.coin} ${t.cost}</span></div>
+      ${ride ? `<button class="btn gold big" data-close data-act="ride" data-id="${id}">Đi nhờ xe miễn phí 🙌</button><p class="small" style="text-align:center;margin:8px 0 0">Bạn đã hết xu — người dân địa phương cho bạn đi nhờ tới điểm gần nhất.</p>`
+        : `<button class="btn red big" ${can ? '' : 'disabled'} data-close data-act="go" data-id="${id}">Lên đường · ${t.cost} Xu</button>${can ? '' : `<p class="small" style="text-align:center;margin:8px 0 0">Cần thêm ${t.cost - S.coins} Xu — chụp ảnh ở nơi bạn đang đứng hoặc chọn điểm gần hơn.</p>`}`}`;
+  }
+  sheet(`<div class="pinsheet"><div class="pol">${thImg(id, 'Khung ảnh ' + esc(l.name))}</div><div><h2>${esc(l.name)}</h2><div class="small">${provLine(l)} · ${esc(l.region)}</div>
+    <p class="small" style="margin:6px 0 0">${d ? `Đã có ảnh: <b class="best">${'★'.repeat(d.stars || 1)} ${d.best}%</b>` : `Thưởng <b>${l.rewardCoins} Xu</b> khi chụp khớp ảnh mẫu`}</p></div></div>
+    ${act}<button class="btn ghost" style="margin-top:10px" data-close data-act="detail" data-id="${id}">Xem chi tiết & cẩm nang</button>`);
+  pumpThumbs();
+}
+function openList() {
+  sheet(`<h2 style="margin-bottom:10px">63 điểm đến</h2>${REGIONS.map(rg => `<h3 class="psec">${rg}</h3>${LANDMARKS.filter(l => l.region === rg).map(l => {
+    const d = S.done[l.id], here = l.id === S.at;
+    return `<button class="lrow" data-close data-act="pin" data-fly="1" data-id="${l.id}"><div class="pol">${thImg(l.id, '')}</div><div><b>${esc(l.name)}</b><span>${esc(l.province)}${here ? ' · 📍 đang ở đây' : ` · ${fmtKm(kmTo(byId(S.at), l))}`}</span></div><i>${d ? '★'.repeat(d.stars || 1) : ''}</i></button>`;
+  }).join('')}`).join('')}<button class="btn ghost" data-close style="margin-top:12px">Đóng</button>`);
+  pumpThumbs();
+}
+async function travel(id, free) {
+  if (MAPS.busy || id === S.at) return;
+  const a = byId(S.at), b = byId(id), t = tripOf(id), cost = free ? 0 : t.cost, M = MODES[t.m];
+  if (S.coins < cost) { SFX.fail(); return toast(`Cần thêm ${cost - S.coins} Xu`); }
+  S.coins -= cost; S.km = (S.km || 0) + Math.round(t.km); S.trips = (S.trips || 0) + 1; S.at = id;
+  S.log = (S.log || [a.id]).concat(id).slice(-120); save(); renderHeader(true);
+  MAPS.busy = true; show('home'); $('#herecard').classList.add('away');
+  const ax = MX(a.lng), ay = MY(a.lat), bx = MX(b.lng), by = MY(b.lat), r = mapR();
+  const span = Math.max(Math.abs(ax - bx) * 1.5, Math.abs(ay - by) * 1.5 * r.width / r.height, 260);
+  await fly((ax + bx) / 2, (ay + by) / 2, span, 550);
+  const nx = -(by - ay), ny = bx - ax, cx = (ax + bx) / 2 + nx * .18, cy = (ay + by) / 2 + ny * .18;
+  $('#route').setAttribute('d', `M${ax} ${ay}Q${cx} ${cy} ${bx} ${by}`);
+  const me = $('#me'), veh = me.querySelector('.veh'); veh.textContent = M.e; me.classList.add('moving');
+  toast(`${M.e} Đang đi ${M.n.toLowerCase()} tới ${b.short}…`); SFX.tap();
+  const dur = matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : Math.min(4000, 1300 + t.km * 2.2), t0 = performance.now();
+  await new Promise(res => { const step = now => { const k = Math.min(1, (now - t0) / dur), e = k < .5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2, u = 1 - e; me.dataset.x = (u * u * ax + 2 * u * e * cx + e * e * bx).toFixed(1); me.dataset.y = (u * u * ay + 2 * u * e * cy + e * e * by).toFixed(1); applyVB(); if (k < 1) requestAnimationFrame(step); else res(); }; requestAnimationFrame(step); });
+  veh.textContent = '🎒'; me.classList.remove('moving'); $('#route').setAttribute('d', '');
+  await fly(bx, focusY(by, 420), 420, 450);
+  MAPS.busy = false; $('#herecard').classList.remove('away'); SFX.unlock(); renderHome(); toast(`Đã đến ${b.name}!`);
+  setTimeout(() => { if (curView === 'home') { curId = id; renderDetail(id); show('detail'); } }, 700);
+}
 /* --- Màn Hộ chiếu --- */
 function renderPassport() {
   const done = Object.keys(S.done).length, total = Object.values(S.done).reduce((s, d) => s + d.best, 0);
@@ -1937,11 +2085,11 @@ function renderPassport() {
       <div class="bar" style="background:rgba(255,255,255,.15)"><b style="width:${done / LANDMARKS.length * 100}%"></b></div>
     </div>
     <div class="badges">${REGIONS.map(badge).join('')}</div>
-    <p class="small" style="margin:-4px 0 14px">Sưu tầm đủ tem một miền để nhận huy hiệu và ${REGION_BONUS} Xu thưởng. Tem có nhãn <b>Check-in GPS</b> là ảnh chụp tại chỗ đã xác thực vị trí; nhãn <b>Chơi thử</b> là tem lấy bằng Chế độ Test.</p>
+    <p class="small" style="margin:-4px 0 14px">Sưu tầm đủ tem một miền để nhận huy hiệu và ${REGION_BONUS} Xu thưởng. Đã đi ${(S.km || 0).toLocaleString('vi-VN')} km qua ${S.trips || 0} chuyến.</p>
     ${REGIONS.map(rg => `<h3 class="psec">${rg}</h3><div class="slots">${LANDMARKS.filter(l => l.region === rg).map(l => {
       const d = S.done[l.id];
       if (!d) return `<div class="slot empty"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9" stroke-dasharray="3 3"/></svg><b>${esc(l.province)}</b>${esc(l.short)}</div>`;
-      return `<div class="slot"><div class="pol" data-act="postcard" data-id="${l.id}">${d.photo ? `<img src="${d.photo}" alt="Ảnh bạn chụp ${esc(l.name)}">` : thImg(l.id, esc(l.name))}<div class="cap">${esc(l.province)}</div></div><span class="sc">${d.best}%</span><img class="stamp" src="${stampURL(l.id)}" alt=""><span class="gpsbadge ${d.gps ? '' : 't'}">${d.gps ? 'Check-in GPS' : 'Chơi thử'}</span></div>`;
+      return `<div class="slot"><div class="pol" data-act="postcard" data-id="${l.id}">${d.photo ? `<img src="${d.photo}" alt="Ảnh bạn chụp ${esc(l.name)}">` : thImg(l.id, esc(l.name))}<div class="cap">${esc(l.province)}</div></div><span class="sc">${d.best}%</span><img class="stamp" src="${stampURL(l.id)}" alt=""><span class="starb">${'★'.repeat(d.stars || 1)}</span></div>`;
     }).join('')}</div>`).join('')}
     <p class="small" style="text-align:center;margin:18px 0 8px">Chạm vào ảnh để xem và tải bưu thiếp Polaroid.${lsOK ? '' : ' Trình duyệt đang chặn bộ nhớ, tiến độ sẽ mất khi tải lại trang.'}</p>
     <button class="btn ghost" data-act="reset">Chơi lại từ đầu</button>
@@ -1955,123 +2103,92 @@ function checkBadges() {
   return got;
 }
 
-/* --- Màn 2: Chi tiết nhiệm vụ --- */
-const GPS = {}; // id -> {st, km, msg}
-function renderDetail(id) {
-  const l = byId(id), d = S.done[id], h = S.hints[id] || 0, g = GPS[id] || { st: 'idle' };
-  let gpsHTML, canShoot;
-  if (S.test) { gpsHTML = `<span class="dot test"></span><div><b>Đang bật Chế độ Test</b><div class="small">Bỏ qua xác thực vị trí, cho phép tải ảnh từ máy và dùng ảnh mẫu thử nghiệm.</div></div>`; canShoot = true; }
-  else if (g.st === 'load') { gpsHTML = `<span class="dot load"></span><div><b>Đang xác định vị trí…</b></div>`; canShoot = false; }
-  else if (g.st === 'ok') { gpsHTML = `<span class="dot ok"></span><div><b>Bạn đã đến ${esc(l.short)}!</b><div class="small">Cách địa danh ${fmtKm(g.km)} (sai số GPS ±${Math.round(g.acc)} m). Xác thực có hiệu lực 10 phút.</div></div>`; canShoot = true; }
-  else if (g.st === 'far') { gpsHTML = `<span class="dot bad"></span><div><b>Cách địa danh ${fmtKm(g.km)}</b><div class="small">Cần đến trong bán kính ${fmtKm(radiusOf(l))}${g.acc > 500 ? ` — tín hiệu đang yếu (±${Math.round(g.acc)} m), ra chỗ thoáng rồi thử lại` : ''}. Dùng nút Chỉ đường bên trên, hoặc bật Chế độ Test để chơi thử ở nhà.</div></div>`; canShoot = false; }
-  else if (g.st === 'err') { gpsHTML = `<span class="dot bad"></span><div><b>Không lấy được vị trí</b><div class="small">${esc(g.msg)} Bạn có thể bật Chế độ Test để chơi thử.</div></div>`; canShoot = false; }
-  else { gpsHTML = `<span class="dot"></span><div><b>Chưa xác thực vị trí</b><div class="small">Bấm nút bên dưới để kiểm tra bạn đã đến ${esc(l.province)} chưa.</div></div>`; canShoot = false; }
-  $('#v-detail').innerHTML = `
-    <div class="top"><button class="iconbtn" data-act="tab" data-v="home" aria-label="Quay lại">${IC.back}</button><div><h2>${esc(l.name)}</h2><div class="small">${provLine(l)} · ${esc(l.region)}</div></div></div>
-    <div class="target"><div class="pol"><img src="${full(id).url}" alt="Ảnh mẫu ${esc(l.name)}"><div class="cap">${esc(l.short)} — ${esc(l.province)}</div><span class="tag">Ảnh mẫu</span>${d ? `<img class="stamp" src="${stampURL(id)}" alt="" style="position:absolute;width:96px;right:-18px;bottom:20px;transform:rotate(-12deg)">` : ''}</div></div>
-    ${d ? `<p style="text-align:center;margin:-4px 0 14px">Khớp cao nhất: <b class="best">${d.best}%</b> · chụp lại để phá kỷ lục</p>` : ''}
-    <div class="box"><h4>${IC.bulb} Gợi ý</h4>
-      <div class="hint ${h >= 1 ? '' : 'hid'}"><p>${esc(l.hint)}</p>${h >= 1 ? '' : `<button class="reveal" data-act="hint1" data-id="${id}">${IC.eye} Chạm để xem gợi ý (miễn phí)</button>`}</div>
-      ${h >= 2 ? `<div class="hint" style="margin-top:8px"><p>${esc(l.hintDetail)}</p></div>` : `<button class="btn ghost" style="margin-top:10px" data-act="hint2" data-id="${id}">Gợi ý chi tiết góc chụp · ${HINT_COST} Xu</button>`}
-    </div>
-    <div class="box trip"><h4>${IC.pin} Thông tin chuyến đi</h4>
-      <p><b>Địa chỉ hành chính:</b> ${esc(l.newProvince)}${l.newProvince !== l.province ? ` (trước 1/7/2025 thuộc tỉnh ${esc(l.province)})` : ''}</p>
-      ${l.bestTime ? `<p><b>Nên đi:</b> ${esc(l.bestTime)}</p>` : ''}
-      ${l.tip ? `<p><b>Lưu ý:</b> ${esc(l.tip)}</p>` : ''}
-      <p class="small">Giờ mở cửa, giá vé và tình trạng đường đi có thể thay đổi — hãy kiểm tra thông tin mới nhất trước khi đi.</p>
-      <a class="btn ghost" href="${mapsDir(l)}" target="_blank" rel="noopener">${IC.pin} Chỉ đường bằng Google Maps</a>
-    </div>
-    <div class="box"><h4>${IC.pin} Vị trí</h4><div class="gps">${gpsHTML}</div>
-      ${S.test ? '' : `<button class="btn ghost" style="margin-top:10px" data-act="gps" data-id="${id}" ${g.st === 'load' ? 'disabled' : ''}>Kiểm tra vị trí GPS</button>`}
-    </div>
-    <button class="btn red big" data-act="opencam" data-id="${id}" ${canShoot ? '' : 'disabled'}>${IC.cam} Mở camera chụp ảnh</button>
-    <p class="small" style="text-align:center;margin-top:10px">Cần đạt ${passMark()}% độ khớp${S.test ? '' : ' (mốc ưu đãi cho ảnh chụp tại chỗ)'} · thưởng ${l.rewardCoins} Xu${d ? ' (đã nhận)' : ''}</p>`;
-}
+/* --- Màn 2: Địa danh --- */
 const fmtKm = km => km < 1 ? Math.round(km * 1000) + ' m' : (km < 10 ? km.toFixed(1) : Math.round(km)).toString().replace('.', ',') + ' km';
 function haversine(lat1, lng1, lat2, lng2) { const R = 6371, t = Math.PI / 180, dLat = (lat2 - lat1) * t, dLng = (lng2 - lng1) * t; const a = Math.sin(dLat / 2) ** 2 + Math.cos(lat1 * t) * Math.cos(lat2 * t) * Math.sin(dLng / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(a)); }
-function checkGPS(id) {
-  const l = byId(id);
-  if (!navigator.geolocation) { GPS[id] = { st: 'err', msg: 'Thiết bị không hỗ trợ định vị.' }; return renderDetail(id); }
-  GPS[id] = { st: 'load' }; renderDetail(id);
-  try {
-    navigator.geolocation.getCurrentPosition(p => {
-      const km = haversine(p.coords.latitude, p.coords.longitude, l.lat, l.lng);
-      const acc = p.coords.accuracy || 0, ok = km <= radiusOf(l) + Math.min(acc, 1000) / 1000;
-      GPS[id] = { st: ok ? 'ok' : 'far', km, acc, t: Date.now() };
-      ME = { lat: p.coords.latitude, lng: p.coords.longitude, acc, t: Date.now() };
-      if (curId === id && curView === 'detail') renderDetail(id);
-      if (ok) { SFX.unlock(); toast('Đã xác thực vị trí — mở camera nào!'); }
-    }, e => {
-      const msg = { 1: 'Bạn chưa cấp quyền vị trí (hoặc trình duyệt đang chặn).', 2: 'Không có tín hiệu định vị.', 3: 'Hết thời gian chờ tín hiệu GPS.' }[e.code] || 'Lỗi định vị.';
-      GPS[id] = { st: 'err', msg }; if (curId === id && curView === 'detail') renderDetail(id);
-    }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 30000 });
-  } catch (e) { GPS[id] = { st: 'err', msg: 'Trình duyệt chặn định vị.' }; renderDetail(id); }
+const starsOf = sc => sc >= 95 ? 3 : sc >= 85 ? 2 : sc >= PASS ? 1 : 0;
+function renderDetail(id) {
+  const l = byId(id), d = S.done[id], h = S.hints[id] || 0, here = id === S.at;
+  let go;
+  if (here) go = `<button class="btn red big" data-act="opencam" data-id="${id}">${IC.cam} Mở máy ảnh</button>
+    <p class="small" style="text-align:center;margin-top:10px">Kéo và phóng to khung ngắm cho khớp ảnh mẫu · đạt ${PASS}% nhận ${l.rewardCoins} Xu${d ? ' (đã nhận)' : ''} · ★★ từ 85% · ★★★ từ 95%</p>`;
+  else { const t = tripOf(id); go = `<div class="box"><b>Bạn chưa ở đây.</b><div class="small">Cách vị trí hiện tại ${fmtKm(t.km)} · ${MODES[t.m].e} ${MODES[t.m].n} · ${t.cost} Xu</div></div>
+    <button class="btn red big" data-act="pin" data-id="${id}">Lên đường tới ${esc(l.short)}</button>`; }
+  $('#v-detail').innerHTML = `
+    <div class="top"><button class="iconbtn" data-act="tab" data-v="home" aria-label="Về bản đồ">${IC.back}</button><div><h2>${esc(l.name)}</h2><div class="small">${provLine(l)} · ${esc(l.region)}</div></div></div>
+    <div class="target"><div class="pol"><img src="${full(id).url}" alt="Khung ảnh mẫu ${esc(l.name)}"><div class="cap">${esc(l.short)} — ${esc(l.province)}</div><span class="tag">Khung ảnh cần chụp</span>${d ? `<img class="stamp" src="${stampURL(id)}" alt="" style="position:absolute;width:96px;right:-18px;bottom:20px;transform:rotate(-12deg)">` : ''}</div></div>
+    ${d ? `<p style="text-align:center;margin:-4px 0 14px">Ảnh đẹp nhất: <b class="best">${'★'.repeat(d.stars || 1)} ${d.best}%</b>${d.best < 100 ? ' · chụp lại để phá kỷ lục' : ''}</p>` : ''}
+    ${go}
+    <div class="box" style="margin-top:14px"><h4>${IC.bulb} Gợi ý góc chụp</h4>
+      <div class="hint ${h >= 1 ? '' : 'hid'}"><p>${esc(l.hint)}</p>${h >= 1 ? '' : `<button class="reveal" data-act="hint1" data-id="${id}">${IC.eye} Chạm để xem gợi ý (miễn phí)</button>`}</div>
+      ${h >= 2 ? `<div class="hint" style="margin-top:8px"><p>${esc(l.hintDetail)}</p></div>` : `<button class="btn ghost" style="margin-top:10px" data-act="hint2" data-id="${id}">Gợi ý chi tiết · ${HINT_COST} Xu</button>`}
+    </div>
+    ${d ? `<div class="fact"><b>Sự thật thú vị</b>${esc(l.fact)}</div>` : ''}
+    <div class="box trip"><h4>🧳 Cẩm nang nếu đi thật</h4>
+      <p><b>Địa chỉ:</b> ${esc(l.newProvince)}${l.newProvince !== l.province ? ` (trước 1/7/2025 thuộc tỉnh ${esc(l.province)})` : ''}</p>
+      ${l.bestTime ? `<p><b>Nên đi:</b> ${esc(l.bestTime)}</p>` : ''}
+      ${l.tip ? `<p><b>Lưu ý:</b> ${esc(l.tip)}</p>` : ''}
+      <p class="small">Giờ mở cửa, giá vé và đường đi có thể thay đổi — hãy kiểm tra thông tin mới nhất trước khi đi.</p>
+      <a class="btn ghost" href="${mapsDir(l)}" target="_blank" rel="noopener">${IC.pin} Xem đường đi trên Google Maps</a>
+    </div>`;
 }
 
-/* --- Màn 3: Máy ảnh --- */
-let stream = null, facing = 'environment';
-function sizeVF() { const wrap = $('#vfwrap'), vf = $('#vf'); const ww = wrap.clientWidth - 24, wh = wrap.clientHeight; const w = Math.max(120, Math.min(ww, wh * 3 / 4)); vf.style.width = w + 'px'; vf.style.height = w * 4 / 3 + 'px'; }
-async function openCam(id) {
-  curId = id; const l = byId(id);
+/* --- Màn 3: Máy ảnh trong game ---
+   Toàn cảnh địa danh (WW×WH) lớn hơn khung ảnh mẫu; người chơi kéo/phóng to khung ngắm 3:4 cho khớp. */
+const CAM = { id: null, v: { x: 0, y: 0, w: WW }, ptrs: new Map(), pinch: 0, raf: 0, t0: 0 };
+function sizeVF() { const wrap = $('#vfwrap'), vf = $('#vf'); const ww = wrap.clientWidth - 24, wh = wrap.clientHeight; const w = Math.max(120, Math.min(ww, wh * 3 / 4)); vf.style.width = w + 'px'; vf.style.height = w * 4 / 3 + 'px'; const c = $('#vfc'), dpr = Math.min(2, devicePixelRatio || 1); c.width = Math.round(w * dpr); c.height = Math.round(w * 4 / 3 * dpr); }
+function camClamp() { const v = CAM.v; v.w = Math.max(WW * .42, Math.min(WW, v.w)); const h = v.w * 4 / 3; v.x = Math.max(0, Math.min(WW - v.w, v.x)); v.y = Math.max(0, Math.min(WH - h, v.y)); $('#zoom').value = Math.round(WW / v.w * 100); $('#zoomV').textContent = (WW / v.w).toFixed(1).replace('.', ',') + '×'; }
+function sway(t) { const a = CAM.v.w * .004; return [Math.sin(t * .0011) * a + Math.sin(t * .0029) * a * .5, Math.cos(t * .0013) * a + Math.sin(t * .0023) * a * .5]; }
+function camFrame(now) {
+  const c = $('#vfc'), x = c.getContext('2d'), v = CAM.v, wv = world(CAM.id), [sx, sy] = sway(now - CAM.t0);
+  const ox = Math.max(0, Math.min(WW - v.w, v.x + sx)), oy = Math.max(0, Math.min(WH - v.w * 4 / 3, v.y + sy));
+  x.imageSmoothingQuality = 'high'; x.drawImage(wv, ox, oy, v.w, v.w * 4 / 3, 0, 0, c.width, c.height);
+  CAM.cur = [ox, oy]; CAM.raf = requestAnimationFrame(camFrame);
+}
+function openCam(id) {
+  CAM.id = curId = id; const l = byId(id);
   $('#camTitle').textContent = l.name; $('#ghost').src = full(id).url; applyOpacity();
-  $('#sideR').innerHTML = S.test ? `<span class="i">${IC.flask}</span>Dùng ảnh mẫu thử nghiệm` : `<span class="i">${IC.flip}</span>Đổi camera`;
-  $('#sideR').className = 'side' + (S.test ? ' test' : ''); $('#sideR').dataset.act = S.test ? 'sample' : 'flip';
+  CAM.v = { x: 0, y: 0, w: WW }; camClamp();
   $('#cam').classList.add('on'); $('#cam').setAttribute('aria-hidden', 'false');
-  requestAnimationFrame(sizeVF);
-  await startStream();
+  requestAnimationFrame(() => { sizeVF(); CAM.t0 = performance.now(); cancelAnimationFrame(CAM.raf); CAM.raf = requestAnimationFrame(camFrame); });
 }
-async function startStream() {
-  stopStream(); const video = $('#video'), nc = $('#nocam');
-  nc.hidden = true; video.hidden = false; $('#shutter').disabled = true;
-  const fail = msg => { nc.hidden = false; video.hidden = true; $('#shutter').disabled = true; nc.innerHTML = `<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#f4b41a" stroke-width="1.8"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><path d="M3 3l18 18"/></svg><p>${esc(msg)}</p><button class="btn gold" data-act="upload" style="max-width:260px">Tải ảnh lên từ máy</button>${S.test ? '<button class="btn" data-act="sample" style="max-width:260px;background:rgba(255,255,255,.14);color:#fff">Dùng ảnh mẫu thử nghiệm</button>' : ''}`; };
-  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return fail('Trình duyệt này không mở được camera. Hãy tải ảnh có sẵn trong máy lên.');
-  try {
-    stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: facing }, width: { ideal: 1280 }, height: { ideal: 1706 } }, audio: false });
-    if (!$('#cam').classList.contains('on')) return stopStream();
-    video.srcObject = stream; video.style.transform = facing === 'user' ? 'scaleX(-1)' : '';
-    await video.play().catch(() => {});
-    $('#shutter').disabled = false;
-  } catch (e) {
-    const n = e && e.name;
-    fail(n === 'NotAllowedError' || n === 'SecurityError' ? 'Camera chưa được cấp quyền. Không sao — bạn có thể tải ảnh lên từ máy.' : n === 'NotFoundError' || n === 'OverconstrainedError' ? 'Không tìm thấy camera trên thiết bị này. Hãy tải ảnh lên từ máy.' : 'Không mở được camera. Hãy tải ảnh lên từ máy.');
-  }
-}
-function stopStream() { if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; } const v = $('#video'); if (v) v.srcObject = null; }
-function closeCam() { stopStream(); $('#cam').classList.remove('on'); $('#cam').setAttribute('aria-hidden', 'true'); }
+function closeCam() { cancelAnimationFrame(CAM.raf); $('#cam').classList.remove('on'); $('#cam').setAttribute('aria-hidden', 'true'); }
 function applyOpacity() { const v = +$('#opac').value; $('#ghost').style.opacity = v / 100; $('#opacV').textContent = v + '%'; }
+function camZoomAt(px, py, f) { const r = $('#vf').getBoundingClientRect(), v = CAM.v, k = v.w / r.width, wx = v.x + (px - r.left) * k, wy = v.y + (py - r.top) * k; v.w *= f; v.w = Math.max(WW * .42, Math.min(WW, v.w)); const k2 = v.w / r.width; v.x = wx - (px - r.left) * k2; v.y = wy - (py - r.top) * k2; camClamp(); }
 function snap() {
-  const v = $('#video'); if (!stream || !v.videoWidth) return toast('Camera chưa sẵn sàng');
+  if (!CAM.cur) return;
   SFX.shutter(); const f = $('#flash'); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go');
-  const cv = mk(W, H), c = cv.getContext('2d');
-  if (facing === 'user') { c.translate(W, 0); c.scale(-1, 1); }
-  drawCover(c, v, W, H);
-  setTimeout(() => { closeCam(); showResult(curId, cv); }, 380);
+  const cv = mk(W, H), c = cv.getContext('2d'); c.imageSmoothingQuality = 'high';
+  c.drawImage(world(CAM.id), CAM.cur[0], CAM.cur[1], CAM.v.w, CAM.v.w * 4 / 3, 0, 0, W, H); vignette(c);
+  const rect = { x: CAM.cur[0], y: CAM.cur[1], w: CAM.v.w, h: CAM.v.w * 4 / 3 };
+  setTimeout(() => { closeCam(); showResult(CAM.id, cv, rect); }, 380);
 }
-function fromFile(file) {
-  if (!file) return;
-  if (!/^image\//.test(file.type)) return toast('Hãy chọn một tệp ảnh');
-  const url = URL.createObjectURL(file), img = new Image();
-  img.onload = () => { const cv = mk(W, H), c = cv.getContext('2d'); c.fillStyle = '#000'; c.fillRect(0, 0, W, H); drawCover(c, img, W, H); URL.revokeObjectURL(url); SFX.shutter(); closeCam(); showResult(curId, cv); };
-  img.onerror = () => { URL.revokeObjectURL(url); toast('Không đọc được ảnh này, thử ảnh JPG/PNG khác'); };
-  img.src = url;
-}
-/* Ảnh thử nghiệm: lấy ảnh mẫu, xê dịch/xoay/đổi sáng + nhiễu như ảnh chụp thật. 20% là ảnh "lệch góc" để thử luồng chưa đạt. */
-function makeSample(id) {
-  const src = full(id).canvas, cv = mk(W, H), x = cv.getContext('2d'), bad = Math.random() < .2, R = Math.random;
-  const sc = bad ? 1.35 + R() * .2 : 1.02 + R() * .03, rot = (R() - .5) * (bad ? .3 : .025), dx = (R() - .5) * (bad ? 220 : 14), dy = (R() - .5) * (bad ? 240 : 14);
-  x.fillStyle = '#222'; x.fillRect(0, 0, W, H);
-  x.save(); x.translate(W / 2 + dx, H / 2 + dy); x.rotate(rot); x.scale(bad ? -sc : sc, sc); x.drawImage(src, -W / 2, -H / 2); x.restore();
-  const warm = R() < .5; x.fillStyle = warm ? `rgba(255,190,110,${.04 + R() * .05})` : `rgba(110,150,255,${.03 + R() * .05})`; x.fillRect(0, 0, W, H);
-  const im = x.getImageData(0, 0, W, H), d = im.data, br = (R() - .5) * 16;
-  for (let i = 0; i < d.length; i += 4) { const n = (Math.random() - .5) * 16 + br; d[i] += n; d[i + 1] += n; d[i + 2] += n; }
-  x.putImageData(im, 0, 0);
-  const vg = x.createRadialGradient(W / 2, H / 2, H * .3, W / 2, H / 2, H * .72); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.35)'); x.fillStyle = vg; x.fillRect(0, 0, W, H);
-  return cv;
-}
+(() => {
+  const vf = $('#vf');
+  vf.addEventListener('pointerdown', e => { vf.setPointerCapture(e.pointerId); CAM.ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY }); if (CAM.ptrs.size === 2) { const [a, b] = [...CAM.ptrs.values()]; CAM.pinch = Math.hypot(a.x - b.x, a.y - b.y); } });
+  vf.addEventListener('pointermove', e => {
+    const p = CAM.ptrs.get(e.pointerId); if (!p) return; const r = vf.getBoundingClientRect(), k = CAM.v.w / r.width;
+    if (CAM.ptrs.size === 1) { CAM.v.x -= (e.clientX - p.x) * k; CAM.v.y -= (e.clientY - p.y) * k; p.x = e.clientX; p.y = e.clientY; camClamp(); }
+    else { p.x = e.clientX; p.y = e.clientY; const [a, b] = [...CAM.ptrs.values()], d = Math.hypot(a.x - b.x, a.y - b.y); if (CAM.pinch && d) camZoomAt((a.x + b.x) / 2, (a.y + b.y) / 2, CAM.pinch / d); CAM.pinch = d; }
+  });
+  const up = e => { CAM.ptrs.delete(e.pointerId); if (CAM.ptrs.size < 2) CAM.pinch = 0; };
+  vf.addEventListener('pointerup', up); vf.addEventListener('pointercancel', up);
+  vf.addEventListener('wheel', e => { e.preventDefault(); camZoomAt(e.clientX, e.clientY, Math.exp(e.deltaY * .0015)); }, { passive: false });
+  $('#zoom').addEventListener('input', e => { const v = CAM.v, cx = v.x + v.w / 2, cy = v.y + v.w * 2 / 3; v.w = WW / (e.target.value / 100); v.x = cx - v.w / 2; v.y = cy - v.w * 2 / 3; camClamp(); });
+  addEventListener('keydown', e => {
+    if (!$('#cam').classList.contains('on')) return; const v = CAM.v, s = v.w * .03;
+    const k = { ArrowLeft: [-s, 0], ArrowRight: [s, 0], ArrowUp: [0, -s], ArrowDown: [0, s] }[e.key];
+    if (k) { e.preventDefault(); v.x += k[0]; v.y += k[1]; camClamp(); }
+    else if (e.key === '+' || e.key === '=') { const r = vf.getBoundingClientRect(); camZoomAt(r.left + r.width / 2, r.top + r.height / 2, 1 / 1.08); }
+    else if (e.key === '-') { const r = vf.getBoundingClientRect(); camZoomAt(r.left + r.width / 2, r.top + r.height / 2, 1.08); }
+    else if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); snap(); }
+    else if (e.key === 'Escape') closeCam();
+  });
+})();
 
 /* --- Màn 4: Kết quả --- */
 let lastShot = null;
-function showResult(id, cv) {
+function showResult(id, cv, rect) {
   curId = id; lastShot = cv; const l = byId(id);
   const photoURL = cv.toDataURL('image/jpeg', .9);
   $('#v-result').innerHTML = `
@@ -2083,26 +2200,26 @@ function showResult(id, cv) {
     <div id="resBody"><div class="analyzing"><span class="hand" style="font-size:22px">Đang phân tích màu sắc và bố cục…</span></div></div>`;
   show('result');
   setTimeout(() => {
-    let s; try { s = scorePhoto(cv, id); } catch (e) { s = { color: 0, layout: 0, total: 0 }; toast('Không phân tích được ảnh này'); }
+    let s; try { s = scorePhoto(cv, id, rect); } catch (e) { s = { color: 0, layout: 0, total: 0 }; toast('Không phân tích được ảnh này'); }
     renderScore(id, s, cv);
   }, 1150);
 }
 function renderScore(id, s, cv) {
-  const l = byId(id), mark = passMark(), pass = s.total >= mark, prev = S.done[id], first = !prev, gpsOk = !S.test && GPS[id] && GPS[id].st === 'ok';
+  const l = byId(id), mark = PASS, pass = s.total >= mark, prev = S.done[id], first = !prev, st = starsOf(s.total), oldSt = prev ? prev.stars || 1 : 0;
   let newBadges = [];
   const scan = $('#scan'); if (scan) scan.remove();
   let rewardHTML = '';
   if (pass) {
     const now = Date.now(), thumb = mk(300, 400); drawCover(thumb.getContext('2d'), cv, 300, 400);
     const record = !prev || s.total > prev.best;
-    if (first) { S.coins += l.rewardCoins; rewardHTML = `<span class="reward">${IC.coin} +${l.rewardCoins} Xu</span>`; }
-    else rewardHTML = record ? `<span class="reward">Kỷ lục mới! ${prev.best}% → ${s.total}%</span>` : `<span class="reward" style="background:var(--soft);color:var(--ink)">Kỷ lục vẫn là ${prev.best}%</span>`;
-    if (record) S.done[id] = { best: s.total, date: now, photo: thumb.toDataURL('image/jpeg', .72), gps: gpsOk || !!(prev && prev.gps) };
-    else if (gpsOk && !prev.gps) prev.gps = true;
+    const bonus = Math.max(0, st - Math.max(1, oldSt)) * 25; // thưởng thêm mỗi sao mới
+    if (first) { S.coins += l.rewardCoins + bonus; rewardHTML = `<span class="reward">${IC.coin} +${l.rewardCoins + bonus} Xu</span>`; }
+    else { S.coins += bonus; rewardHTML = record ? `<span class="reward">Kỷ lục mới! ${prev.best}% → ${s.total}%${bonus ? ` · +${bonus} Xu` : ''}</span>` : `<span class="reward" style="background:var(--soft);color:var(--ink)">Kỷ lục vẫn là ${prev.best}%</span>`; }
+    if (record) S.done[id] = { best: s.total, date: now, photo: thumb.toDataURL('image/jpeg', .72), stars: Math.max(st, oldSt) };
     newBadges = checkBadges();
     save();
   }
-  const msgFail = s.total >= 55 ? 'Gần lắm rồi! Dịch chuyển vài bước và căn lại theo ảnh mờ dẫn đường.' : s.total >= 35 ? 'Bố cục còn lệch khá nhiều. Hãy tăng độ mờ của ảnh mẫu lên 60–80% để căn đường chân trời và vị trí công trình.' : 'Có vẻ chưa đúng khung cảnh. Xem lại gợi ý và thử chụp ở góc khác nhé.';
+  const msgFail = s.total >= 55 ? 'Gần lắm rồi! Kéo khung thêm một chút và chỉnh độ phóng to cho khớp ảnh mẫu.' : s.total >= 35 ? 'Khung còn lệch khá nhiều. Tăng “ảnh mờ dẫn đường” lên 60–80% rồi kéo, phóng to cho các đường nét trùng nhau.' : 'Khung ngắm chưa đúng chỗ. Hãy phóng to (chụm hai ngón hoặc kéo thanh thu phóng) rồi tìm đúng góc trong ảnh mẫu.';
   const C = 2 * Math.PI * 52;
   $('#resBody').innerHTML = `
     <div class="box fade">
@@ -2111,16 +2228,16 @@ function renderScore(id, s, cv) {
         <div>
           <div class="metric c"><div><span>Màu sắc · 60%</span><span>${s.color}%</span></div><div class="bar"><b style="width:0" data-w="${s.color}"></b></div></div>
           <div class="metric l"><div><span>Bố cục · 40%</span><span>${s.layout}%</span></div><div class="bar"><b style="width:0" data-w="${s.layout}"></b></div></div>
-          <div class="small">Mốc đạt: ${mark}%${S.test ? ' (Chế độ Test)' : ' (ảnh chụp tại chỗ)'}</div>
+          <div class="small">Mốc đạt ${mark}% · ★★ 85% · ★★★ 95%</div>
         </div>
       </div>
     </div>
     <div class="fade" style="animation-delay:.25s">
-      <div class="verdict" style="color:${pass ? 'var(--jade)' : 'var(--red)'}">${pass ? 'Tuyệt vời! Bức ảnh đã khớp.' : 'Chưa khớp lắm, thử lại nhé!'}</div>
+      <div class="verdict" style="color:${pass ? 'var(--jade)' : 'var(--red)'}">${pass ? `<span class="stars">${'★'.repeat(st)}<i>${'★'.repeat(3 - st)}</i></span> ${st === 3 ? 'Hoàn hảo!' : st === 2 ? 'Rất đẹp!' : 'Đã khớp!'}` : 'Chưa khớp lắm, thử lại nhé!'}</div>
       ${pass ? rewardHTML : `<p style="margin:4px 0 12px">${msgFail}</p>`}
       ${pass ? `<div class="fact"><b>Sự thật thú vị</b>${esc(l.fact)}</div>
         <div class="row" style="margin-bottom:12px"><button class="btn jade" data-act="mkpostcard" data-id="${id}" data-score="${s.total}">${IC.dl} Bưu thiếp Polaroid</button></div>
-        <div class="row"><button class="btn ghost" data-act="opencam" data-id="${id}">Chụp lại</button><button class="btn red" data-act="tab" data-v="home">Tiếp tục hành trình</button></div>`
+        <div class="row"><button class="btn ghost" data-act="opencam" data-id="${id}">Chụp lại</button><button class="btn red" data-act="tab" data-v="home">Về bản đồ, đi tiếp</button></div>`
       : `<div class="row"><button class="btn ghost" data-act="detail" data-id="${id}">Xem ảnh mẫu</button><button class="btn red" data-act="opencam" data-id="${id}">${IC.cam} Chụp lại</button></div>`}
     </div>`;
   requestAnimationFrame(() => requestAnimationFrame(() => {
@@ -2131,7 +2248,7 @@ function renderScore(id, s, cv) {
   if (pass) {
     SFX.success();
     setTimeout(() => { const st = $('#stampfx'); if (st) { st.src = stampURL(id); st.classList.add('go'); } SFX.stamp(); confetti(); }, 700);
-    if (first) setTimeout(() => { SFX.coin(); renderHeader(true); }, 1300); else renderHeader(false);
+    if (first || S.coins !== shownCoins) setTimeout(() => { SFX.coin(); renderHeader(true); }, 1300); else renderHeader(false);
     if (newBadges.length) setTimeout(() => { SFX.success(); confetti(); sheet(`<div style="text-align:center"><svg width="84" height="84" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#f4b41a" stroke="#c48a00" stroke-width="1.4"/><path d="M12 6.5l1.7 3.6 3.9.4-2.9 2.6.8 3.9-3.5-2-3.5 2 .8-3.9-2.9-2.6 3.9-.4z" fill="#7a1219"/></svg><h2>Huy hiệu ${newBadges.join(', ')}!</h2><p class="sub">Bạn đã sưu tầm đủ tem của ${newBadges.join(', ')}. Thưởng thêm ${REGION_BONUS * newBadges.length} Xu.</p><button class="btn red big" data-close>Tuyệt vời</button></div>`); }, 3400);
   } else SFX.fail();
   renderHome(); renderPassport();
@@ -2147,7 +2264,7 @@ async function makePostcard(id, photoSrc, score, date) {
   c.font = "56px 'Patrick Hand',cursive"; c.fillText(l.name, 60, 1192, 700);
   c.font = "36px 'Patrick Hand',cursive"; c.fillStyle = '#6b5a50'; c.fillText(`${l.newProvince} · ${fmtDate(date)} · Khớp ${score}%`, 60, 1248, 640);
   c.font = "700 22px 'Be Vietnam Pro',sans-serif"; c.fillStyle = '#c0262d'; c.fillText('Săn Ảnh Xuyên Việt', 60, 1290);
-  const dd = S.done[id]; c.fillStyle = dd && dd.gps ? '#0e6b5c' : '#9a8a80'; c.fillText(dd && dd.gps ? '✓ Check-in GPS tại chỗ' : 'Chế độ chơi thử', 320, 1290);
+  const dd = S.done[id]; c.fillStyle = '#c48a00'; c.fillText(`${'★'.repeat(dd ? dd.stars || 1 : starsOf(score))} · Hành trình ${(S.km || 0).toLocaleString('vi-VN')} km`, 320, 1290);
   drawStamp(c, 735, 1040, 125, l, fmtDate(date));
   return cv.toDataURL('image/jpeg', .92);
 }
@@ -2196,81 +2313,49 @@ function confetti() {
 /* ============================================================
    8. SỰ KIỆN
    ============================================================ */
-function unlock(id) {
-  const l = byId(id);
-  if (isUnlocked(id)) return;
-  if (S.coins < l.unlockCost) { SFX.fail(); return toast(`Cần thêm ${l.unlockCost - S.coins} Xu. Hãy hoàn thành địa danh đang mở để kiếm xu!`); }
-  S.coins -= l.unlockCost; S.unlocked.push(id); save(); SFX.unlock();
-  renderHeader(true); renderHome(); toast(`Đã mở khóa ${l.name}!`);
-}
 document.addEventListener('click', async e => {
   const el = e.target.closest('[data-act]'); if (!el) return;
   const act = el.dataset.act, id = el.dataset.id;
-  if (act === 'unlockinfo' && e.target.closest('button')) return;
   switch (act) {
     case 'tab': SFX.tap(); if (el.dataset.v === 'passport') renderPassport(); else renderHome(); show(el.dataset.v); break;
     case 'detail': SFX.tap(); curId = id; renderDetail(id); show('detail'); break;
-    case 'unlock': e.stopPropagation(); unlock(id); break;
-    case 'filt': F[el.dataset.k] = el.dataset.v; SFX.tap(); renderHome(); break;
+    case 'pin': if (MAPS.moved && el.closest('#map')) break; if (MAPS.busy) break; SFX.tap(); if (curView !== 'home') { renderHome(); show('home'); } openPin(id, el.dataset.fly === '1' || curView !== 'home'); break;
+    case 'go': travel(id, false); break;
+    case 'ride': travel(id, true); break;
+    case 'list': SFX.tap(); openList(); break;
+    case 'zin': { const r = mapR(); zoomAt(r.left + r.width / 2, r.top + r.height / 2, 1 / 1.5); break; }
+    case 'zout': { const r = mapR(); zoomAt(r.left + r.width / 2, r.top + r.height / 2, 1.5); break; }
+    case 'zall': flyAll(); break;
+    case 'zme': { const l = byId(S.at); fly(MX(l.lng), focusY(MY(l.lat), 420), 420, 500); break; }
     case 'install': if (INSTALL) { INSTALL.prompt(); try { await INSTALL.userChoice; } catch (err) {} INSTALL = null; renderPassport(); } break;
-    case 'filtreset': F.region = 'all'; F.st = 'all'; F.q = ''; renderHome(); break;
-    case 'near': {
-      SFX.tap();
-      if (F.near) { F.near = false; renderHome(); break; }
-      if (ME && Date.now() - ME.t < GPS_TTL) { F.near = true; renderHome(); break; }
-      if (!navigator.geolocation) { toast('Thiết bị không hỗ trợ định vị'); break; }
-      toast('Đang xác định vị trí của bạn…');
-      try {
-        navigator.geolocation.getCurrentPosition(p => { ME = { lat: p.coords.latitude, lng: p.coords.longitude, acc: p.coords.accuracy || 0, t: Date.now() }; F.near = true; renderHome(); },
-          () => { ME = false; F.near = false; renderHome(); toast('Không lấy được vị trí — hãy cho phép quyền định vị'); },
-          { enableHighAccuracy: false, timeout: 12000, maximumAge: 120000 });
-      } catch (err) { toast('Trình duyệt chặn định vị'); }
-      break;
-    }
-    case 'unlockinfo': { const l = byId(id); toast(`Địa danh đang khóa · cần ${l.unlockCost} Xu để mở`); break; }
     case 'hint1': S.hints[id] = Math.max(1, S.hints[id] || 0); save(); SFX.tap(); renderDetail(id); break;
     case 'hint2':
       if (S.coins < HINT_COST) { SFX.fail(); toast(`Cần ${HINT_COST} Xu cho gợi ý chi tiết`); break; }
       S.coins -= HINT_COST; S.hints[id] = 2; save(); SFX.coin(); renderHeader(true); renderDetail(id); break;
-    case 'gps': checkGPS(id); break;
-    case 'opencam': {
-      const g = GPS[id];
-      if (!S.test && !(g && g.st === 'ok')) { toast('Cần xác thực vị trí trước, hoặc bật Chế độ Test'); break; }
-      if (!S.test && Date.now() - g.t > GPS_TTL) { toast('Xác thực vị trí đã quá 10 phút — đang kiểm tra lại'); if (curView !== 'detail') { renderDetail(id); show('detail'); } checkGPS(id); break; }
-      SFX.tap(); openCam(id); break;
-    }
+    case 'opencam': if (id !== S.at) { toast('Hãy lên đường tới đây trước đã'); break; } SFX.tap(); openCam(id); break;
     case 'closecam': closeCam(); break;
     case 'grid': $('#gridov').classList.toggle('off'); break;
+    case 'vreset': CAM.v = { x: 0, y: 0, w: WW }; camClamp(); break;
     case 'snap': snap(); break;
-    case 'upload': $('#file').value = ''; $('#file').click(); break;
-    case 'flip': facing = facing === 'environment' ? 'user' : 'environment'; startStream(); break;
-    case 'sample': { SFX.shutter(); const f = $('#flash'); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go'); const cv = makeSample(curId); setTimeout(() => { closeCam(); showResult(curId, cv); }, 380); break; }
     case 'mkpostcard': { el.disabled = true; const d = S.done[id]; const url = await makePostcard(id, lastShot, +el.dataset.score, d ? d.date : Date.now()); el.disabled = false; postcardSheet(url, id); break; }
     case 'postcard': { const d = S.done[id]; try { const img = await loadImg(d.photo || full(id).url); postcardSheet(await makePostcard(id, img, d.best, d.date), id); } catch (err) { toast('Không tạo được bưu thiếp'); } break; }
     case 'reset':
-      sheet(`<h2>Chơi lại từ đầu?</h2><p class="sub">Toàn bộ xu, tem hộ chiếu và ảnh đã lưu sẽ bị xóa.</p><div class="row"><button class="btn ghost" data-close>Hủy</button><button class="btn red" id="doReset">Xóa tiến độ</button></div>`, (s, close) => {
-        s.querySelector('#doReset').onclick = () => { const t = S.test; S = defState(); S.test = t; S.seen = true; save(); renderHeader(false); renderHome(); renderPassport(); close(); show('home'); toast('Đã đặt lại hành trình'); };
+      sheet(`<h2>Chơi lại từ đầu?</h2><p class="sub">Toàn bộ xu, tem hộ chiếu, ảnh đã lưu và hành trình sẽ bị xóa. Bạn quay về Hà Nội.</p><div class="row"><button class="btn ghost" data-close>Hủy</button><button class="btn red" id="doReset">Xóa tiến độ</button></div>`, (s, close) => {
+        s.querySelector('#doReset').onclick = () => { S = defState(); S.seen = true; save(); shownCoins = S.coins; renderHeader(false); renderHome(); renderPassport(); close(); show('home'); const l = byId(S.at); centerOn(MX(l.lng), focusY(MY(l.lat), 520), 520); toast('Đã đặt lại hành trình'); };
       });
       break;
   }
 });
-$('#file').addEventListener('change', e => fromFile(e.target.files[0]));
 $('#opac').addEventListener('input', applyOpacity);
-$('#testSw').addEventListener('change', e => {
-  S.test = e.target.checked; save(); SFX.tap();
-  toast(S.test ? 'Đã bật Chế độ Test: bỏ qua GPS, cho tải ảnh và dùng ảnh mẫu thử nghiệm' : 'Đã tắt Chế độ Test: cần xác thực GPS tại địa danh');
-  if (curView === 'detail' && curId) renderDetail(curId);
-  if ($('#cam').classList.contains('on')) openCam(curId);
-});
-addEventListener('keydown', e => { if (e.key === 'Escape' && $('#cam').classList.contains('on')) closeCam(); });
-addEventListener('resize', () => { if ($('#cam').classList.contains('on')) sizeVF(); drawRoute(); });
-document.addEventListener('visibilitychange', () => { if (document.hidden && stream) stopStream(); else if (!document.hidden && $('#cam').classList.contains('on') && !stream && $('#nocam').hidden) startStream(); });
+addEventListener('resize', () => { if ($('#cam').classList.contains('on')) sizeVF(); applyVB(); });
 
 function welcome() {
-  sheet(`<div class="welcome"><h2>Chào nhà săn ảnh!</h2><p class="sub">Đi dọc dải đất hình chữ S qua 63 tỉnh thành, chụp lại 63 khung hình huyền thoại. Ảnh chụp tại chỗ (đã xác thực GPS) chỉ cần khớp ${PASS_GPS}%, chơi thử ở nhà cần ${PASS}%. Mỗi lần đạt mang về xu và một con tem hộ chiếu. Mỗi địa danh có sẵn mùa nên đi, lưu ý an toàn và nút chỉ đường.</p>
-    <button class="opt" data-close data-mode="real"><i style="background:var(--red)">${IC.pin}</i><div><b>Chơi thật bằng GPS</b><span>Đến tận nơi, xác thực vị trí rồi mở camera để chụp.</span></div></button>
-    <button class="opt" data-close data-mode="test"><i style="background:var(--gold);color:#3a2400">${IC.flask}</i><div><b>Chơi thử ở nhà (Chế độ Test)</b><span>Bỏ qua GPS, tải ảnh từ máy hoặc dùng ảnh mẫu thử nghiệm. Đổi lại bất cứ lúc nào bằng nút Test.</span></div></button></div>`,
-    s => s.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => { S.test = b.dataset.mode === 'test'; S.seen = true; save(); renderHeader(false); })));
+  sheet(`<div class="welcome"><h2>Chào nhà săn ảnh!</h2><p class="sub">Bạn bắt đầu ở Hồ Gươm, Hà Nội, với ${START_COINS} Xu trong túi. Hành trình xuyên Việt ngay trên bản đồ:</p>
+    <div class="opt"><i style="background:var(--red)">${IC.pin}</i><div><b>Chọn điểm đến</b><span>Chạm vào một địa danh trên bản đồ, chọn lên đường. Đi xa tốn nhiều xu hơn: xe máy, xe khách, tàu hỏa, máy bay hay tàu cao tốc ra đảo.</span></div></div>
+    <div class="opt"><i style="background:var(--jade)">${IC.cam}</i><div><b>Chụp đúng khung ảnh</b><span>Đến nơi, mở máy ảnh, kéo và phóng to khung ngắm cho khớp ảnh mẫu. Đạt ${PASS}% nhận xu và tem hộ chiếu, từ 95% được 3 sao.</span></div></div>
+    <div class="opt"><i style="background:var(--gold);color:#3a2400">★</i><div><b>Sưu tầm đủ 63 tỉnh thành</b><span>Đủ một miền nhận huy hiệu và ${REGION_BONUS} Xu. Mỗi nơi còn có cẩm nang để bạn đi thật khi có dịp.</span></div></div>
+    <button class="btn red big" data-close>Bắt đầu hành trình</button></div>`,
+    s => s.querySelector('[data-close].btn').addEventListener('click', () => { S.seen = true; save(); }));
 }
 
 /* ============================================================
@@ -2280,11 +2365,12 @@ function start(hotData) {
   load(hotData);
   if (REL && navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
   shownCoins = S.coins; renderHeader(false); renderHome(); renderPassport();
-  new ResizeObserver(drawRoute).observe($('#v-home'));
+  requestAnimationFrame(() => { const l = byId(S.at); centerOn(MX(l.lng), focusY(MY(l.lat), 520), 520); });
+  new ResizeObserver(() => applyVB()).observe($('#v-home'));
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { Object.keys(stampCache).forEach(k => delete stampCache[k]); renderHome(); renderPassport(); });
   if (!S.seen) setTimeout(welcome, 400);
   window.claude?.hot?.snapshot?.(() => ({ s: Object.assign({}, S, { done: Object.fromEntries(Object.entries(S.done).map(([k, v]) => [k, { best: v.best, date: v.date }])) }) }));
-  if (!REL || /[?&]debug\b/.test(location.search)) window.__saxv = { scorePhoto, makeSample, showResult, full, featOf, thumb, LANDMARKS, DRAW };
+  if (!REL || /[?&]debug\b/.test(location.search)) window.__saxv = { scorePhoto, showResult, full, featOf, thumb, world, cropOf, vignette, travel, LANDMARKS, DRAW, CAM, get S() { return S; } };
 }
 const hot = window.claude?.hot;
 hot?.ready ? hot.ready(start) : start(hot?.data ?? {});
