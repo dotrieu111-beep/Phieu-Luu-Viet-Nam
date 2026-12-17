@@ -1,6 +1,6 @@
 # Săn Ảnh Xuyên Việt (Phiêu Lưu Việt Nam)
 
-Game du lịch ảo xuyên Việt: nhân vật đi trên bản đồ Việt Nam qua 63 địa danh ở 63 tỉnh thành (theo địa giới trước 1/7/2025). Đi đường tốn xu theo quãng đường (xe máy, xe khách, tàu hỏa, máy bay, tàu cao tốc ra đảo). Đến nơi, người chơi kéo và phóng to máy ảnh trong game cho khớp khung ảnh mẫu để nhận xu, sao và tem hộ chiếu. Không cần camera hay GPS.
+Game du lịch ảo xuyên Việt: nhân vật đi trên bản đồ Việt Nam qua 63 địa danh ở 63 tỉnh thành (theo địa giới trước 1/7/2025). Điểm xuất phát lấy theo vị trí GPS thật của người chơi (làm tròn khoảng 1 km, chỉ lưu trên máy) hoặc tự chọn một địa danh. Mỗi chuyến đi, người chơi chọn một trong 8 phương tiện: đi bộ, xe đạp, xe máy, ô tô, xe khách, tàu hỏa (cần ga ở hai đầu), máy bay (cần sân bay ở hai đầu) và tàu cao tốc ra đảo. Chi phí = vé + tiền ăn ở theo số giờ trên đường, và đồng hồ trong game chạy theo thời gian di chuyển. Đến nơi, người chơi kéo và phóng to máy ảnh trong game cho khớp khung ảnh mẫu để nhận xu, sao và tem hộ chiếu. Không cần camera.
 
 - Web app cài được lên màn hình chính (PWA), chơi được khi không có mạng, trên điện thoại lẫn máy tính.
 - Không tài khoản, không quảng cáo, không thống kê, không xin quyền nào (xem `static/privacy.html`).
