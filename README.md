@@ -14,7 +14,7 @@ Game du lịch trên điện thoại: mỗi địa danh trong 63 tỉnh thành (
 | `tools/build.py` | Đóng gói `dist/`: phông chữ cục bộ, manifest, service worker, CSP, thẻ chia sẻ. |
 | `tools/make-assets.js` | Vẽ lại icon và ảnh chia sẻ từ hình trong game (cần Playwright). |
 | `VERSION` | Số phiên bản hiện trong Hộ chiếu. |
-| `.github/workflows/deploy.yml` | Tự build và đưa lên GitHub Pages khi đẩy lên nhánh `main`. |
+| `.github/workflows/deploy.yml` | Khi đẩy lên `main`: tự build và đẩy bản chạy lên nhánh `gh-pages`. |
 
 ## Build và chạy thử
 
@@ -30,9 +30,9 @@ Mở http://localhost:8000. Camera và GPS chỉ hoạt động trên HTTPS ho�
 
 ## Phát hành lên GitHub Pages
 
-1. Đẩy mã lên nhánh `main` của kho GitHub.
-2. Trong kho: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-3. Workflow *Deploy GitHub Pages* chạy tự động; địa chỉ game hiện ở trang Actions và Settings → Pages.
+1. Đẩy mã lên nhánh `main`. Workflow *Deploy GitHub Pages* tự build `dist/` và đẩy lên nhánh `gh-pages`.
+2. Một lần duy nhất: **Settings → Pages → Build and deployment → Source: Deploy from a branch → `gh-pages` / `(root)` → Save**.
+3. Game ở https://dotrieu111-beep.github.io/Phieu-Luu-Viet-Nam/
 
 Mỗi lần ra bản mới: sửa `game.html`, tăng `VERSION`, đẩy lên `main`. Service worker tự nhận bản mới và báo người chơi mở lại game.
 
