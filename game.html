@@ -314,7 +314,11 @@ h2{font-size:24px;line-height:1.1;margin:0 0 4px;font-weight:800}
 .starb{position:absolute;bottom:-8px;left:50%;transform:translateX(-50%);font-size:12px;font-weight:800;border-radius:99px;padding:0 7px;background:var(--gold);color:#5a3a00;white-space:nowrap}
 .camhelp{margin:8px 16px 0;text-align:center;font-size:12.5px;color:#cbbdb3}
 #vfc,#vf3{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:move}
-#vf3{cursor:grab}#vf3[hidden],#vfc[hidden]{display:none}
+#vf3{cursor:grab}
+#vrad{position:absolute;right:10px;top:10px;width:66px;height:66px;pointer-events:none;z-index:3}
+#vjoy{position:absolute;left:14px;bottom:14px;width:104px;height:104px;border-radius:50%;background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.55);z-index:3;touch-action:none;backdrop-filter:blur(2px)}
+#vjoy i{position:absolute;left:30px;top:30px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.9);box-shadow:0 2px 8px rgba(0,0,0,.3)}
+#vjoy[hidden],#vrad[hidden]{display:none}#vf3[hidden],#vfc[hidden]{display:none}
 .vf{touch-action:none}
 
 /* nav */
@@ -471,7 +475,7 @@ body.driving #me .ring,body.driving #me .pulse{display:none}
     </div>
     <div class="vfwrap" id="vfwrap">
       <div class="vf" id="vf">
-        <canvas id="vfc"></canvas><canvas id="vf3" hidden></canvas>
+        <canvas id="vfc"></canvas><canvas id="vf3" hidden></canvas><canvas id="vrad" width="132" height="132" hidden></canvas><div id="vjoy" hidden aria-label="Cần điều khiển đi bộ"><i></i></div>
         <img class="ghost" id="ghost" alt="">
         <div class="grid" id="gridov"></div>
         <i class="corner c1"></i><i class="corner c2"></i><i class="corner c3"></i><i class="corner c4"></i>
@@ -3700,13 +3704,14 @@ addEventListener('blur', () => { DRV.keys = {}; DRV.joy = null; });
 document.addEventListener('visibilitychange', () => { if (document.hidden && DRV.on) driveStop(); });
 
 /* --- Phòng chụp ảnh 3D: mỗi địa danh là một sa bàn 3D, người chơi đi vòng quanh và chọn góc chụp --- */
-const { PH, phInit, phDraw, phRef, phRefCam, phScore } = (() => {
+const { PH, phInit, phDraw, phRef, phRefCam, phScore, phHit, EYE } = (() => {
 /* ============================================================
    KHÔNG GIAN CHỤP ẢNH 3D: mỗi địa danh là một cảnh 3D dựng bằng mã (đơn vị: mét).
    Người chơi đi vòng quanh, tiến lùi, đổi tiêu cự để chụp từ mọi góc; ảnh mẫu là một góc chụp đẹp đặt sẵn.
    ============================================================ */
 const PH = { gl: null, ok: null, cam: { yaw: 0, pit: 14, dist: 80, fov: 45, fy: 10 }, ref: {}, mesh: {}, cur: null, raf: 0 };
 PH.gh = () => 0; PH.ce = [0, -100];
+const segD = (x, z) => { const [cx, cz] = PH.ce, L2 = cx * cx + cz * cz || 1, t = Math.max(0, Math.min(1.15, (x * cx + z * cz) / L2)); return Math.hypot(x - cx * t, z - cz * t); };
 const blk = (x, z, rad) => { const [cx, cz] = PH.ce, L2 = cx * cx + cz * cz || 1, t = Math.max(.2, Math.min(1.15, (x * cx + z * cz) / L2)); return Math.hypot(x - cx * t, z - cz * t) < rad + 4 + 6 * t; };
 const vnz = (x, z) => { const i = Math.floor(x), j = Math.floor(z), f = x - i, g = z - j, u = f * f * (3 - 2 * f), v = g * g * (3 - 2 * g), h = (a, b) => hashR(a * 1.7, b * 1.3); return (h(i, j) * (1 - u) + h(i + 1, j) * u) * (1 - v) + (h(i, j + 1) * (1 - u) + h(i + 1, j + 1) * u) * v; };
 const fbm = (x, z) => vnz(x, z) * .55 + vnz(x * 2.1, z * 2.1) * .3 + vnz(x * 4.3, z * 4.3) * .15;
@@ -3778,6 +3783,7 @@ function wall(O, x0, z0, x1, z1, h, th, col, cren = true) {
 /* núi gồ ghề: lưới vòng tròn, màu theo độ cao */
 function mtn(O, x, z, r, h, o = {}) {
   if (o.opt && blk(x, z, r * .9)) return;
+  PH.hills.push({ x, z, r, h, steep: !!o.steep, y: o.y || 0 });
   const N = o.n || 28, M = o.m || 9, sd = o.seed || 1, rough = o.rough ?? .35, col = o.col || [.3, .5, .26], rock = o.rock || [.5, .48, .42], snow = o.snow;
   const pt = (i, j) => { const a = i / N * TAU, t = j / M, nz = fbm(Math.cos(a) * 2 + sd, Math.sin(a) * 2 + t * 3 + sd), k = 1 + (nz - .5) * rough * 1.6;
     if (o.steep) { const rr = r * (1 - Math.pow(t, 3)) * k; return [x + Math.cos(a) * rr, (o.y || 0) + h * t * (.9 + nz * .2), z + Math.sin(a) * rr]; }
@@ -3787,11 +3793,16 @@ function mtn(O, x, z, r, h, o = {}) {
 const karst = (O, x, z, r, h, sd, keep) => mtn(O, x, z, r, h, { opt: !keep, steep: 1, rough: .5, seed: sd, col: [.28, .48, .25], rock: [.55, .55, .5], rockAt: .1, n: 16, m: 7, y: -1 });
 function ground(O, kind, R = 380, o = {}) {
   const C = { grass: [.42, .62, .28], paddy: [.5, .7, .25], sand: [.9, .82, .6], city: [.6, .6, .56], rock: [.55, .52, .45], tea: [.3, .55, .22], dry: [.7, .65, .4], flower: [.45, .62, .3], snow: [.9, .92, .95] }[kind] || [.42, .62, .28];
-  const N = 40, M = 18, amp = o.amp ?? 6, flat = o.flat ?? 45, gh = PH.gh = (px, pz) => { const rr = Math.hypot(px, pz), k = Math.max(0, Math.min(1, (rr - flat) / 120)); return (fbm(px / 90 + 3, pz / 90) - .45) * amp * k * (1 + rr / R * 2); }, P = (i, j) => { const a = i / N * TAU, rr = j === 0 ? 0 : Math.pow(j / M, 1.6) * R, px = Math.cos(a) * rr, pz = Math.sin(a) * rr; return [px, gh(px, pz), pz]; };
+  const N = 40, M = 18, amp = o.amp ?? 6, flat = o.flat ?? 45, gh = PH.gh = (px, pz) => { const rr = Math.hypot(px, pz), k = Math.max(0, Math.min(1, (rr - flat) / 120)) * (.12 + .88 * Math.max(0, Math.min(1, (segD(px, pz) - 15) / 70))); return (fbm(px / 90 + 3, pz / 90) - .45) * amp * k * (1 + rr / R * 2); }, P = (i, j) => { const a = i / N * TAU, rr = j === 0 ? 0 : Math.pow(j / M, 1.6) * R, px = Math.cos(a) * rr, pz = Math.sin(a) * rr; return [px, gh(px, pz), pz]; };
   for (let j = 0; j < M; j++) for (let i = 0; i < N; i++) { const a = P(i, j), b = P(i + 1, j), c = P(i + 1, j + 1), d = P(i, j + 1), v = fbm(a[0] / 25, a[2] / 25); quad(O, a, d, c, b, C.map(q => q * (.85 + v * .3))); }
   if (o.sea) { const S = o.sea; water(O, S[3], .05, [.2, .5, .62], S[0], S[1], S[2]); }
+  /* độ cao đúng theo lưới tam giác đã dựng, để người đi bộ và cây cối đứng sát mặt đất */
+  const Y = []; for (let j = 0; j <= M; j++) { Y[j] = []; for (let i = 0; i <= N; i++) Y[j][i] = P(i, j)[1]; }
+  PH.gh = (px, pz) => { const rr = Math.hypot(px, pz); if (rr >= R) return gh(px, pz); let a = Math.atan2(pz, px); if (a < 0) a += TAU; const fi = a / TAU * N, fj = M * Math.pow(rr / R, 1 / 1.6), i = Math.min(N - 1, Math.floor(fi)), j = Math.min(M - 1, Math.floor(fj)), u = fi - i, v = fj - j;
+    const ya = Y[j][i], yb = Y[j][i + 1], yc = Y[j + 1][i + 1], yd = Y[j + 1][i]; return v >= u ? ya + u * (yc - yd) + v * (yd - ya) : ya + u * (yb - ya) + v * (yc - yb); };
 }
 function water(O, R, y = .1, col = [.25, .52, .6], x = 0, z = 0, R2) {
+  PH.wat.push({ x, z, rx: R2 || R, rz: R, y });
   const N = 48; for (let i = 0; i < N; i++) { const a = i / N * TAU, b = (i + 1) / N * TAU, rr = R2 || R; tri(O, [x, y, z], [x + Math.cos(b) * rr, y, z + Math.sin(b) * rr * (R2 ? R / R2 : 1)], [x + Math.cos(a) * rr, y, z + Math.sin(a) * rr * (R2 ? R / R2 : 1)], col); }
 }
 function forest(O, r, n, x0, z0, rx, rz, o = {}) { for (let i = 0; i < n; i++) { const x = x0 + (r() * 2 - 1) * rx, z = z0 + (r() * 2 - 1) * rz; if (o.avoid && Math.hypot(x, z) < o.avoid) continue; if (o.dry && o.dry(x, z)) continue; if (blk(x, z, (o.s || 7) * .6)) continue; tree(O, x, o.y ?? PH.gh(x, z), z, (o.s || 7) * (.7 + r() * .6), o.palm ? r() < o.palm : false, r()); } }
@@ -3814,7 +3825,7 @@ function fall(O, x, z, w, h, o = {}) {
   mtn(O, x, z + w * .75 + 8, w * .8, h * 2.2, { col: DGREEN, seed: 4, rough: .2 }); bx(O, x, 0, z + 14, w + 30, 20, h, DGREEN); water(O, w * .9, .2, [.3, .62, .6], x, z - 18);
   for (let i = 0; i < 10; i++) pr(O, x - w / 2 + hashR(i, 1) * w, 0, z - 4 - hashR(i, 2) * 6, 2.5, 1.2, 1.5, 6, [.95, .97, 1]);
 }
-function terr(O, x, z, r, h, n, c1, c2) { for (let i = 0; i < n; i++) { const t = i / n; pr(O, x, t * h, z, r * (1 - t * .85), r * (1 - (t + 1 / n) * .85) + r * .02, h / n, 22, i % 2 ? c1 : c2, i * .2, i % 2 ? c2 : c1); } }
+function terr(O, x, z, r, h, n, c1, c2) { PH.hills.push({ x, z, r, h: h * 1.05, steep: false, y: 0 }); for (let i = 0; i < n; i++) { const t = i / n; pr(O, x, t * h, z, r * (1 - t * .85), r * (1 - (t + 1 / n) * .85) + r * .02, h / n, 22, i % 2 ? c1 : c2, i * .2, i % 2 ? c2 : c1); } }
 function bridge(O, x0, x1, z, h, o = {}) {
   const L = x1 - x0, col = o.col || [.85, .85, .85]; bx(O, (x0 + x1) / 2, h, z, L, o.w || 8, 1.2, col);
   if (o.arch) for (let i = 0; i <= 16; i++) { const t = i / 16, u = x0 + L * t, y = h + 1.2 + Math.sin(t * Math.PI) * o.arch; bx(O, u, h + 1.2, z, L / 16, 1, y - h - 1.2 + 1, o.archCol || col); }
@@ -3846,7 +3857,7 @@ const SCN = {
   pass: (O, r, o) => { ground(O, 'grass', 420, { amp: 40, flat: 15 }); for (let i = 0; i < 9; i++) mtn(O, (i - 4) * 90 + (r() - .5) * 40, 120 + r() * 160, 90 + r() * 60, 70 + r() * 80, { seed: i, col: o.dry ? [.55, .6, .35] : [.3, .5, .25], opt: 1 }); const P = []; for (let i = 0; i <= 40; i++) { const t = i / 40; P.push([Math.sin(t * 9) * 40 * (1 - t), 2 + t * 70, -40 + t * 200]); } for (let i = 0; i < 40; i++) { const a = P[i], b = P[i + 1]; quad(O, [a[0] - 3, a[1], a[2]], [a[0] + 3, a[1], a[2]], [b[0] + 3, b[1], b[2]], [b[0] - 3, b[1], b[2]], [.4, .4, .42]); } if (o.river) water(O, 18, .5, [.25, .55, .45], 0, 60, 200); },
   fall: (O, r, o) => { ground(O, 'grass', 380, { amp: 12 }); fall(O, 0, 20, o.w || 60, o.h || 30, { n: o.n || 7 }); forest(O, r, 60, 0, 40, 200, 140, { s: 9, avoid: 40 }); },
   beach: (O, r, o) => { ground(O, 'sand', 380, { flat: 200, amp: 3, sea: [0, -440, 1400, 410] }); forest(O, r, o.palms || 30, 0, 80, 220, 40, { palm: 1, s: 9 }); if (o.rocks) for (let i = 0; i < 8; i++) mtn(O, -120 + r() * 240, -60 - r() * 40, 6 + r() * 10, 4 + r() * 8, { col: [.5, .48, .44], rock: [.5, .48, .44], seed: i, n: 10, m: 4 }); if (o.hills) mtn(O, 160, 120, 140, 60, { seed: 5 }); if (o.boats) for (let i = 0; i < o.boats; i++) boat(O, (r() - .5) * 200, -50 - r() * 80, 1.8, r() * TAU, [.2, .4, .6]); if (o.houses) houses(O, r, o.houses, 0, 110, 220, 40, { h: 18 }); if (o.basalt) for (let i = 0; i < 90; i++) { const a = r() * Math.PI, d = r() * 30; pr(O, Math.cos(a) * d, 0, -10 - Math.sin(a) * d * .5, 1.4, 1.4, 1 + r() * 6, 6, [.32, .3, .3]); } if (o.lighthouse) { mtn(O, 90, -20, 40, 25, { col: [.5, .55, .35], seed: 9 }); pr(O, 90, 22, -20, 2.4, 1.8, 16, 10, WHITE); pr(O, 90, 38, -20, 2, 2, 2.5, 10, [.85, .2, .15]); } if (o.sunset) PH.sky = 'sunset'; },
-  dunes: (O, r, o) => { const N = 60; for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const P = (a, b) => { const x = (a / N - .5) * 700, z = (b / N - .5) * 700; return [x, Math.abs(Math.sin(x / 40 + fbm(x / 80, z / 80) * 3)) * 14 * fbm(x / 120 + 2, z / 120) + fbm(x / 30, z / 30) * 4, z]; }; quad(O, P(i, j), P(i, j + 1), P(i + 1, j + 1), P(i + 1, j), [.95, .78, .5]); } },
+  dunes: (O, r, o) => { const N = 60; PH.gh = (x, z) => Math.abs(Math.sin(x / 40 + fbm(x / 80, z / 80) * 3)) * 14 * fbm(x / 120 + 2, z / 120) + fbm(x / 30, z / 30) * 4 + .6; for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const P = (a, b) => { const x = (a / N - .5) * 700, z = (b / N - .5) * 700; return [x, Math.abs(Math.sin(x / 40 + fbm(x / 80, z / 80) * 3)) * 14 * fbm(x / 120 + 2, z / 120) + fbm(x / 30, z / 30) * 4, z]; }; quad(O, P(i, j), P(i, j + 1), P(i + 1, j + 1), P(i + 1, j), [.95, .78, .5]); } },
   church: (O, r, o) => { ground(O, o.g || 'city', 380, { flat: 80 }); church(O, 0, 0, o.s || 1.4, o.col || [.75, .4, .32], { spire: o.spire, twin: o.twin, roof: o.roof }); forest(O, r, 30, 0, 0, 160, 160, { avoid: 60, s: 9, palm: o.palm }); if (o.city) houses(O, r, 50, 0, 0, 240, 240, { avoid: 90, h: 16 }); if (o.ruin) { water(O, 300, .3, [.3, .55, .62], 0, -200); } },
   colonial: (O, r, o) => { ground(O, 'city', 380, { flat: 120 }); colonial(O, 0, 0, o.s || 1.2, o.col || [.95, .88, .65], o); houses(O, r, 50, 0, 0, 260, 260, { avoid: 80, h: 18 }); forest(O, r, 30, 0, -40, 160, 60, { avoid: 50, s: 9 }); },
   cham: (O, r, o) => { ground(O, o.g || 'dry', 380, { flat: 60 }); for (const [x, z, s] of o.t || [[0, 0, 10]]) cham(O, x, z, s); forest(O, r, 40, 0, 0, 220, 200, { avoid: 50, s: 8, palm: .4 }); if (o.sea) water(O, 500, .05, [.22, .5, .62], 0, -600); if (o.ruins) for (let i = 0; i < 6; i++) bx(O, (r() - .5) * 90, 0, 30 + r() * 50, 6, 6, 3 + r() * 4, BRICK, r()); },
@@ -3922,22 +3933,29 @@ function phInit() {
 }
 function phScene(id) {
   if (PH.mesh[id]) return PH.mesh[id];
-  const d = PHS[id] || ['temple', {}, [190, 10, 90, 45, 8]], O = [], r = rng(hashStr(id)); PH.sky = 'day'; PH.gh = () => 0; { const q = d[2], a = q[0] * Math.PI / 180, dd = q[2] * Math.cos(q[1] * Math.PI / 180); PH.ce = [Math.sin(a) * dd, Math.cos(a) * dd]; }
+  const d = PHS[id] || ['temple', {}, [190, 10, 90, 45, 8]], O = [], r = rng(hashStr(id)); PH.sky = 'day'; PH.gh = () => 0; PH.hills = []; PH.wat = []; { const q = d[2], a = q[0] * Math.PI / 180, dd = q[2] * Math.cos(q[1] * Math.PI / 180); PH.ce = [Math.sin(a) * dd, Math.cos(a) * dd]; }
   try { SCN[d[0]](O, r, d[1]); } catch (e) { console.warn(id, e); }
   const sky = SKIES[PH.sky], S = [], N = 32, R = 1400; for (let j = 0; j < 8; j++) for (let i = 0; i < N; i++) { const P = (a, b) => { const t = b / 8, th = a / N * TAU, ph = t * Math.PI / 2; return [Math.cos(th) * Math.cos(ph) * R, Math.sin(ph) * R - 60, Math.sin(th) * Math.cos(ph) * R]; }, ca = mixc(sky[1], sky[0], j / 8), cb = mixc(sky[1], sky[0], (j + 1) / 8);
     const a = P(i, j), b = P(i + 1, j), c = P(i + 1, j + 1), dd = P(i, j + 1); S.push(...a, ...ca, ...b, ...ca, ...c, ...cb, ...a, ...ca, ...c, ...cb, ...dd, ...cb); }
   const gl = PH.gl, all = new Float32Array(S.concat(O)), B = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, B); gl.bufferData(gl.ARRAY_BUFFER, all, gl.STATIC_DRAW);
-  return PH.mesh[id] = { B, n: all.length / 6, ref: d[2], fog: sky[1] };
+  return PH.mesh[id] = { B, n: all.length / 6, ref: d[2], fog: sky[1], gh: PH.gh, hills: PH.hills, wat: PH.wat };
 }
 function phMat(c, asp) {
-  const yaw = c.yaw * Math.PI / 180, pit = c.pit * Math.PI / 180, E = [Math.sin(yaw) * Math.cos(pit) * c.dist, c.fy + Math.sin(pit) * c.dist, Math.cos(yaw) * Math.cos(pit) * c.dist], T = [0, c.fy, 0];
-  const f = [T[0] - E[0], T[1] - E[1], T[2] - E[2]], fl = Math.hypot(...f); f.forEach((v, i) => f[i] = v / fl);
+  const hh = c.h * Math.PI / 180, pp = c.p * Math.PI / 180, E = [c.x, c.y, c.z], f = [-Math.sin(hh) * Math.cos(pp), Math.sin(pp), -Math.cos(hh) * Math.cos(pp)];
   let R = [-f[2], 0, f[0]]; const rl = Math.hypot(...R) || 1; R = R.map(v => v / rl);
   const U = [R[1] * f[2] - R[2] * f[1], R[2] * f[0] - R[0] * f[2], R[0] * f[1] - R[1] * f[0]], d = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
   const V = [R[0], U[0], -f[0], 0, R[1], U[1], -f[1], 0, R[2], U[2], -f[2], 0, -d(R, E), -d(U, E), d(f, E), 1];
-  const ty = Math.tan(c.fov * Math.PI / 360), n = .5, fr = 3000, P = [1 / (ty * asp), 0, 0, 0, 0, 1 / ty, 0, 0, 0, 0, (fr + n) / (n - fr), -1, 0, 0, 2 * fr * n / (n - fr), 0];
+  const ty = Math.tan(c.fov * Math.PI / 360), n = .15, fr = 3000, P = [1 / (ty * asp), 0, 0, 0, 0, 1 / ty, 0, 0, 0, 0, (fr + n) / (n - fr), -1, 0, 0, 2 * fr * n / (n - fr), 0];
   const M = new Float32Array(16); for (let a = 0; a < 4; a++) for (let b = 0; b < 4; b++) { let s = 0; for (let k = 0; k < 4; k++) s += P[k * 4 + b] * V[a * 4 + k]; M[a * 4 + b] = s; } return M;
 }
+/* mặt đất dưới chân: độ cao (gồm đồi núi) và có bị vách đá chắn không */
+function phHit(id, x, z) {
+  const m = phScene(id); let y = m.gh(x, z), b = Math.hypot(x, z) > 370;
+  for (const H of m.hills) { const rr = Math.hypot(x - H.x, z - H.z); if (rr >= H.r) continue; const t = 1 - rr / H.r; if (H.steep) { if (t > .1) b = true; continue; } y = Math.max(y, H.y + H.h * (.5 * t + .5 * (1 - (1 - t) * (1 - t))) * 1.08); }
+  for (const w of m.wat) if (((x - w.x) / w.rx) ** 2 + ((z - w.z) / w.rz) ** 2 < 1) y = Math.max(y, w.y);
+  return { y, b };
+}
+const EYE = 1.7, fwdOf = c => { const hh = c.h * Math.PI / 180, pp = c.p * Math.PI / 180; return [-Math.sin(hh) * Math.cos(pp), Math.sin(pp), -Math.cos(hh) * Math.cos(pp)]; };
 function phDraw(id, c, w, h) {
   const gl = PH.gl, cv = gl.canvas, m = phScene(id); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
   gl.viewport(0, 0, w, h); gl.clearColor(m.fog[0], m.fog[1], m.fog[2], 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.enable(gl.DEPTH_TEST);
@@ -3945,7 +3963,8 @@ function phDraw(id, c, w, h) {
   gl.bindBuffer(gl.ARRAY_BUFFER, m.B); const ap = P.a('p'), ac2 = P.a('c'); gl.enableVertexAttribArray(ap); gl.enableVertexAttribArray(ac2); gl.vertexAttribPointer(ap, 3, gl.FLOAT, false, 24, 0); gl.vertexAttribPointer(ac2, 3, gl.FLOAT, false, 24, 12);
   gl.drawArrays(gl.TRIANGLES, 0, m.n);
 }
-const phRefCam = id => { const r = (PHS[id] || [0, 0, [190, 10, 90, 45, 8]])[2]; return { yaw: r[0], pit: r[1], dist: r[2], fov: r[3], fy: r[4] }; };
+/* góc mẫu: người đứng dưới đất ở hướng và khoảng cách đặt trước, nhìn về chủ thể */
+const phRefCam = id => { const r = phScene(id).ref, a = r[0] * Math.PI / 180, dh = r[2] * Math.cos(r[1] * Math.PI / 180), x = Math.sin(a) * dh, z = Math.cos(a) * dh, y = phHit(id, x, z).y + EYE; return { x, y, z, h: r[0], p: Math.atan2(r[4] - y, dh) * 180 / Math.PI, fov: r[3], ty: r[4], dh }; };
 /* ảnh mẫu 3D: chụp sẵn ở góc đặt trước, dùng làm ảnh mờ dẫn đường và để chấm điểm */
 function phRef(id) {
   if (PH.ref[id]) return PH.ref[id];
@@ -3956,12 +3975,12 @@ function phRef(id) {
 function phScore(id, cv, cam) {
   const A = features(cv), B = phRef(id).feat, r = phRefCam(id);
   const colorRaw = .5 * inter(A.hg, B.hg) + .5 * (A.hq.reduce((s, h, i) => s + inter(h, B.hq[i]), 0) / 4), color = clamp01((colorRaw - CAL.c0) / (CAL.c1 - CAL.c0));
-  let dy = Math.abs(((cam.yaw - r.yaw) % 360 + 540) % 360 - 180); const dp = Math.abs(cam.pit - r.pit), dd = Math.abs(Math.log(cam.dist / r.dist)), df = Math.abs(Math.log(Math.tan(cam.fov * Math.PI / 360) / Math.tan(r.fov * Math.PI / 360)));
-  const layout = clamp01(1 - (dy / 30) ** 1.3 - (dp / 18) ** 1.3 - (dd / .45) ** 1.3 - (df / .4) ** 1.3);
+  const dpos = Math.hypot(cam.x - r.x, cam.z - r.z) / r.dh, fa = fwdOf(cam), fb = fwdOf(r), ang = Math.acos(Math.max(-1, Math.min(1, fa[0] * fb[0] + fa[1] * fb[1] + fa[2] * fb[2]))) * 180 / Math.PI, df = Math.abs(Math.log(Math.tan(cam.fov * Math.PI / 360) / Math.tan(r.fov * Math.PI / 360)));
+  const layout = clamp01(1 - (dpos / .3) ** 1.3 - (ang / 14) ** 1.3 - (df / .4) ** 1.3);
   return { color: Math.round(color * 100), layout: Math.round(layout * 100), total: Math.round((.45 * color + .55 * layout) * 100), colorRaw, layoutRaw: layout };
 }
 
-return { PH, phInit, phDraw, phRef, phRefCam, phScore };
+return { PH, phInit, phDraw, phRef, phRefCam, phScore, phHit, EYE };
 })();
 const ph3 = () => !NO3D && phInit();
 const refURL = id => { if (ph3()) try { return phRef(id).url; } catch (e) { console.warn(e); } return full(id).url; };
@@ -4287,7 +4306,7 @@ function renderDetail(id) {
   const l = byId(id), d = S.done[id], h = S.hints[id] || 0, here = id === S.at;
   let go;
   if (here) go = `<button class="btn red big" data-act="opencam" data-id="${id}">${IC.cam} Mở máy ảnh</button>
-    <p class="small" style="text-align:center;margin-top:10px">${ph3() ? 'Đi vòng quanh địa danh, tìm đúng góc như ảnh mẫu' : 'Kéo và phóng to khung ngắm cho khớp ảnh mẫu'} · đạt ${PASS}% nhận ${l.rewardCoins} Xu${d ? ' (đã nhận)' : ''} · ★★ từ 85% · ★★★ từ 95%</p>`;
+    <p class="small" style="text-align:center;margin-top:10px">${ph3() ? 'Đi bộ quanh địa danh, tìm đúng chỗ đứng và hướng nhìn như ảnh mẫu' : 'Kéo và phóng to khung ngắm cho khớp ảnh mẫu'} · đạt ${PASS}% nhận ${l.rewardCoins} Xu${d ? ' (đã nhận)' : ''} · ★★ từ 85% · ★★★ từ 95%</p>`;
   else { const opts = tripOptions(here(), l), t = cheapest(opts); go = `<div class="box"><b>Bạn chưa ở đây.</b><div class="small">Cách vị trí hiện tại ${fmtKm(kmTo(here(), l))} · ${opts.map(o => MODES[o.m].e).join(' ')} · rẻ nhất ${t.cost} Xu (${MODES[t.m].n.toLowerCase()})</div></div>
     <button class="btn red big" data-act="pin" data-id="${id}">Lên đường tới ${esc(l.short)}</button>`; }
   $('#v-detail').innerHTML = `
@@ -4324,8 +4343,8 @@ function camFrame(now) {
 function openCam(id) {
   CAM.id = curId = id; const l = byId(id); CAM.m3 = ph3();
   $('#camTitle').textContent = l.name; $('#ghost').src = refURL(id); applyOpacity();
-  $('#vfc').hidden = CAM.m3; $('#vf3').hidden = !CAM.m3;
-  $('#camhelp').textContent = CAM.m3 ? 'Kéo để đi vòng quanh · chụm hai ngón hoặc lăn chuột để tiến, lùi · thanh Thu phóng đổi tiêu cự' : 'Kéo để di chuyển khung · chụm hai ngón, lăn chuột hoặc kéo thanh để phóng to';
+  $('#vfc').hidden = CAM.m3; $('#vf3').hidden = !CAM.m3; $('#vjoy').hidden = $('#vrad').hidden = !CAM.m3; WALK.k = {}; WALK.j = [0, 0]; CAM.tl = 0;
+  $('#camhelp').textContent = CAM.m3 ? (matchMedia('(pointer:coarse)').matches ? 'Cần điều khiển để đi bộ (đẩy hết cỡ để chạy) · kéo màn hình để nhìn quanh · chụm hai ngón để thu phóng' : 'W A S D để đi bộ (giữ Shift để chạy) · ← → để quay · kéo chuột để nhìn quanh · lăn chuột để thu phóng') : 'Kéo để di chuyển khung · chụm hai ngón, lăn chuột hoặc kéo thanh để phóng to';
   const z = $('#zoom'); z.max = CAM.m3 ? 420 : 238;
   if (CAM.m3) cam3Reset(); else { CAM.v = { x: 0, y: 0, w: WW }; camClamp(); }
   $('#cam').classList.add('on'); $('#cam').setAttribute('aria-hidden', 'false');
@@ -4333,16 +4352,40 @@ function openCam(id) {
 }
 /* máy ảnh 3D: quỹ đạo quanh địa danh (yaw, pit độ; dist mét; fov độ) */
 const FOV0 = 70, fovOf = v => 2 * Math.atan(Math.tan(FOV0 * Math.PI / 360) * 100 / v) * 180 / Math.PI, zOf = f => 100 * Math.tan(FOV0 * Math.PI / 360) / Math.tan(f * Math.PI / 360);
-function cam3Reset() { const r = phRefCam(CAM.id), sg = Math.random() < .5 ? -1 : 1; CAM.c = { yaw: r.yaw + sg * (35 + Math.random() * 20), pit: Math.min(60, r.pit + 8 + Math.random() * 8), dist: r.dist * 1.45, fov: Math.min(FOV0, r.fov * 1.35), fy: r.fy }; cam3Clamp(); }
-function cam3Clamp() { const c = CAM.c, r = phRefCam(CAM.id); c.yaw = (c.yaw % 360 + 360) % 360; c.pit = Math.max(-4, Math.min(80, c.pit)); c.dist = Math.max(r.dist * .35, Math.min(r.dist * 2.6, c.dist)); c.fov = Math.max(16, Math.min(FOV0, c.fov));
+const WALK = { k: {}, j: [0, 0], t: 0 };
+function cam3Reset() {
+  const r = phRefCam(CAM.id), sg = Math.random() < .5 ? -1 : 1;
+  for (let i = 0; i < 16; i++) { const a = (r.h + sg * (i % 2 ? -1 : 1) * (55 + i * 9)) * Math.PI / 180, d = r.dh * (1.3 + i * .04), x = Math.sin(a) * d, z = Math.cos(a) * d;
+    if (!phHit(CAM.id, x, z).b || i === 15) { CAM.c = { x, z, y: 0, h: a * 180 / Math.PI, p: 0, fov: Math.min(FOV0, r.fov * 1.3) }; break; } }
+  cam3Clamp(); CAM.c.p = Math.atan2(r.ty - CAM.c.y, Math.hypot(CAM.c.x, CAM.c.z)) * 180 / Math.PI; cam3Clamp();
+}
+function cam3Clamp() { const c = CAM.c; c.h = (c.h % 360 + 360) % 360; c.p = Math.max(-60, Math.min(70, c.p)); c.fov = Math.max(16, Math.min(FOV0, c.fov)); c.y = phHit(CAM.id, c.x, c.z).y + EYE;
   const z = zOf(c.fov); $('#zoom').value = Math.round(z); $('#zoomV').textContent = (z / 100).toFixed(1).replace('.', ',') + '×'; CAM.dirty = 1; }
+function cam3Move(dt) {
+  const K = WALK.k, c = CAM.c, fw = (K.KeyW || K.ArrowUp ? 1 : 0) - (K.KeyS || K.ArrowDown ? 1 : 0) - WALK.j[1], st = (K.KeyD ? 1 : 0) - (K.KeyA ? 1 : 0) + WALK.j[0], tn = (K.ArrowLeft || K.KeyQ ? 1 : 0) - (K.ArrowRight || K.KeyE ? 1 : 0);
+  if (tn) { c.h += tn * 70 * dt; CAM.dirty = 1; }
+  if (!fw && !st) { WALK.t = 0; return tn !== 0; }
+  const run = K.ShiftLeft || K.ShiftRight || Math.hypot(...WALK.j) > .92, v = (run ? 16 : 6) * dt, hh = c.h * Math.PI / 180, fx = -Math.sin(hh), fz = -Math.cos(hh), rx = Math.cos(hh), rz = -Math.sin(hh);
+  const dx = (fx * fw + rx * st) * v, dz = (fz * fw + rz * st) * v;
+  if (!phHit(CAM.id, c.x + dx, c.z + dz).b) { c.x += dx; c.z += dz; } else if (!phHit(CAM.id, c.x + dx, c.z).b) c.x += dx; else if (!phHit(CAM.id, c.x, c.z + dz).b) c.z += dz;
+  WALK.t += v; cam3Clamp(); c.y += Math.sin(WALK.t * 1.1) * .06; return true;
+}
+function drawRadar() {
+  const cv = $('#vrad'), x = cv.getContext('2d'), S = cv.width, c = CAM.c, r = phRefCam(CAM.id), k = S * .42 / Math.max(r.dh * 1.7, Math.hypot(c.x, c.z) * 1.1);
+  x.clearRect(0, 0, S, S); x.fillStyle = 'rgba(20,30,25,.55)'; x.beginPath(); x.arc(S / 2, S / 2, S / 2 - 1, 0, TAU); x.fill();
+  x.strokeStyle = 'rgba(255,255,255,.25)'; x.beginPath(); x.arc(S / 2, S / 2, r.dh * k, 0, TAU); x.stroke();
+  x.fillStyle = '#e0453a'; x.beginPath(); x.arc(S / 2, S / 2, S * .06, 0, TAU); x.fill();
+  const px = S / 2 + c.x * k, py = S / 2 + c.z * k, hh = c.h * Math.PI / 180; x.save(); x.translate(px, py); x.rotate(-hh); x.fillStyle = '#ffd34d'; x.beginPath(); x.moveTo(0, -S * .1); x.lineTo(S * .065, S * .06); x.lineTo(-S * .065, S * .06); x.closePath(); x.fill(); x.restore();
+}
 function cam3Frame(now) {
-  const c = $('#vfc'); if (CAM.dirty || CAM.lastW !== c.width) { CAM.dirty = 0; CAM.lastW = c.width; try { phDraw(CAM.id, CAM.c, c.width, c.height); } catch (e) { console.warn(e); } }
+  const c = $('#vfc'), dt = Math.min(.1, (now - (CAM.tl || now)) / 1000); CAM.tl = now;
+  if (cam3Move(dt)) CAM.dirty = 1;
+  if (CAM.dirty || CAM.lastW !== c.width) { CAM.dirty = 0; CAM.lastW = c.width; try { phDraw(CAM.id, CAM.c, c.width, c.height); drawRadar(); } catch (e) { console.warn(e); } }
   CAM.cur = 1; CAM.raf = requestAnimationFrame(cam3Frame);
 }
 function closeCam() { cancelAnimationFrame(CAM.raf); $('#cam').classList.remove('on'); $('#cam').setAttribute('aria-hidden', 'true'); }
 function applyOpacity() { const v = +$('#opac').value; $('#ghost').style.opacity = v / 100; $('#opacV').textContent = v + '%'; }
-function camZoomAt(px, py, f) { if (CAM.m3) { CAM.c.dist *= f; cam3Clamp(); return; } const r = $('#vf').getBoundingClientRect(), v = CAM.v, k = v.w / r.width, wx = v.x + (px - r.left) * k, wy = v.y + (py - r.top) * k; v.w *= f; v.w = Math.max(WW * .42, Math.min(WW, v.w)); const k2 = v.w / r.width; v.x = wx - (px - r.left) * k2; v.y = wy - (py - r.top) * k2; camClamp(); }
+function camZoomAt(px, py, f) { if (CAM.m3) { CAM.c.fov *= f; cam3Clamp(); return; } const r = $('#vf').getBoundingClientRect(), v = CAM.v, k = v.w / r.width, wx = v.x + (px - r.left) * k, wy = v.y + (py - r.top) * k; v.w *= f; v.w = Math.max(WW * .42, Math.min(WW, v.w)); const k2 = v.w / r.width; v.x = wx - (px - r.left) * k2; v.y = wy - (py - r.top) * k2; camClamp(); }
 function snap() {
   if (!CAM.cur) return;
   SFX.shutter(); const f = $('#flash'); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go');
@@ -4358,7 +4401,7 @@ function snap() {
   vf.addEventListener('pointerdown', e => { vf.setPointerCapture(e.pointerId); CAM.ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY }); if (CAM.ptrs.size === 2) { const [a, b] = [...CAM.ptrs.values()]; CAM.pinch = Math.hypot(a.x - b.x, a.y - b.y); } });
   vf.addEventListener('pointermove', e => {
     const p = CAM.ptrs.get(e.pointerId); if (!p) return; const r = vf.getBoundingClientRect(), k = CAM.v.w / r.width;
-    if (CAM.m3 && CAM.ptrs.size === 1) { const kk = 180 / r.width * CAM.c.fov / 45; CAM.c.yaw -= (e.clientX - p.x) * kk; CAM.c.pit += (e.clientY - p.y) * kk * .7; p.x = e.clientX; p.y = e.clientY; cam3Clamp(); }
+    if (CAM.m3 && CAM.ptrs.size === 1) { const kk = 1.2 * CAM.c.fov / r.width; CAM.c.h += (e.clientX - p.x) * kk; CAM.c.p += (e.clientY - p.y) * kk; p.x = e.clientX; p.y = e.clientY; cam3Clamp(); }
     else if (CAM.ptrs.size === 1) { CAM.v.x -= (e.clientX - p.x) * k; CAM.v.y -= (e.clientY - p.y) * k; p.x = e.clientX; p.y = e.clientY; camClamp(); }
     else { p.x = e.clientX; p.y = e.clientY; const [a, b] = [...CAM.ptrs.values()], d = Math.hypot(a.x - b.x, a.y - b.y); if (CAM.pinch && d) camZoomAt((a.x + b.x) / 2, (a.y + b.y) / 2, CAM.pinch / d); CAM.pinch = d; }
   });
@@ -4366,10 +4409,19 @@ function snap() {
   vf.addEventListener('pointerup', up); vf.addEventListener('pointercancel', up);
   vf.addEventListener('wheel', e => { e.preventDefault(); camZoomAt(e.clientX, e.clientY, Math.exp(e.deltaY * .0015)); }, { passive: false });
   $('#zoom').addEventListener('input', e => { if (CAM.m3) { CAM.c.fov = fovOf(+e.target.value); cam3Clamp(); return; } const v = CAM.v, cx = v.x + v.w / 2, cy = v.y + v.w * 2 / 3; v.w = WW / (e.target.value / 100); v.x = cx - v.w / 2; v.y = cy - v.w * 2 / 3; camClamp(); });
+  addEventListener('keyup', e => { delete WALK.k[e.code]; });
+  addEventListener('blur', () => { WALK.k = {}; });
+  /* cần điều khiển đi bộ trong khung ngắm */
+  const jy = $('#vjoy'), kn = jy.querySelector('i'); let jid = null;
+  const jset = e => { const r = jy.getBoundingClientRect(), R = r.width / 2; let dx = (e.clientX - r.left - R) / R, dy = (e.clientY - r.top - R) / R; const l = Math.hypot(dx, dy); if (l > 1) { dx /= l; dy /= l; } WALK.j = [dx, dy]; kn.style.transform = `translate(${dx * R * .55}px,${dy * R * .55}px)`; };
+  jy.addEventListener('pointerdown', e => { e.stopPropagation(); jid = e.pointerId; jy.setPointerCapture(jid); jset(e); });
+  jy.addEventListener('pointermove', e => { if (e.pointerId === jid) { e.stopPropagation(); jset(e); } });
+  const jup = e => { if (e.pointerId !== jid) return; e.stopPropagation(); jid = null; WALK.j = [0, 0]; kn.style.transform = ''; };
+  jy.addEventListener('pointerup', jup); jy.addEventListener('pointercancel', jup);
   addEventListener('keydown', e => {
     if (!$('#cam').classList.contains('on')) return; const v = CAM.v, s = v.w * .03;
     const k = { ArrowLeft: [-s, 0], ArrowRight: [s, 0], ArrowUp: [0, -s], ArrowDown: [0, s] }[e.key];
-    if (k && CAM.m3) { e.preventDefault(); CAM.c.yaw -= k[0] / s * 3; CAM.c.pit -= k[1] / s * 2; cam3Clamp(); }
+    if (CAM.m3 && /^(Key[WASDQE]|Arrow|Shift)/.test(e.code)) { e.preventDefault(); WALK.k[e.code] = 1; }
     else if (k) { e.preventDefault(); v.x += k[0]; v.y += k[1]; camClamp(); }
     else if (e.key === '+' || e.key === '=') { const r = vf.getBoundingClientRect(); camZoomAt(r.left + r.width / 2, r.top + r.height / 2, 1 / 1.08); }
     else if (e.key === '-') { const r = vf.getBoundingClientRect(); camZoomAt(r.left + r.width / 2, r.top + r.height / 2, 1.08); }
@@ -4411,7 +4463,7 @@ function renderScore(id, s, cv) {
     newBadges = checkBadges();
     save();
   }
-  const msgFail = s.m3 ? (s.total >= 55 ? 'Gần lắm rồi! Đi vòng thêm chút nữa và chỉnh tiêu cự cho khớp ảnh mẫu.' : 'Góc chụp còn lệch. Tăng “ảnh mờ dẫn đường” lên 60–80%, đi vòng quanh cho tới khi các khối trùng nhau, rồi tiến lùi và chỉnh thu phóng.') : s.total >= 55 ? 'Gần lắm rồi! Kéo khung thêm một chút và chỉnh độ phóng to cho khớp ảnh mẫu.' : s.total >= 35 ? 'Khung còn lệch khá nhiều. Tăng “ảnh mờ dẫn đường” lên 60–80% rồi kéo, phóng to cho các đường nét trùng nhau.' : 'Khung ngắm chưa đúng chỗ. Hãy phóng to (chụm hai ngón hoặc kéo thanh thu phóng) rồi tìm đúng góc trong ảnh mẫu.';
+  const msgFail = s.m3 ? (s.total >= 55 ? 'Gần lắm rồi! Bước thêm vài bước và chỉnh hướng nhìn cho khớp ảnh mẫu.' : 'Chỗ đứng còn xa góc mẫu. Xem bản đồ nhỏ góc phải: đi vòng quanh địa danh, tăng “ảnh mờ dẫn đường” lên 60–80% rồi bước tới lui cho các khối trùng nhau.') : s.total >= 55 ? 'Gần lắm rồi! Kéo khung thêm một chút và chỉnh độ phóng to cho khớp ảnh mẫu.' : s.total >= 35 ? 'Khung còn lệch khá nhiều. Tăng “ảnh mờ dẫn đường” lên 60–80% rồi kéo, phóng to cho các đường nét trùng nhau.' : 'Khung ngắm chưa đúng chỗ. Hãy phóng to (chụm hai ngón hoặc kéo thanh thu phóng) rồi tìm đúng góc trong ảnh mẫu.';
   const C = 2 * Math.PI * 52;
   $('#resBody').innerHTML = `
     <div class="box fade">
@@ -4419,7 +4471,7 @@ function renderScore(id, s, cv) {
         <div class="ring"><svg width="120" height="120"><circle cx="60" cy="60" r="52" fill="none" stroke="var(--soft)" stroke-width="12"/><circle id="ringC" cx="60" cy="60" r="52" fill="none" stroke="${pass ? '#0e6b5c' : '#c0262d'}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C}" style="transition:stroke-dashoffset 1.1s ease"/></svg><b id="ringN">0%</b><small>Độ khớp</small></div>
         <div>
           <div class="metric c"><div><span>Màu sắc · ${s.m3 ? 45 : 60}%</span><span>${s.color}%</span></div><div class="bar"><b style="width:0" data-w="${s.color}"></b></div></div>
-          <div class="metric l"><div><span>${s.m3 ? 'Góc chụp · 55' : 'Bố cục · 40'}%</span><span>${s.layout}%</span></div><div class="bar"><b style="width:0" data-w="${s.layout}"></b></div></div>
+          <div class="metric l"><div><span>${s.m3 ? 'Chỗ đứng, hướng nhìn · 55' : 'Bố cục · 40'}%</span><span>${s.layout}%</span></div><div class="bar"><b style="width:0" data-w="${s.layout}"></b></div></div>
           <div class="small">Mốc đạt ${mark}% · ★★ 85% · ★★★ 95%</div>
         </div>
       </div>
