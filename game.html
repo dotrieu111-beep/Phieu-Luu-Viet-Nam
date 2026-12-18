@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Săn Ảnh Xuyên Việt</title>
+<title>Vietnam Adventure · Săn Ảnh Xuyên Việt</title>
 <meta name="claude:search" content="Săn Ảnh Xuyên Việt là game du lịch ảo trên bản đồ Việt Nam: người chơi đi qua 112 địa danh trên 34 tỉnh, thành sau sắp xếp, đến nơi thì căn máy ảnh trong game khớp khung ảnh mẫu để nhận xu và tem hộ chiếu. Giao diện như sổ tay du lịch kết hợp máy ảnh Polaroid, có ảnh mờ dẫn đường, chấm điểm màu sắc và bố cục ngay trên trình duyệt. Thể loại geo-hunt, photo matching, scavenger hunt.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -322,7 +322,7 @@ h2{font-size:24px;line-height:1.1;margin:0 0 4px;font-weight:800}
 .vf{touch-action:none}
 
 /* nav */
-nav{position:absolute;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:6;background:var(--card);border-radius:20px;box-shadow:0 8px 24px rgba(40,10,0,.22);display:grid;grid-template-columns:1fr 1fr;padding:6px;gap:6px;transition:transform .3s,opacity .3s;border:1px solid var(--line)}
+nav{position:absolute;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:6;background:var(--card);border-radius:20px;box-shadow:0 8px 24px rgba(40,10,0,.22);display:grid;grid-template-columns:1fr 1fr 1fr;padding:6px;gap:6px;transition:transform .3s,opacity .3s;border:1px solid var(--line)}
 nav.hide{transform:translateY(130%);opacity:0;pointer-events:none}
 nav button{border:0;background:none;border-radius:14px;min-height:50px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:800;font-size:15px;color:var(--mute)}
 nav button.on{background:var(--red);color:#fff}
@@ -447,6 +447,36 @@ body.driving #me .ring,body.driving #me .pulse{display:none}
 .darr .btn{min-height:40px;font-size:14px;padding:6px 10px;white-space:nowrap}
 @keyframes darr{from{transform:translateY(16px);opacity:0}}
 .roadn{fill:none;stroke:rgba(255,250,236,.75);stroke-width:1;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---- Cuộc sống lữ khách ---- */
+.lifep{cursor:pointer;gap:8px;padding:5px 11px}.lifep #enp.low{color:#ffd0a0}
+nav button{position:relative}nav .dot,.ltabs .dot{display:inline-grid;place-items:center;min-width:18px;height:18px;border-radius:9px;background:var(--gold);color:#3a2200;font-size:11px;font-weight:900;padding:0 4px}
+nav .dot{position:absolute;top:3px;right:calc(50% - 26px)}.dot[hidden]{display:none!important}
+nav button{flex-direction:column;gap:1px;font-size:13px;min-height:54px}
+.lifev{max-width:720px;margin:0 auto}
+.lifehead{display:flex;gap:14px;align-items:center;background:linear-gradient(135deg,#1d3b34,#0e2a24);color:#f3ead8;border-radius:22px;padding:16px;margin-bottom:12px;box-shadow:var(--shadow)}
+.lifehead h2{margin:0;font-size:20px;color:#fff}.lifehead .small{color:#cfe3da}.lh-av{cursor:pointer;flex:none;border-radius:50%;box-shadow:0 0 0 3px rgba(244,180,26,.7)}
+.lh-t{flex:1;min-width:0}.lv{font-size:13px;background:var(--gold);color:#3a2200;border-radius:99px;padding:2px 9px;vertical-align:middle}
+.lstats{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:center;margin-top:8px;font-size:13px;font-weight:700}
+.lbar{height:8px;border-radius:99px;background:rgba(127,127,127,.25);overflow:hidden}.lbar i{display:block;height:100%;border-radius:99px;transition:width .5s}
+.lbar.hp i{background:linear-gradient(90deg,#e2483f,#ff7a6e)}.lbar.en i{background:linear-gradient(90deg,#f2b631,#ffe07a)}.lbar.xp i{background:linear-gradient(90deg,#2fa58a,#6fe0c3)}
+.lifehead .warn{color:#ffcf9a;margin-top:6px}.warn{color:var(--red)}.okc{color:var(--jade)}
+.ltabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:12px}.ltabs button{border:1px solid var(--line);background:var(--card);border-radius:14px;min-height:44px;font-weight:800;color:var(--mute)}.ltabs button.on{background:var(--jade);color:#fff;border-color:var(--jade)}
+.job,.quest,.leg{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.box h4+.job,.box h4+.quest,.box h4+.leg{border-top:0}
+.job>div,.quest>div,.leg>div{flex:1;min-width:0}.job .btn,.quest .btn{width:auto;min-width:78px;min-height:40px;font-size:14px;padding:6px 10px}.job.no{opacity:.72}
+.je{font-size:26px;width:38px;text-align:center;flex:none}.df{font-style:normal;font-size:12px;color:var(--mute);font-weight:700}.why{color:var(--red)}
+.quest.cl{opacity:.55}.quest .lbar{margin:6px 0 3px}
+.lifegain{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0 14px}.lifegain span{background:var(--soft);border-radius:99px;padding:5px 12px;font-weight:800}
+.secs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.secs span{background:var(--soft);border-radius:99px;padding:4px 10px;font-size:13px;font-weight:700}
+.ln{width:26px;height:26px;border-radius:50%;background:var(--jade);color:#fff;display:grid;place-items:center;font-weight:900;flex:none}.iconbtn.sm{width:34px;height:34px}
+.plansum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.plansum div{background:var(--soft);border-radius:14px;padding:10px;text-align:center}.plansum b{display:block;font-size:17px}.plansum span{font-size:12px;color:var(--mute)}
+#planAdd,.charform input{width:100%;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 10px;font:inherit;font-size:16px}
+.charform{display:flex;gap:12px;align-items:flex-start;background:var(--soft);border-radius:16px;padding:12px}.cf-av{flex:none}.cf-f{flex:1;min-width:0;display:grid;gap:8px}.cf-f label{display:grid;gap:4px}
+.cf-r{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.cf-o{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;min-height:36px;padding:4px 12px;font-weight:700;font-size:14px}.cf-o.on{border-color:var(--jade);background:var(--jade);color:#fff}
+.cf-o i{display:block;width:22px;height:22px;border-radius:50%;border:2px solid rgba(0,0,0,.2)}.cf-o:has(i){padding:4px}.cf-sep{width:8px}
+.realph{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.realph figure{margin:0}.realph img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px}.realph figcaption{font-size:11px;color:var(--mute)}
+.simnote{background:var(--soft);border-radius:12px;padding:8px 10px;margin:12px 0}
+#me.nohat path[fill="url(#chHat)"],#me.nohat path[stroke="#b8913f"]{display:none}
 </style>
 </head>
 <body>
@@ -454,17 +484,20 @@ body.driving #me .ring,body.driving #me .pulse{display:none}
   <header>
     <div class="pill" title="Xu"><svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#f4b41a" stroke="#c48a00" stroke-width="2"/><circle cx="12" cy="12" r="6" fill="none" stroke="#c48a00" stroke-width="1.5"/><rect x="10.5" y="10.5" width="3" height="3" fill="#c48a00"/></svg><span id="coins">0</span></div>
     <div class="pill" title="Hộ chiếu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="5" y="2.5" width="14" height="19" rx="2"/><circle cx="12" cy="10" r="3.5"/><path d="M9 17h6"/></svg><span id="pp">0/6 địa danh</span></div>
+    <div class="pill lifep" title="Cấp độ và năng lượng" data-act="tab" data-v="life"><span id="lvp">Lv1</span><span id="enp">⚡100</span></div>
     <div class="sp"></div>
     <div class="pill" title="Quãng đường đã đi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h8a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h8"/></svg><span id="kmv">0 km</span></div>
   </header>
   <main>
     <section class="view on mapv" id="v-home"></section>
+    <section class="view" id="v-life"></section>
     <section class="view" id="v-passport"></section>
     <section class="view" id="v-detail"></section>
     <section class="view" id="v-result"></section>
   </main>
   <nav id="nav">
     <button id="nb-home" class="on" data-act="tab" data-v="home"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>Hành trình</button>
+    <button id="nb-life" data-act="tab" data-v="life"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="7" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></svg>Cuộc sống<b id="nbq" class="dot" hidden></b></button>
     <button id="nb-passport" data-act="tab" data-v="passport"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="2.5" width="14" height="19" rx="2"/><circle cx="12" cy="10" r="3.5"/><path d="M9 17h6"/></svg>Hộ chiếu</button>
   </nav>
 
@@ -977,7 +1010,7 @@ LANDMARKS.forEach((l, i) => {
   l.region = AREAS[l.area];
   const k = i < 63 ? i : (i - 63) * 1.3; // các điểm bổ sung 2.4 rải đều mức thưởng
   if (l.unlockCost == null) l.unlockCost = Math.round((80 + k * 6) / 10) * 10;
-  if (l.rewardCoins == null) l.rewardCoins = Math.round((150 + k * 6) / 10) * 10;
+  if (l.rewardCoins == null) l.rewardCoins = Math.round((90 + k * 3) / 10) * 10; // cân bằng với việc làm: 90–420 Xu
 });
 const HINT_COST = 20, PASS = 70, START_COINS = 100, KEY = 'sanAnhXuyenViet.v1', REGION_BONUS = 500;
 const REGIONS = ['Miền Bắc', 'Miền Trung', 'Miền Nam'];
@@ -2727,7 +2760,7 @@ const SFX = {
 /* ============================================================
    5. TRẠNG THÁI & LƯU TRỮ (localStorage)
    ============================================================ */
-const defState = () => ({ coins: START_COINS, at: 'hoan-kiem', home: null, km: 0, trips: 0, clock: 0, modes: {}, log: ['hoan-kiem'], done: {}, hints: {}, badges: {}, seen: false, v: 3 });
+const defState = () => ({ coins: START_COINS, at: 'hoan-kiem', home: null, km: 0, trips: 0, clock: 0, modes: {}, log: ['hoan-kiem'], done: {}, hints: {}, badges: {}, seen: false, v: 3, pc: null, hp: 100, en: 100, xp: 0, fed: 0, food: {}, sec: {}, jobs: {}, qc: {}, stay: {}, help: {}, cnt: {}, earn: 0, plan: [], seenP: {} });
 let S = defState(), lsOK = true;
 function load(hotData) {
   let raw = null;
@@ -2737,6 +2770,7 @@ function load(hotData) {
   const old = d && d.v !== 3; // bản cũ (GPS) → lối chơi bản đồ, giữ xu và tem, xem lại hướng dẫn
   S = Object.assign(defState(), d || {});
   if (!(S.at === 'home' ? S.home : /^@-?[\d.]+,-?[\d.]+$/.test(S.at) || byId(S.at))) S.at = 'hoan-kiem';
+  if (!S.pc && S.seen) S.pc = { name: 'Lữ khách', g: 'nam', skin: 1, outfit: 0, hat: 1 };
   if (old) { S.v = 3; S.seen = false; delete S.unlocked; delete S.test; if (S.coins < START_COINS) S.coins = START_COINS; }
 }
 function save() {
@@ -2790,8 +2824,11 @@ function renderCoins(animate) {
 }
 function renderHeader(animate) {
   renderCoins(animate);
-  $('#pp').textContent = `${Object.keys(S.done).length}/${LANDMARKS.length} địa danh`;
+  $('#pp').textContent = `${Object.keys(S.done).length}/${LANDMARKS.length}`;
   $('#kmv').textContent = (S.km || 0).toLocaleString('vi-VN') + ' km';
+  $('#lvp').textContent = 'Lv' + lvOf(S.xp); $('#enp').textContent = '⚡' + S.en; $('#enp').classList.toggle('low', S.en < 25 || S.hp < 30);
+  const nq = $('#nbq'); if (nq) { const n = qReady(); nq.hidden = !n; nq.textContent = n; }
+  if (curView === 'life') renderLife();
 }
 
 /* tem hộ chiếu (vẽ canvas) */
@@ -2827,12 +2864,12 @@ function stampURL(id) {
    7. CÁC MÀN HÌNH
    ============================================================ */
 let curView = 'home', curId = null;
-const ORDER = { home: 0, passport: 1, detail: 2, result: 3 };
+const ORDER = { home: 0, life: 1, passport: 2, detail: 3, result: 4 };
 function show(v) {
   document.querySelectorAll('.view').forEach(el => { const name = el.id.slice(2); el.classList.toggle('on', name === v); el.classList.toggle('left', ORDER[name] < ORDER[v]); });
   curView = v;
-  $('#nav').classList.toggle('hide', !(v === 'home' || v === 'passport'));
-  $('#nb-home').classList.toggle('on', v === 'home'); $('#nb-passport').classList.toggle('on', v === 'passport');
+  $('#nav').classList.toggle('hide', !(v === 'home' || v === 'passport' || v === 'life'));
+  $('#nb-home').classList.toggle('on', v === 'home'); $('#nb-passport').classList.toggle('on', v === 'passport'); $('#nb-life').classList.toggle('on', v === 'life');
   const el = $('#v-' + v); if (el) el.scrollTop = 0;
 }
 
@@ -4271,8 +4308,9 @@ let PICK = null; // phương tiện đang chọn trong bảng chuyến đi
 function updateGo(root, id) {
   const b = root && root.querySelector('#goBtn'); if (!b) return;
   const o = tripOptions(here(), byId(id)).find(x => x.m === PICK); if (!o) return;
-  b.dataset.m = PICK; b.disabled = S.coins < o.cost; b.textContent = `${MODES[PICK].e} Lên đường · ${o.cost} Xu`;
-  root.querySelector('#goNote').textContent = S.coins < o.cost ? `Cần thêm ${o.cost - S.coins} Xu — chọn phương tiện rẻ hơn, chụp ảnh nơi đang đứng hoặc chọn điểm gần hơn.` : `Đến nơi lúc ${fmtClock((S.clock || 0) + o.h).replace('Ngày', 'ngày')}.`;
+  const ne = tripEn(o), tired = S.en < ne;
+  b.dataset.m = PICK; b.disabled = S.coins < o.cost || tired; b.textContent = `${MODES[PICK].e} Lên đường · ${o.cost} Xu`;
+  root.querySelector('#goNote').textContent = S.coins < o.cost ? `Cần thêm ${o.cost - S.coins} Xu — chọn phương tiện rẻ hơn, đi làm thêm trong tab Cuộc sống hoặc chọn điểm gần hơn.` : tired ? `Chuyến này tốn ⚡${ne} năng lượng, bạn chỉ còn ${S.en} — hãy ăn hoặc ngủ một đêm trước.` : `Đến nơi lúc ${fmtClock((S.clock || 0) + o.h).replace('Ngày', 'ngày')} · ⚡ −${ne} · còn ${S.coins - o.cost} Xu.`;
 }
 function openPin(id, flyTo) {
   const l = byId(id), d = S.done[id], isHere = id === S.at;
@@ -4292,7 +4330,7 @@ function openPin(id, flyTo) {
   }
   sheet(`<div class="pinsheet"><div class="pol">${thImg(id, 'Khung ảnh ' + esc(l.name))}</div><div><h2>${esc(l.name)}</h2><div class="small">${provLine(l)} · ${esc(l.region)}</div>
     <p class="small" style="margin:6px 0 0">${d ? `Đã có ảnh: <b class="best">${'★'.repeat(d.stars || 1)} ${d.best}%</b>` : `Thưởng <b>${l.rewardCoins} Xu</b> khi chụp khớp ảnh mẫu`}</p></div></div>
-    ${act}${isHere ? '' : `<button class="btn gold" style="margin-top:10px;width:100%" data-close data-act="drive" data-id="${id}">🕹️ Tự lái tới đây</button>`}<button class="btn ghost" style="margin-top:10px" data-close data-act="detail" data-id="${id}">Xem chi tiết & cẩm nang</button>`, s => updateGo(s, id));
+    ${act}${isHere ? '' : `<button class="btn gold" style="margin-top:10px;width:100%" data-close data-act="drive" data-id="${id}">🕹️ Tự lái tới đây</button>`}<button class="btn ghost" style="margin-top:10px" data-close data-act="detail" data-id="${id}">Xem chi tiết & cẩm nang</button>${isHere ? '' : `<button class="btn ghost" style="margin-top:10px" data-close data-act="planadd" data-id="${id}">🗺️ Thêm vào kế hoạch hành trình</button>`}`, s => updateGo(s, id));
   pumpThumbs();
 }
 function listRows(act) {
@@ -4380,10 +4418,11 @@ async function travel(id, free, m) {
   if (MAPS.busy || id === S.at) return;
   const a = here(), b = byId(id), opts = tripOptions(a, b), o = opts.find(x => x.m === m) || cheapest(opts), cost = free ? 0 : o.cost, M = MODES[o.m];
   if (S.coins < cost) { SFX.fail(); return toast(`Cần thêm ${cost - S.coins} Xu`); }
+  if (!free && S.en < tripEn(o)) { SFX.fail(); return toast(`Cần ${tripEn(o)} năng lượng cho chuyến này (đang có ${S.en}) — hãy ăn hoặc nghỉ ngơi trong tab Cuộc sống`); }
   S.coins -= cost; S.km = (S.km || 0) + Math.round(o.km); S.trips = (S.trips || 0) + 1; S.clock = (S.clock || 0) + o.h; S.at = id;
   S.modes = S.modes || {}; if (!free) S.modes[o.m] = (S.modes[o.m] || 0) + 1;
   const allModes = !free && !S.badges.modes && MODE_KEYS.every(k => S.modes[k]); if (allModes) { S.badges.modes = Date.now(); S.coins += 200; }
-  S.log = (S.log || [a.id]).concat(id).slice(-120); S.logm = (S.logm || []).concat(free ? 'ride' : o.m).slice(-119); save(); renderHeader(true);
+  S.log = (S.log || [a.id]).concat(id).slice(-120); S.logm = (S.logm || []).concat(free ? 'ride' : o.m).slice(-119); const lifeMsg = lifeTravel(o, free, id, a); save(); renderHeader(true);
   MAPS.busy = true; show('home'); $('#herecard').classList.add('away');
   const legs = routeLegs(a, b, o, free), P = [].concat(...legs.map(l => l.pts)), r = mapR();
   const ax = P[0][0], bx = P[P.length - 1][0], by = P[P.length - 1][1];
@@ -4431,10 +4470,429 @@ async function travel(id, free, m) {
   setSprite('idle', false); me.classList.remove('moving'); gshd.innerHTML = ''; gshd.removeAttribute('transform'); lift.removeAttribute('transform');
   hopOnce(); setPath($('#route'), ''); setPath(rd, '');
   await fly(bx, focusY(by, 420), 420, 450);
-  MAPS.busy = false; $('#herecard').classList.remove('away'); SFX.unlock(); renderHome(); toast(`Đã đến ${b.name} · ${fmtClock(S.clock)}`);
+  MAPS.busy = false; $('#herecard').classList.remove('away'); SFX.unlock(); renderHome(); toast(`Đã đến ${b.name} · ${fmtClock(S.clock)}${lifeMsg ? ' · ' + lifeMsg : ''}`);
   if (allModes) setTimeout(() => { SFX.success(); confetti(); sheet(`<div style="text-align:center"><div style="font-size:44px">${MODE_KEYS.map(k => MODES[k].e).join('')}</div><h2>Lữ khách đa phương tiện!</h2><p class="sub">Bạn đã đi đủ 8 loại phương tiện. Thưởng 200 Xu.</p><button class="btn red big" data-close>Tuyệt vời</button></div>`); }, 900);
   else setTimeout(() => { if (curView === 'home' && !document.querySelector('.scrim')) { curId = id; renderDetail(id); show('detail'); } }, 700);
 }
+/* ============================================================
+   10. CUỘC SỐNG LỮ KHÁCH (Vietnam Adventure)
+   Nhân vật · năng lượng · sức khỏe · cấp độ · việc làm · ăn ở · vé tham quan
+   · nhiệm vụ · địa điểm bí mật · kế hoạch hành trình · kho ảnh thật (asset)
+   ============================================================ */
+const SKINS = ['#ffdcbc', '#f1c09a', '#d9a273', '#a8714a'], SKINS2 = ['#e8b48c', '#e2a274', '#b97f52', '#7f5132'];
+const OUTFITS = [['Áo xanh ngọc', '#3fb48e', '#1d6e57'], ['Áo đỏ cờ', '#e2483f', '#9c1b22'], ['Áo vàng nắng', '#f2b631', '#b07a10'], ['Áo xanh biển', '#3f86d8', '#1d4f8e'], ['Áo nâu đất', '#a8744a', '#6b4526'], ['Áo bà ba trắng', '#f4efe4', '#bdb29c']];
+const GENDERS = { nam: 'Nam', nu: 'Nữ', khac: 'Khác' };
+const lvOf = xp => Math.floor((Math.sqrt(1 + (xp || 0) / 10) - 1) / 2) + 1;   // cấp n cần 40·n·(n−1) XP
+const xpAt = n => 40 * n * (n - 1);
+const enMax = () => Math.min(150, 100 + 5 * (lvOf(S.xp) - 1));
+const dayOf = () => Math.floor((8 + (S.clock || 0)) / 24) + 1;
+const hourOf = () => (8 + (S.clock || 0)) % 24;
+const hungry = () => (S.clock || 0) - (S.fed || 0) > 8;
+const clampS = () => { S.en = Math.max(0, Math.min(enMax(), Math.round(S.en))); S.hp = Math.max(0, Math.min(100, Math.round(S.hp))); };
+
+/* đặc sản theo tỉnh (tên cũ trong dữ liệu địa danh) — giá tính bằng Xu trong game */
+const FOODS = {
+  'Hà Nội': ['Bún chả Hà Nội', 22], 'Hải Phòng': ['Bánh đa cua', 18], 'Quảng Ninh': ['Chả mực Hạ Long', 35], 'Hải Dương': ['Bánh đậu xanh', 12], 'Hưng Yên': ['Chè long nhãn', 12],
+  'Bắc Ninh': ['Bánh phu thê Đình Bảng', 12], 'Vĩnh Phúc': ['Su su xào Tam Đảo', 15], 'Thái Bình': ['Bánh cáy', 12], 'Nam Định': ['Phở bò Nam Định', 20], 'Hà Nam': ['Cá kho Vũ Đại', 30],
+  'Ninh Bình': ['Cơm cháy, thịt dê núi', 32], 'Hà Giang': ['Bánh cuốn trứng Đồng Văn', 15], 'Cao Bằng': ['Vịt quay bảy vị', 30], 'Bắc Kạn': ['Cá nướng hồ Ba Bể', 28], 'Lạng Sơn': ['Vịt quay lá mắc mật', 30],
+  'Tuyên Quang': ['Bánh gai Chiêm Hóa', 12], 'Thái Nguyên': ['Chè Tân Cương', 15], 'Phú Thọ': ['Thịt chua Thanh Sơn', 20], 'Bắc Giang': ['Vải thiều Lục Ngạn', 15], 'Lào Cai': ['Thắng cố Bắc Hà', 25],
+  'Yên Bái': ['Xôi ngũ sắc', 15], 'Điện Biên': ['Pa pỉnh tộp (cá nướng)', 28], 'Lai Châu': ['Thịt trâu gác bếp', 35], 'Sơn La': ['Bê chao Mộc Châu', 32], 'Hòa Bình': ['Cơm lam, gà đồi', 25],
+  'Thanh Hóa': ['Nem chua Thanh Hóa', 12], 'Nghệ An': ['Súp lươn Vinh', 20], 'Hà Tĩnh': ['Kẹo cu đơ', 10], 'Quảng Bình': ['Cháo canh Quảng Bình', 15], 'Quảng Trị': ['Cháo vạt giường', 15],
+  'Thừa Thiên Huế': ['Bún bò Huế', 20], 'Đà Nẵng': ['Bánh tráng cuốn thịt heo', 25], 'Quảng Nam': ['Cao lầu Hội An', 20], 'Quảng Ngãi': ['Gỏi tỏi Lý Sơn', 25], 'Bình Định': ['Bánh xèo tôm nhảy', 18],
+  'Phú Yên': ['Mắt cá ngừ đại dương', 30], 'Khánh Hòa': ['Bún chả cá Nha Trang', 20], 'Ninh Thuận': ['Thịt cừu nướng, nho tươi', 35], 'Bình Thuận': ['Lẩu thả Phan Thiết', 30], 'Kon Tum': ['Gỏi lá Kon Tum', 30],
+  'Gia Lai': ['Phở khô Gia Lai', 20], 'Đắk Lắk': ['Cà phê Buôn Ma Thuột', 12], 'Đắk Nông': ['Gà nướng cơm lam', 28], 'Lâm Đồng': ['Bánh tráng nướng Đà Lạt', 12], 'TP. Hồ Chí Minh': ['Cơm tấm Sài Gòn', 20],
+  'Bình Dương': ['Bánh bèo bì Bến Cát', 15], 'Đồng Nai': ['Bưởi Tân Triều', 15], 'Bà Rịa – Vũng Tàu': ['Bánh khọt Vũng Tàu', 20], 'Tây Ninh': ['Bánh tráng phơi sương', 15], 'Bình Phước': ['Hạt điều rang muối', 15],
+  'Long An': ['Canh chua cá lóc', 20], 'Tiền Giang': ['Hủ tiếu Mỹ Tho', 18], 'Bến Tre': ['Kẹo dừa Bến Tre', 10], 'Trà Vinh': ['Bún nước lèo', 15], 'Vĩnh Long': ['Cá tai tượng chiên xù', 32],
+  'Đồng Tháp': ['Hủ tiếu Sa Đéc', 18], 'An Giang': ['Bún cá Châu Đốc', 18], 'Kiên Giang': ['Gỏi cá trích Phú Quốc', 30], 'Cần Thơ': ['Lẩu mắm miền Tây', 30], 'Hậu Giang': ['Khóm Cầu Đúc', 10],
+  'Sóc Trăng': ['Bánh pía', 12], 'Bạc Liêu': ['Bánh tằm ca ri', 18], 'Cà Mau': ['Cua Cà Mau', 45]
+};
+
+/* nhóm vùng của một nơi: quyết định việc làm và chỗ ở có sẵn */
+const SEA_IDS = new Set('ha-long lan-ha-cat-ba dao-co-to sam-son cua-lo bien-thien-cam cau-rong ngu-hanh-son ly-son ky-co ganh-da-dia mui-dien thap-ba-ponagar vinh-vinh-hy doi-cat-mui-ne tuong-chua-kito con-dao phu-quoc mui-ca-mau dien-gio-bac-lieu hoi-an'.split(' '));
+const CITY_PROV = new Set(['Hà Nội', 'Hải Phòng', 'Đà Nẵng', 'TP. Hồ Chí Minh', 'Cần Thơ', 'Thừa Thiên Huế']);
+function tagsOf(p) {
+  const t = new Set();
+  if (!p || !p.area) return t;
+  if (SEA_IDS.has(p.id)) t.add('sea');
+  if (p.area === 'Trung du & miền núi phía Bắc' || p.area === 'Tây Nguyên') t.add('mtn');
+  if (p.area === 'Đồng bằng sông Cửu Long') t.add('delta');
+  if (CITY_PROV.has(p.province)) t.add('city');
+  return t;
+}
+
+/* --- Việc làm: mô tả, điều kiện, thời gian, độ khó, tiền công, XP --- */
+const JOBS = [
+  { id: 'phucvu', n: 'Phụ bàn quán ăn', e: '🍜', d: 'Bưng bê, rửa bát giờ cao điểm ở quán ăn quanh đây.', h: 3, en: 25, df: 1, pay: 40, xp: 12 },
+  { id: 'giaohang', n: 'Giao hàng xe máy', e: '🛵', d: 'Giao đồ ăn và bưu kiện quanh khu vực. Trừ 6 Xu tiền thuê xe.', h: 2, en: 20, df: 1, pay: 40, xp: 10, cost: 6 },
+  { id: 'giupdan', n: 'Giúp người dân', e: '🤝', d: 'Phụ một gia đình địa phương sửa nhà, dọn vườn, khuân vác. Ít tiền nhưng nhiều kinh nghiệm và được quý mến.', h: 3, en: 30, df: 1, pay: 20, xp: 28, help: 1 },
+  { id: 'banhanh', n: 'Bán ảnh du lịch', e: '🖼️', d: 'In và bán ảnh bạn đã chụp ở đây cho du khách. Ảnh càng đẹp càng được giá.', h: 1, en: 8, df: 1, pay: 0, xp: 8, need: p => S.done[p.id] ? null : 'Cần có ảnh đạt chuẩn của nơi này' },
+  { id: 'chupthue', n: 'Chụp ảnh thuê', e: '📷', d: 'Chụp ảnh kỷ niệm cho một nhóm du khách.', h: 2, en: 15, df: 2, pay: 70, xp: 20, lv: 2, need: () => Object.keys(S.done).length >= 3 ? null : 'Cần ít nhất 3 ảnh đạt chuẩn trong hộ chiếu' },
+  { id: 'huongdan', n: 'Hướng dẫn viên tự do', e: '🧭', d: 'Dẫn một đoàn khách tham quan và kể chuyện về địa danh.', h: 4, en: 30, df: 2, pay: 120, xp: 35, lv: 3, need: p => S.done[p.id] ? null : 'Phải chụp được địa danh này trước (để hiểu nơi mình dẫn khách)' },
+  { id: 'sap', n: 'Sạp lưu niệm', e: '🏪', d: 'Bỏ 60 Xu nhập hàng, bày bán bưu thiếp và đồ lưu niệm. Lãi lỗ tùy ngày.', h: 5, en: 30, df: 3, pay: 0, xp: 40, lv: 5, cost: 60 },
+  { id: 'keoluoi', n: 'Kéo lưới cùng ngư dân', e: '🎣', d: 'Ra khơi từ sáng sớm, kéo lưới và phân loại cá.', h: 4, en: 35, df: 2, pay: 60, xp: 22, tag: 'sea' },
+  { id: 'gui', n: 'Gùi nông sản lên bản', e: '🧺', d: 'Gùi ngô, gạo theo đường dốc lên bản cho bà con.', h: 4, en: 40, df: 3, pay: 65, xp: 26, tag: 'mtn' },
+  { id: 'traicay', n: 'Hái trái cây miệt vườn', e: '🥭', d: 'Hái và đóng thùng trái cây cho nhà vườn.', h: 3, en: 28, df: 1, pay: 45, xp: 16, tag: 'delta' },
+  { id: 'cafe', n: 'Pha chế quán cà phê', e: '☕', d: 'Đứng quầy một quán cà phê đông khách.', h: 4, en: 22, df: 2, pay: 55, xp: 16, tag: 'city' },
+  { id: 'denlong', n: 'Làm đèn lồng Hội An', e: '🏮', d: 'Học nghề và phụ dán vải, uốn khung đèn lồng ở xưởng phố cổ.', h: 3, en: 20, df: 2, pay: 60, xp: 30, at: 'hoi-an' },
+  { id: 'ghe', n: 'Bán trái cây trên ghe', e: '🛶', d: 'Theo ghe hàng ra chợ nổi từ 5 giờ sáng.', h: 3, en: 25, df: 2, pay: 55, xp: 24, at: 'cai-rang' },
+  { id: 'hoiche', n: 'Hái chè Tân Cương', e: '🍵', d: 'Hái búp chè một tôm hai lá cùng người làm vườn.', h: 3, en: 25, df: 1, pay: 45, xp: 22, at: 'doi-che-tan-cuong' },
+  { id: 'gatlua', n: 'Gặt lúa ruộng bậc thang', e: '🌾', d: 'Mùa vàng: gặt và tuốt lúa cùng bà con.', h: 4, en: 40, df: 3, pay: 70, xp: 32, at: 'mu-cang-chai' },
+  { id: 'kayak', n: 'Chèo kayak đưa khách', e: '🚣', d: 'Đưa khách chèo kayak qua các hang động.', h: 3, en: 35, df: 2, pay: 75, xp: 24, lv: 2, at: 'ha-long' },
+  { id: 'thocam', n: 'Dệt thổ cẩm', e: '🧵', d: 'Học dệt và phụ bán khăn thổ cẩm ở bản.', h: 4, en: 20, df: 2, pay: 50, xp: 30, at: 'ban-cat-cat' },
+  { id: 'nho', n: 'Thu hoạch nho', e: '🍇', d: 'Cắt và xếp nho vào sọt dưới nắng gió Ninh Thuận.', h: 3, en: 30, df: 1, pay: 50, xp: 18, at: 'vuon-nho-ninh-thuan' },
+  { id: 'jeep', n: 'Lái xe jeep đồi cát', e: '🚙', d: 'Chở khách ngắm bình minh trên đồi cát.', h: 3, en: 20, df: 2, pay: 80, xp: 22, lv: 2, at: 'doi-cat-mui-ne' },
+  { id: 'hoa', n: 'Chăm vườn hoa Đà Lạt', e: '🌷', d: 'Tưới, tỉa và cắt hoa trong nhà kính.', h: 3, en: 22, df: 1, pay: 48, xp: 18, at: 'ga-da-lat' },
+  { id: 'thuphap', n: 'Viết thư pháp', e: '🖌️', d: 'Phụ ông đồ bán chữ cho khách tham quan.', h: 3, en: 15, df: 2, pay: 60, xp: 26, lv: 2, at: 'van-mieu' }
+];
+const oprov = p => p.oldProvince || p.province; // đặc sản theo tỉnh cũ (63) để phong phú hơn
+const jobsAt = p => JOBS.filter(j => j.at ? j.at === p.id : j.tag ? tagsOf(p).has(j.tag) : true);
+const jobKey = (p, j) => p.id + ':' + j.id;
+function jobBlock(p, j) {
+  if (!p.area) return 'Chỉ làm việc được tại các địa danh';
+  if ((S.jobs || {})[jobKey(p, j)] === dayOf()) return 'Hôm nay đã làm việc này ở đây — quay lại ngày mai';
+  if (j.lv && lvOf(S.xp) < j.lv) return `Cần cấp ${j.lv}`;
+  const n = j.need && j.need(p); if (n) return n;
+  if (S.hp < 20) return 'Sức khỏe quá yếu — hãy ăn uống và nghỉ ngơi';
+  if (S.en < j.en) return `Cần ${j.en} năng lượng (đang có ${S.en})`;
+  if (j.cost && S.coins < j.cost) return `Cần ${j.cost} Xu vốn`;
+  return null;
+}
+const payOf = (p, j) => j.id === 'banhanh' ? Math.round((S.done[p.id] ? S.done[p.id].best : 0) * .7) : j.id === 'sap' ? '90–200' : j.pay;
+function doJob(jid) {
+  const p = here(), j = JOBS.find(x => x.id === jid); if (!j) return;
+  const why = jobBlock(p, j); if (why) { SFX.fail(); return toast(why); }
+  const lv = lvOf(S.xp), chance = Math.max(.5, Math.min(.97, .95 - .14 * (j.df - 1) + .03 * (lv - 1) - (S.hp < 40 ? .15 : 0) - (hungry() ? .1 : 0)));
+  const ok = Math.random() < chance;
+  let pay = j.id === 'banhanh' ? payOf(p, j) : j.id === 'sap' ? 90 + Math.floor(Math.random() * 111) : Math.round(j.pay * (.9 + Math.random() * .3));
+  if (!ok) pay = Math.round(pay * .45);
+  const net = pay - (j.cost || 0), xp = ok ? j.xp : Math.round(j.xp / 2);
+  S.coins += net; S.en -= j.en; S.clock = (S.clock || 0) + j.h; S.jobs = S.jobs || {}; S.jobs[jobKey(p, j)] = dayOf();
+  S.earn = (S.earn || 0) + Math.max(0, net); S.cnt = S.cnt || {}; S.cnt.jobs = (S.cnt.jobs || 0) + 1;
+  dqAdd('job'); if (j.help) { dqAdd('help'); S.help = S.help || {}; S.help[p.province] = (S.help[p.province] || 0) + 1; }
+  const hurt = afterAction(j.h);
+  const up = gainXP(xp); save(); renderHeader(true); renderLife();
+  SFX[ok ? 'coin' : 'fail']();
+  sheet(`<div style="text-align:center"><div style="font-size:46px">${j.e}</div><h2>${ok ? 'Hoàn thành công việc!' : 'Công việc chưa suôn sẻ'}</h2>
+    <p class="sub">${esc(j.n)} · ${fmtDur(j.h)} · ${ok ? 'chủ thuê rất hài lòng.' : 'bạn mệt và làm chưa tới, chỉ nhận một phần tiền công.'}</p>
+    <div class="lifegain"><span>${net >= 0 ? '+' : ''}${net} Xu</span><span>+${xp} XP</span><span>−${j.en} ⚡</span></div>
+    ${hurt ? `<p class="small" style="color:var(--red)">${hurt}</p>` : ''}${up ? `<p><b>🎉 Lên cấp ${up}!</b> Năng lượng tối đa ${enMax()}.</p>` : ''}
+    <button class="btn red big" data-close>Tiếp tục</button></div>`);
+}
+
+/* sau mỗi hoạt động: đói lâu thì mất sức khỏe; cạn sức thì vào trạm y tế */
+function afterAction(h) {
+  let msg = '';
+  if (hungry()) { S.hp -= Math.round(4 * h); msg = '🍚 Bạn đang đói nên mất sức khỏe — hãy ăn gì đó.'; }
+  if (S.en <= 0) { S.hp -= 10; msg = '😵 Bạn kiệt sức — cần nghỉ ngơi ngay.'; }
+  clampS();
+  if (S.hp <= 0) {
+    const fee = Math.min(S.coins, 40); S.coins -= fee; S.hp = 60; S.en = 60; S.clock += 12; S.fed = S.clock;
+    msg = `🏥 Bạn ngất xỉu và được đưa vào trạm y tế: mất nửa ngày và ${fee} Xu viện phí.`;
+  }
+  return msg;
+}
+function gainXP(n) {
+  const a = lvOf(S.xp); S.xp = (S.xp || 0) + n; const b = lvOf(S.xp);
+  if (b > a) { S.en = Math.min(enMax(), S.en + 20); setTimeout(() => { SFX.success(); confetti(); }, 300); return b; }
+  return 0;
+}
+
+/* --- Ăn uống --- */
+function eat(kind) {
+  const p = here(), f = FOODS[oprov(p)];
+  if (kind === 'spec' && (!f || !p.area)) return toast('Nơi này chưa có đặc sản');
+  const price = kind === 'spec' ? f[1] : 10;
+  if (S.coins < price) { SFX.fail(); return toast(`Cần ${price} Xu`); }
+  S.coins -= price; S.clock += kind === 'spec' ? 1 : .5; S.fed = S.clock;
+  S.en += kind === 'spec' ? 25 : 12; S.hp += kind === 'spec' ? 8 : 3; clampS();
+  let extra = '';
+  if (kind === 'spec') {
+    dqAdd('food'); S.food = S.food || {};
+    if (!S.food[oprov(p)]) { S.food[oprov(p)] = f[0]; const up = gainXP(15); extra = ` · món mới trong sổ ẩm thực +15 XP${up ? ` · lên cấp ${up}!` : ''}`; }
+  }
+  save(); renderHeader(true); renderLife(); SFX.coin();
+  toast(kind === 'spec' ? `😋 ${f[0]} — tuyệt vời!${extra}` : '🍚 Một đĩa cơm bình dân no bụng');
+}
+
+/* --- Chỗ ở: ngủ đến sáng hôm sau --- */
+function staysAt(p) {
+  const t = tagsOf(p), out = [];
+  if (t.has('city') || t.has('sea')) out.push({ id: 'ks', n: 'Khách sạn 3 sao', e: '🏨', c: 90, hp: 35, d: 'Phòng riêng, điều hòa, ngủ rất ngon.' });
+  if (t.has('mtn') || t.has('delta')) out.push({ id: 'hs', n: 'Homestay nhà dân', e: '🛖', c: 45, hp: 25, d: 'Ăn tối cùng gia chủ, nghe chuyện bản làng (+15 XP văn hóa).', xp: 15 });
+  out.push({ id: 'nn', n: 'Nhà nghỉ bình dân', e: '🛏️', c: 35, hp: 15, d: 'Sạch sẽ, đủ dùng.' });
+  out.push({ id: 'vong', n: 'Ngủ võng ở bến xe', e: '🪢', c: 0, hp: -6, en: 45, d: 'Miễn phí nhưng không ngon giấc.' });
+  return out;
+}
+function sleep(sid) {
+  const p = here(), o = staysAt(p).find(x => x.id === sid); if (!o) return;
+  if (S.coins < o.c) { SFX.fail(); return toast(`Cần ${o.c} Xu`); }
+  const t = hourOf(); let dh = (31 - t) % 24; if (dh < 6) dh = 8;
+  S.coins -= o.c; S.clock += dh; S.en = o.en ? S.en + o.en : enMax(); S.hp += o.hp; clampS();
+  S.stay = S.stay || {}; S.stay[o.id] = (S.stay[o.id] || 0) + 1;
+  const up = o.xp ? gainXP(o.xp) : 0;
+  save(); renderHeader(true); renderLife(); SFX.unlock();
+  toast(`${o.e} Ngủ ${Math.round(dh)} giờ · ${fmtClock(S.clock)} · ⚡${S.en} ❤️${S.hp}${up ? ` · lên cấp ${up}!` : ''}`);
+}
+
+/* --- Vé tham quan (Xu trong game, không phải giá thật) --- */
+const FEE = { fansipan: 80, 'cau-vang': 90, 'trang-an': 50, 'phong-nha': 45, 'dai-noi-hue': 40, 'lang-khai-dinh': 30, 'my-son': 35, 'ha-long': 40, 'van-mieu': 10, 'dia-dao-cu-chi': 25, 'dia-dao-vinh-moc': 20, 'ngu-hanh-son': 15, 'thanh-nha-ho': 15, 'vqg-cat-tien': 30, 'hoi-an': 25, 'thac-ban-gioc': 15, 'ho-ba-be': 15, 'buon-don': 20, 'thac-dray-sap': 15, 'con-dao': 20, 'nha-cong-tu-bac-lieu': 15, 'thanh-co-quang-tri': 10, 'yen-tu': 30, 'nui-ba-den': 25, 'chua-huong': 30, 'tam-chuc': 0, 'dong-tam-thanh': 10, 'dong-nguom-ngao': 15, 'mui-ca-mau': 10, 'lang-biang': 15, 'ho-nui-coc': 15, 'tuong-dai-dien-bien': 10, 'thap-ba-ponagar': 10, 'nha-hat-hai-phong': 0 };
+const feeOf = id => FEE[id] != null ? FEE[id] : /Bảo tàng|Di tích|Lăng|Hoàng thành|Cổ thành|Thành /.test((byId(id) || {}).name || '') ? 15 : 0;
+const tkPaid = id => S.tk === id + '#' + (S.trips || 0);
+function needTicket(id, then) {
+  const f = feeOf(id); if (!f || tkPaid(id)) return then();
+  sheet(`<div style="text-align:center"><div style="font-size:42px">🎟️</div><h2>Vé tham quan</h2><p class="sub">${esc(byId(id).name)} thu vé ${f} Xu mỗi lượt vào (giá trong game). Mua vé để vào chụp ảnh?</p>
+    <div class="row"><button class="btn ghost" data-close>Để sau</button><button class="btn red" id="buyTk" ${S.coins < f ? 'disabled' : ''}>${IC.coin} Mua vé · ${f} Xu</button></div>${S.coins < f ? `<p class="small" style="color:var(--red)">Thiếu ${f - S.coins} Xu — hãy đi làm thêm trong tab Cuộc sống.</p>` : ''}</div>`, (s, close) => {
+    const b = s.querySelector('#buyTk'); if (b) b.onclick = () => { S.coins -= f; S.tk = id + '#' + (S.trips || 0); save(); renderHeader(true); SFX.coin(); close(); setTimeout(then, 300); };
+  });
+}
+
+/* --- Năng lượng khi di chuyển --- */
+const EN_RATE = { walk: 9, bike: 8, moto: 4, car: 3, bus: 2.5, train: 2, plane: 3, boat: 3, ride: 2 };
+const tripEn = o => Math.min(60, Math.round(o.h * (EN_RATE[o.m] || 3)));
+function lifeTravel(o, free, id, a) {
+  S.en -= free ? Math.min(20, tripEn({ h: o.h, m: 'ride' })) : tripEn(o); S.fed = S.clock; clampS();
+  if (!free && ['bus', 'train', 'plane', 'boat'].includes(o.m)) dqAdd('pub');
+  dqAdd('km', Math.round(o.km));
+  S.seenP = S.seenP || {}; let msg = '';
+  if (!S.seenP[id]) { S.seenP[id] = 1; const up = gainXP(15); msg = `+15 XP khám phá nơi mới${up ? ` · lên cấp ${up}!` : ''}`; }
+  if (S.plan && S.plan[0] === id) S.plan.shift();
+  return msg;
+}
+
+/* --- Khám phá quanh đây: địa điểm bí mật & sự kiện nhỏ --- */
+const SECRETS = [
+  { id: 'pho-duong-tau', at: 'hoan-kiem', lv: 1, n: 'Phố đường tàu', d: 'Con phố nhỏ nơi đoàn tàu Bắc – Nam chạy sát mái hiên nhà dân.' },
+  { id: 'chung-cu-42', at: 'duc-ba', lv: 1, n: 'Chung cư cà phê 42 Nguyễn Huệ', d: 'Tòa chung cư cũ chín tầng, mỗi căn là một quán cà phê nhìn ra phố đi bộ.' },
+  { id: 'hang-mua', at: 'trang-an', lv: 2, n: 'Hang Múa', d: 'Leo gần 500 bậc đá lên đỉnh núi, ngắm trọn đồng lúa Tam Cốc uốn quanh núi đá.' },
+  { id: 'cua-van', at: 'ha-long', lv: 2, n: 'Làng chài Cửa Vạn', d: 'Làng chài nổi giữa vịnh, nhà bè san sát trong vòng núi đá.' },
+  { id: 'rung-dua', at: 'hoi-an', lv: 2, n: 'Rừng dừa Bảy Mẫu', d: 'Lênh đênh thuyền thúng giữa rừng dừa nước Cẩm Thanh.' },
+  { id: 'vong-canh', at: 'dai-noi-hue', lv: 2, n: 'Đồi Vọng Cảnh', d: 'Ngọn đồi ngắm sông Hương uốn khúc lúc hoàng hôn.' },
+  { id: 'eo-gio', at: 'ky-co', lv: 2, n: 'Eo Gió', d: 'Vách đá ôm lấy biển, lối đi bộ men theo sườn núi Nhơn Lý.' },
+  { id: 'muong-hoa', at: 'fansipan', lv: 2, n: 'Thung lũng Mường Hoa', d: 'Ruộng bậc thang và bãi đá cổ khắc chạm bí ẩn dưới chân Hoàng Liên Sơn.' },
+  { id: 'son-tra', at: 'cau-rong', lv: 2, n: 'Cây đa nghìn năm Sơn Trà', d: 'Cây đa cổ thụ trên bán đảo Sơn Trà, nơi voọc chà vá chân nâu sinh sống.' },
+  { id: 'bai-xep', at: 'ganh-da-dia', lv: 2, n: 'Bãi Xép', d: 'Bãi biển nhỏ yên bình với những đồi cỏ xanh và gành đá.' },
+  { id: 'bai-sao', at: 'phu-quoc', lv: 2, n: 'Bãi Sao', d: 'Bãi cát trắng mịn như kem, nước biển xanh trong vắt.' },
+  { id: 'tu-san', at: 'deo-ma-pi-leng', lv: 3, n: 'Hẻm Tu Sản', d: 'Hẻm vực sâu nhất Đông Nam Á, sông Nho Quế xanh ngọc chảy giữa hai vách đá.' },
+  { id: 'cau-dat', at: 'ga-da-lat', lv: 3, n: 'Đồi chè Cầu Đất', d: 'Đồi chè xanh mướt trong sương sớm, có nhà máy chè từ thời Pháp.' },
+  { id: 'khau-pha', at: 'mu-cang-chai', lv: 3, n: 'Đèo Khau Phạ', d: 'Một trong tứ đại đỉnh đèo, nơi bay dù lượn ngắm thung lũng lúa vàng.' },
+  { id: 'dau-dang', at: 'ho-ba-be', lv: 3, n: 'Thác Đầu Đẳng', d: 'Dòng thác đổ qua những bậc đá vôi giữa rừng nguyên sinh.' },
+  { id: 'hang-rai', at: 'vinh-vinh-hy', lv: 3, n: 'Hang Rái', d: 'Bãi san hô hóa thạch và dòng thác nước biển tràn qua ghềnh đá.' },
+  { id: 'bang-lang', at: 'cai-rang', lv: 3, n: 'Vườn cò Bằng Lăng', d: 'Hàng vạn con cò trắng về tổ lúc chiều tà giữa vườn cây.' },
+  { id: 'suoi-mooc', at: 'phong-nha', lv: 3, n: 'Suối nước Moọc', d: 'Dòng suối xanh ngọc giữa rừng, có cầu tre và võng nghỉ.' },
+  { id: 'hon-da-bac', at: 'mui-ca-mau', lv: 3, n: 'Hòn Đá Bạc', d: 'Cụm đảo đá nhỏ có những tảng đá bạc chồng lên nhau ven biển Tây.' },
+  { id: 'bai-nhat', at: 'con-dao', lv: 4, n: 'Bãi Nhát', d: 'Bãi đá chỉ lộ ra khi thủy triều xuống, đẹp nhất lúc bình minh.' }
+];
+function explore() {
+  const p = here(); if (!p.area) return toast('Hãy đến một địa danh để khám phá quanh đó');
+  if (S.en < 20) { SFX.fail(); return toast('Cần 20 năng lượng để khám phá'); }
+  S.en -= 20; S.clock += 2; dqAdd('explore');
+  const sc = SECRETS.find(x => x.at === p.id), lv = lvOf(S.xp);
+  S.sec = S.sec || {};
+  let html;
+  if (sc && !S.sec[sc.id] && lv >= sc.lv) {
+    S.sec[sc.id] = Date.now(); S.coins += 60; const up = gainXP(60);
+    html = `<div style="font-size:46px">🗝️</div><h2>Địa điểm bí mật!</h2><p><b>${esc(sc.n)}</b></p><p class="sub">${esc(sc.d)}</p><div class="lifegain"><span>+60 Xu</span><span>+60 XP</span></div>${up ? `<p><b>🎉 Lên cấp ${up}!</b></p>` : ''}`;
+    SFX.success();
+  } else {
+    const r = Math.random(), EV = [
+      ['🧓', 'Một cụ già chỉ bạn quán ăn ngon và kể chuyện xưa của vùng.', 0, 18],
+      ['🪙', 'Bạn nhặt được ví rơi và trả lại — chủ ví hậu tạ.', 25, 10],
+      ['📸', 'Bạn tìm được một góc nhìn đẹp và luyện tay máy.', 0, 22],
+      ['🌧️', 'Trời đổ mưa, bạn trú dưới mái hiên và làm quen người dân.', 0, 12],
+      ['🛍️', 'Lạc vào khu chợ địa phương, bạn mua ít quà vặt (−8 Xu).', -8, 14]
+    ], ev = EV[Math.floor(r * EV.length)];
+    S.coins = Math.max(0, S.coins + ev[2]); const up = gainXP(ev[3]);
+    const hint = sc && !S.sec[sc.id] ? `<p class="small">💡 Người dân nhắc tới một nơi bí mật gần đây — cần cấp ${sc.lv} để tìm ra (bạn đang cấp ${lv}).</p>` : '';
+    html = `<div style="font-size:46px">${ev[0]}</div><h2>Khám phá quanh đây</h2><p class="sub">${ev[1]}</p><div class="lifegain">${ev[2] ? `<span>${ev[2] > 0 ? '+' : ''}${ev[2]} Xu</span>` : ''}<span>+${ev[3]} XP</span><span>−20 ⚡</span></div>${hint}${up ? `<p><b>🎉 Lên cấp ${up}!</b></p>` : ''}`;
+    SFX.tap();
+  }
+  const hurt = afterAction(2); save(); renderHeader(true); renderLife();
+  sheet(`<div style="text-align:center">${html}${hurt ? `<p class="small" style="color:var(--red)">${hurt}</p>` : ''}<button class="btn red big" data-close>Tiếp tục</button></div>`);
+}
+
+/* --- Nhiệm vụ --- */
+const DQ_POOL = {
+  km: { n: 'Đi 80 km', g: 80, r: 40 }, job: { n: 'Làm 2 việc', g: 2, r: 35 }, food: { n: 'Thưởng thức 1 món đặc sản', g: 1, r: 25 },
+  photo: { n: 'Chụp 1 ảnh đạt từ 70%', g: 1, r: 45 }, explore: { n: 'Khám phá quanh đây 1 lần', g: 1, r: 25 }, pub: { n: 'Đi 1 chuyến xe khách, tàu hoặc máy bay', g: 1, r: 30 },
+  help: { n: 'Giúp người dân 1 lần', g: 1, r: 30 }
+};
+function dq() {
+  const d = dayOf();
+  if (!S.dq || S.dq.d !== d) {
+    const keys = Object.keys(DQ_POOL), r = rng(d * 97 + 13), pick = [];
+    while (pick.length < 3) { const k = keys[Math.floor(r() * keys.length)]; if (!pick.includes(k)) pick.push(k); }
+    S.dq = { d, k: pick, c: {}, ok: {} };
+  }
+  return S.dq;
+}
+function dqAdd(k, n = 1) { const q = dq(); q.c[k] = (q.c[k] || 0) + n; }
+const photosWhere = re => LANDMARKS.filter(l => S.done[l.id] && re.test(l.name)).length;
+const RG = id => (byId(id) || {}).region;
+const QUESTS = [
+  { c: 'exp', id: 'e1', n: 'Chân ướt chân ráo', d: 'Đặt chân tới 5 địa danh khác nhau', g: 5, p: () => Object.keys(S.seenP || {}).length, r: [60, 40] },
+  { c: 'exp', id: 'e2', n: 'Lữ khách ba miền', d: 'Có ảnh đạt chuẩn ở cả miền Bắc, Trung và Nam', g: 3, p: () => new Set(Object.keys(S.done).map(RG)).size, r: [150, 80] },
+  { c: 'exp', id: 'e3', n: 'Nhà thám hiểm', d: 'Chụp đạt chuẩn 30 địa danh', g: 30, p: () => Object.keys(S.done).length, r: [600, 300] },
+  { c: 'cul', id: 'c1', n: 'Tâm linh đất Việt', d: 'Chụp 8 chùa, đền, tháp, nhà thờ hoặc miếu', g: 8, p: () => photosWhere(/Chùa|Đền|Tháp|Nhà thờ|Miếu|Tòa thánh|Thiền viện/), r: [200, 120] },
+  { c: 'cul', id: 'c2', n: 'Ở cùng bản làng', d: 'Ngủ homestay nhà dân 3 đêm', g: 3, p: () => (S.stay || {}).hs || 0, r: [90, 80] },
+  { c: 'cul', id: 'c3', n: 'Dấu ấn lịch sử', d: 'Chụp 6 di tích lịch sử', g: 6, p: () => photosWhere(/Tượng đài|Địa đạo|Thành|Hiền Lương|Ngã ba|Pác Bó|Tân Trào|Làng Sen|Văn Miếu|Đại Nội|Lăng|Côn Đảo|Hoa Lư|Đền Hùng/), r: [200, 120] },
+  { c: 'food', id: 'f1', n: 'Tín đồ ẩm thực', d: 'Thưởng thức đặc sản của 5 tỉnh', g: 5, p: () => Object.keys(S.food || {}).length, r: [80, 60] },
+  { c: 'food', id: 'f2', n: 'Sành ăn ba miền', d: 'Thưởng thức đặc sản của 15 tỉnh', g: 15, p: () => Object.keys(S.food || {}).length, r: [250, 150] },
+  { c: 'food', id: 'f3', n: 'Bản đồ hương vị', d: 'Thưởng thức đặc sản của 40 tỉnh', g: 40, p: () => Object.keys(S.food || {}).length, r: [700, 400] },
+  { c: 'trans', id: 't1', n: 'Từ Lũng Cú đến Đất Mũi', d: 'Chụp cả Cột cờ Lũng Cú và Mũi Cà Mau', g: 2, p: () => (S.done['cot-co-lung-cu'] ? 1 : 0) + (S.done['mui-ca-mau'] ? 1 : 0), r: [800, 400] },
+  { c: 'trans', id: 't2', n: 'Xuyên Việt 2.000 km', d: 'Tổng quãng đường đi được 2.000 km', g: 2000, p: () => S.km || 0, r: [300, 200] },
+  { c: 'trans', id: 't3', n: 'Đủ tám phương tiện', d: 'Đi thử cả 8 loại phương tiện', g: 8, p: () => MODE_KEYS.filter(k => (S.modes || {})[k]).length, r: [100, 120] },
+  { c: 'sec', id: 's1', n: 'Người tò mò', d: 'Tìm ra 1 địa điểm bí mật', g: 1, p: () => Object.keys(S.sec || {}).length, r: [50, 40] },
+  { c: 'sec', id: 's2', n: 'Kẻ săn bí mật', d: 'Tìm ra 6 địa điểm bí mật', g: 6, p: () => Object.keys(S.sec || {}).length, r: [250, 150] },
+  { c: 'sec', id: 's3', n: 'Bậc thầy bản địa', d: `Tìm ra cả ${SECRETS.length} địa điểm bí mật`, g: SECRETS.length, p: () => Object.keys(S.sec || {}).length, r: [900, 500] },
+  { c: 'ach', id: 'a1', n: 'Lữ khách dày dạn', d: 'Đạt cấp 5', g: 5, p: () => lvOf(S.xp), r: [200, 0] },
+  { c: 'ach', id: 'a2', n: 'Tự lực cánh sinh', d: 'Kiếm 1.500 Xu bằng việc làm', g: 1500, p: () => S.earn || 0, r: [150, 100] },
+  { c: 'ach', id: 'a3', n: 'Chăm chỉ', d: 'Hoàn thành 20 lượt việc làm', g: 20, p: () => (S.cnt || {}).jobs || 0, r: [120, 100] }
+];
+const QCAT = { daily: '☀️ Hằng ngày', loc: '📍 Địa phương', exp: '🧭 Khám phá', cul: '🏮 Văn hóa', food: '🍲 Ẩm thực', trans: '🇻🇳 Xuyên Việt', sec: '🗝️ Bí mật', ach: '🏆 Thành tựu' };
+/* nhiệm vụ địa phương của một tỉnh: chụp hết địa danh + ăn đặc sản + giúp dân */
+function locQuest(prov) {
+  const ls = LANDMARKS.filter(l => l.province === prov), olds = [...new Set(ls.map(oprov))];
+  const steps = [[`Chụp ${ls.length} địa danh của tỉnh`, ls.filter(l => S.done[l.id]).length, ls.length], [`Ăn đặc sản: ${olds.map(o => FOODS[o] ? FOODS[o][0] : '').filter(Boolean).join(' hoặc ')}`, olds.some(o => (S.food || {})[o]) ? 1 : 0, 1], ['Giúp người dân trong tỉnh', Math.min(1, (S.help || {})[prov] || 0), 1]];
+  return { id: 'loc:' + prov, n: `Người con của ${prov}`, steps, done: steps.every(s => s[1] >= s[2]), r: [60 + ls.length * 30, 50 + ls.length * 15] };
+}
+function claimQ(qid) {
+  S.qc = S.qc || {}; if (S.qc[qid]) return;
+  let r;
+  if (qid.startsWith('dq:')) { const q = dq(), k = qid.slice(3), D = DQ_POOL[k]; if ((q.c[k] || 0) < D.g || q.ok[k]) return; q.ok[k] = 1; r = [D.r, 20]; }
+  else if (qid.startsWith('loc:')) { const q = locQuest(qid.slice(4)); if (!q.done) return; S.qc[qid] = 1; r = q.r; }
+  else { const q = QUESTS.find(x => x.id === qid); if (!q || q.p() < q.g) return; S.qc[qid] = 1; r = q.r; }
+  S.coins += r[0]; const up = gainXP(r[1]); save(); renderHeader(true); renderLife(); SFX.coin();
+  toast(`✅ Nhận thưởng nhiệm vụ: +${r[0]} Xu${r[1] ? ` · +${r[1]} XP` : ''}${up ? ` · lên cấp ${up}!` : ''}`);
+}
+const qReady = () => { const q = dq(); let n = q.k.filter(k => (q.c[k] || 0) >= DQ_POOL[k].g && !q.ok[k]).length; n += QUESTS.filter(x => !(S.qc || {})[x.id] && x.p() >= x.g).length; const pv = [...new Set(LANDMARKS.map(l => l.province))]; n += pv.filter(p => !(S.qc || {})['loc:' + p] && locQuest(p).done).length; return n; };
+
+/* --- Kế hoạch hành trình: nhiều chặng, ước tính chi phí trước khi đi --- */
+function planLegs() {
+  const out = []; let from = here(), en = S.en, clock = S.clock || 0;
+  (S.plan || []).forEach(id => {
+    const to = byId(id); if (!to || to === from) return;
+    const opts = tripOptions(from, to), o = opts.slice().sort((a, b) => a.cost - b.cost || a.h - b.h)[0];
+    out.push({ id, from, to, o, en: tripEn(o), fee: feeOf(id) }); from = to; clock += o.h;
+  });
+  return out;
+}
+function planSummary() {
+  const L = planLegs(), xu = L.reduce((s, l) => s + l.o.cost + l.fee, 0), h = L.reduce((s, l) => s + l.o.h, 0), en = L.reduce((s, l) => s + l.en, 0);
+  const nights = Math.max(0, Math.ceil((en - S.en + 10) / 90)), lodge = nights * 35, total = xu + lodge;
+  return { L, xu, h, en, nights, lodge, total };
+}
+
+/* --- Kho ảnh/mô hình thật theo từng địa danh (thay thế dần ảnh mô phỏng) --- */
+let ASSETS = {};
+function loadAssets() {
+  if (location.protocol === 'file:' || !window.fetch) return;
+  fetch('assets/manifest.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(j => { if (j && j.places) { ASSETS = j.places; if (curView === 'detail' && curId) renderDetail(curId); } }).catch(() => {});
+}
+const assetOf = id => ASSETS[id] || null;
+function assetBlock(id) {
+  const a = assetOf(id), ph = a && Array.isArray(a.photos) ? a.photos.filter(x => x && x.src) : [];
+  if (ph.length) return `<div class="box"><h4>📷 Ảnh thật</h4><div class="realph">${ph.map(x => `<figure><img loading="lazy" src="${esc(x.src)}" alt="${esc(x.alt || byId(id).name)}"><figcaption>${esc(x.credit || '')}${x.license ? ' · ' + esc(x.license) : ''}</figcaption></figure>`).join('')}</div></div>`;
+  return `<p class="small simnote">🧩 Khung cảnh trong game là mô hình 3D dựng bằng mã, chưa phải ảnh hay mô hình chụp thực tế. Ảnh thật sẽ được thêm dần qua kho ảnh (assets/manifest.json).</p>`;
+}
+
+/* --- Nhân vật: hình đại diện và màu áo trên bản đồ --- */
+function avatarSVG(pc, s = 64) {
+  pc = pc || {}; const sk = SKINS[pc.skin || 0], o = OUTFITS[pc.outfit || 0], hair = pc.g === 'nu' ? `<path d="M14 30q0-18 18-18t18 18v16q-4-8-6-14q-10 4-24 0q-2 6-6 14z" fill="#2a1a12"/>` : `<path d="M16 28q2-14 16-14t16 14q-6-6-16-6t-16 6z" fill="#2a1a12"/>`;
+  return `<svg width="${s}" height="${s}" viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill="#fbe9c8"/><path d="M10 64q2-16 22-16t22 16z" fill="${o[1]}" stroke="${o[2]}" stroke-width="1.5"/>
+    ${pc.g === 'nu' ? '<path d="M14 30q-2 18 4 22h28q6-4 4-22z" fill="#2a1a12"/>' : ''}<circle cx="32" cy="32" r="13" fill="${sk}"/>${hair}<circle cx="27" cy="33" r="1.6" fill="#2a1d17"/><circle cx="37" cy="33" r="1.6" fill="#2a1d17"/><path d="M28 39q4 3 8 0" stroke="#9a3e2c" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+    ${pc.hat !== 0 ? '<path d="M6 24L32 6L58 24Q32 30 6 24z" fill="#f0cf78" stroke="#8a6a2a" stroke-width="1"/>' : ''}</svg>`;
+}
+function applyLook() {
+  const pc = S.pc || {}, o = OUTFITS[pc.outfit || 0], sh = document.getElementById('chShirt'), sk = document.getElementById('chSkin');
+  if (sh) { const st = sh.querySelectorAll('stop'); st[0].setAttribute('stop-color', o[1]); st[1].setAttribute('stop-color', o[2]); }
+  if (sk) { const st = sk.querySelectorAll('stop'); st[0].setAttribute('stop-color', SKINS[pc.skin || 0]); st[1].setAttribute('stop-color', SKINS2[pc.skin || 0]); }
+  const me = document.getElementById('me'); if (me) me.classList.toggle('nohat', pc.hat === 0);
+}
+/* các ô chọn ngoại hình (dùng trong màn chào và khi sửa nhân vật) */
+function charForm(pc) {
+  pc = Object.assign({ name: '', g: 'nam', skin: 1, outfit: 0, hat: 1 }, pc || {});
+  const opt = (k, v, inner, on) => `<button type="button" class="cf-o ${on ? 'on' : ''}" data-cf="${k}" data-v="${v}">${inner}</button>`;
+  return `<div class="charform" data-g="${pc.g}" data-skin="${pc.skin}" data-outfit="${pc.outfit}" data-hat="${pc.hat}">
+    <div class="cf-av">${avatarSVG(pc, 72)}</div>
+    <div class="cf-f"><label class="small">Tên nhân vật<input id="cfName" maxlength="18" placeholder="Lữ khách" value="${esc(pc.name)}"></label>
+      <div class="cf-r">${Object.entries(GENDERS).map(([k, v]) => opt('g', k, v, pc.g === k)).join('')}</div>
+      <div class="cf-r">${SKINS.map((c, i) => opt('skin', i, `<i style="background:${c}"></i>`, pc.skin === i)).join('')}<span class="cf-sep"></span>${opt('hat', 1, 'Nón lá', pc.hat !== 0)}${opt('hat', 0, 'Đầu trần', pc.hat === 0)}</div>
+      <div class="cf-r">${OUTFITS.map((o, i) => opt('outfit', i, `<i style="background:${o[1]};border-color:${o[2]}" title="${o[0]}"></i>`, pc.outfit === i)).join('')}</div></div></div>`;
+}
+function readCharForm(root) {
+  const f = root && root.querySelector('.charform'); if (!f) return null;
+  const name = (f.querySelector('#cfName').value || '').trim().slice(0, 18) || 'Lữ khách';
+  return { name, g: f.dataset.g, skin: +f.dataset.skin, outfit: +f.dataset.outfit, hat: +f.dataset.hat };
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-cf]'); if (!b) return;
+  const f = b.closest('.charform'); f.dataset[b.dataset.cf] = b.dataset.v;
+  f.querySelectorAll(`[data-cf="${b.dataset.cf}"]`).forEach(x => x.classList.toggle('on', x === b));
+  f.querySelector('.cf-av').innerHTML = avatarSVG({ g: f.dataset.g, skin: +f.dataset.skin, outfit: +f.dataset.outfit, hat: +f.dataset.hat }, 72);
+});
+function editChar() {
+  sheet(`<h2>Nhân vật của bạn</h2>${charForm(S.pc)}<button class="btn red big" id="cfSave" style="margin-top:12px">Lưu nhân vật</button>`, (s, close) => {
+    s.querySelector('#cfSave').onclick = () => { S.pc = readCharForm(s); save(); applyLook(); renderLife(); SFX.tap(); close(); };
+  });
+}
+
+/* --- Màn Cuộc sống --- */
+const bar = (v, m, cls) => `<div class="lbar ${cls}"><i style="width:${Math.round(100 * Math.max(0, Math.min(1, v / m)))}%"></i></div>`;
+let lifeTab = 'now';
+function renderLife() {
+  const el = $('#v-life'); if (!el) return;
+  const p = here(), pc = S.pc || {}, lv = lvOf(S.xp), x0 = xpAt(lv), x1 = xpAt(lv + 1);
+  const head = `<div class="lifehead"><div class="lh-av" data-act="editchar">${avatarSVG(pc, 64)}</div><div class="lh-t"><h2>${esc(pc.name || 'Lữ khách')} <span class="lv">Cấp ${lv}</span></h2>
+      <div class="small">${esc(GENDERS[pc.g] || 'Nam')} · ${OUTFITS[pc.outfit || 0][0]} · ${fmtClock(S.clock)}</div>
+      <div class="lstats"><span>❤️ ${S.hp}</span>${bar(S.hp, 100, 'hp')}<span>⚡ ${S.en}/${enMax()}</span>${bar(S.en, enMax(), 'en')}<span>⭐ ${S.xp - x0}/${x1 - x0}</span>${bar(S.xp - x0, x1 - x0, 'xp')}</div>
+      ${hungry() ? '<div class="small warn">🍚 Bạn đang đói — ăn gì đó trước khi làm việc nặng.</div>' : ''}</div></div>
+    <div class="ltabs">${[['now', '📍 Tại đây'], ['quest', `📜 Nhiệm vụ${qReady() ? ` <b class="dot">${qReady()}</b>` : ''}`], ['plan', '🗺️ Kế hoạch']].map(([k, n]) => `<button class="${lifeTab === k ? 'on' : ''}" data-act="ltab" data-v="${k}">${n}</button>`).join('')}</div>`;
+  let body = '';
+  if (lifeTab === 'now') {
+    const f = FOODS[oprov(p)], isLm = !!p.area;
+    body = `<div class="box"><h4>💼 Việc làm tại ${esc(p.short || p.name)}</h4>${isLm ? jobsAt(p).map(j => { const why = jobBlock(p, j), pay = payOf(p, j); return `<div class="job ${why ? 'no' : ''}"><span class="je">${j.e}</span><div><b>${esc(j.n)}</b> <i class="df">${'●'.repeat(j.df)}${'○'.repeat(3 - j.df)}</i><div class="small">${esc(j.d)}</div><div class="small">⏱ ${fmtDur(j.h)} · ⚡ −${j.en} · +${j.xp} XP${j.lv ? ` · cấp ${j.lv}+` : ''}</div>${why ? `<div class="small why">${esc(why)}</div>` : ''}</div><button class="btn ${why ? 'ghost' : 'red'}" data-act="job" data-v="${j.id}" ${why ? 'disabled' : ''}>${pay === 0 ? '—' : pay} Xu</button></div>`; }).join('') : '<p class="small">Hãy đến một địa danh để tìm việc. Mỗi việc làm được một lần mỗi ngày ở mỗi nơi.</p>'}</div>
+      <div class="box"><h4>🍲 Ăn uống</h4><div class="job"><span class="je">🍚</span><div><b>Cơm bình dân</b><div class="small">No bụng · ⚡ +12 · ❤️ +3</div></div><button class="btn red" data-act="eat" data-v="com">10 Xu</button></div>
+        ${isLm && f ? `<div class="job"><span class="je">😋</span><div><b>${esc(f[0])}</b> <i class="df">đặc sản ${esc(oprov(p))}</i><div class="small">⚡ +25 · ❤️ +8${(S.food || {})[oprov(p)] ? ' · đã có trong sổ ẩm thực' : ' · món mới: +15 XP'}</div></div><button class="btn red" data-act="eat" data-v="spec">${f[1]} Xu</button></div>` : ''}</div>
+      <div class="box"><h4>🛏️ Nghỉ ngơi qua đêm</h4>${staysAt(p).map(o => `<div class="job"><span class="je">${o.e}</span><div><b>${o.n}</b><div class="small">${o.d} · ⚡ ${o.en ? '+' + o.en : 'đầy'} · ❤️ ${o.hp > 0 ? '+' : ''}${o.hp}</div></div><button class="btn ${S.coins < o.c ? 'ghost' : 'red'}" data-act="sleep" data-v="${o.id}" ${S.coins < o.c ? 'disabled' : ''}>${o.c ? o.c + ' Xu' : 'Miễn phí'}</button></div>`).join('')}</div>
+      <div class="box"><h4>🔎 Khám phá quanh đây</h4><p class="small">Đi dạo 2 giờ (⚡ −20): gặp người dân, sự kiện nhỏ, và có thể tìm ra địa điểm bí mật khi đủ cấp.</p><button class="btn gold" data-act="explore" ${isLm ? '' : 'disabled'}>🔎 Đi dạo khám phá</button>
+        ${Object.keys(S.sec || {}).length ? `<div class="secs">${SECRETS.filter(s => (S.sec || {})[s.id]).map(s => `<span title="${esc(s.d)}">🗝️ ${esc(s.n)}</span>`).join('')}</div>` : ''}</div>`;
+  } else if (lifeTab === 'quest') {
+    const q = dq(), qc = S.qc || {}, prov = p.province;
+    const row = (name, desc, v, g, r, id, done, claimed) => `<div class="quest ${claimed ? 'cl' : ''}"><div><b>${esc(name)}</b><div class="small">${esc(desc)}</div>${bar(Math.min(v, g), g, 'xp')}<div class="small">${Math.min(v, g).toLocaleString('vi-VN')}/${g.toLocaleString('vi-VN')} · thưởng ${r[0]} Xu${r[1] ? ` + ${r[1]} XP` : ''}</div></div>${claimed ? '<span class="chip">✓</span>' : `<button class="btn ${done ? 'red' : 'ghost'}" data-act="claimq" data-v="${id}" ${done ? '' : 'disabled'}>Nhận</button>`}</div>`;
+    body = `<div class="box"><h4>${QCAT.daily} · ngày ${q.d}</h4>${q.k.map(k => { const D = DQ_POOL[k], v = q.c[k] || 0; return row(D.n, 'Làm mới mỗi ngày trong game', v, D.g, [D.r, 20], 'dq:' + k, v >= D.g, q.ok[k]); }).join('')}</div>`;
+    if (prov && p.area) { const L = locQuest(prov); body += `<div class="box"><h4>${QCAT.loc} · ${esc(prov)}</h4><div class="quest ${qc[L.id] ? 'cl' : ''}"><div><b>${esc(L.n)}</b>${L.steps.map(s => `<div class="small">${s[1] >= s[2] ? '✅' : '⬜'} ${esc(s[0])} (${s[1]}/${s[2]})</div>`).join('')}<div class="small">thưởng ${L.r[0]} Xu + ${L.r[1]} XP</div></div>${qc[L.id] ? '<span class="chip">✓</span>' : `<button class="btn ${L.done ? 'red' : 'ghost'}" data-act="claimq" data-v="${esc(L.id)}" ${L.done ? '' : 'disabled'}>Nhận</button>`}</div></div>`; }
+    ['exp', 'cul', 'food', 'trans', 'sec', 'ach'].forEach(c => { body += `<div class="box"><h4>${QCAT[c]}</h4>${QUESTS.filter(x => x.c === c).map(x => { const v = x.p(); return row(x.n, x.d, v, x.g, x.r, x.id, v >= x.g, qc[x.id]); }).join('')}</div>`; });
+    const fk = Object.entries(S.food || {}); if (fk.length) body += `<div class="box"><h4>📖 Sổ ẩm thực (${fk.length})</h4><div class="secs">${fk.map(([pv, dsh]) => `<span>${esc(dsh)} · ${esc(pv)}</span>`).join('')}</div></div>`;
+  } else {
+    const P = planSummary(), from = (P.L.length ? P.L[P.L.length - 1].to : here());
+    const cand = LANDMARKS.filter(l => l.id !== from.id && !(S.plan || []).includes(l.id)).map(l => [l, kmTo(from, l)]).sort((a, b) => a[1] - b[1]).slice(0, 40);
+    body = `<div class="box"><h4>🗺️ Lịch trình của bạn</h4>${P.L.length ? P.L.map((l, i) => `<div class="leg"><span class="ln">${i + 1}</span><div><b>${esc(l.from.short || l.from.name)} → ${esc(l.to.short)}</b><div class="small">${MODES[l.o.m].e} ${esc(l.o.label)} · ${fmtKm(l.o.km)} · ${fmtDur(l.o.h)} · ⚡ −${l.en}${l.fee ? ` · vé ${l.fee} Xu` : ''}</div></div><span class="chip">${l.o.cost + l.fee} Xu</span><button class="iconbtn sm" data-act="planrm" data-v="${l.id}" aria-label="Bỏ chặng">✕</button></div>`).join('')
+      : '<p class="small">Chưa có chặng nào. Thêm điểm đến bên dưới để ước tính chi phí, thời gian và sức lực trước khi khởi hành.</p>'}
+      ${P.L.length ? `<div class="plansum"><div><b>${P.total.toLocaleString('vi-VN')} Xu</b><span>tổng dự kiến</span></div><div><b>${fmtDur(P.h)}</b><span>trên đường</span></div><div><b>${P.nights}</b><span>đêm nghỉ (~${P.lodge} Xu)</span></div></div>
+        <p class="small ${S.coins >= P.total ? 'okc' : 'warn'}">${S.coins >= P.total ? `✅ Đủ ngân sách — còn dư ${S.coins - P.total} Xu.` : `⚠️ Thiếu ${P.total - S.coins} Xu — hãy làm thêm việc hoặc bỏ bớt chặng.`} Ước tính theo phương tiện rẻ nhất, gồm vé xe, ăn dọc đường, vé tham quan và chỗ ngủ bình dân.</p>
+        <div class="row"><button class="btn ghost" data-act="planclr">Xóa lịch trình</button><button class="btn red" data-act="pin" data-fly="1" data-id="${P.L[0].id}">Đi chặng 1 ➜</button></div>` : ''}</div>
+      <div class="box"><h4>＋ Thêm điểm đến (gần ${esc(from.short || from.name)} nhất)</h4><select id="planAdd"><option value="">Chọn địa danh…</option>${cand.map(([l, k]) => `<option value="${l.id}">${esc(l.short)} · ${esc(l.province)} · ${fmtKm(k)}${S.done[l.id] ? ' ✓' : ''}</option>`).join('')}</select></div>`;
+  }
+  el.innerHTML = `<div class="lifev">${head}${body}</div>`;
+  const sel = el.querySelector('#planAdd'); if (sel) sel.onchange = () => { if (sel.value) { S.plan = (S.plan || []).concat(sel.value).slice(0, 12); save(); SFX.tap(); renderLife(); } };
+}
+function lifeAct(act, el) {
+  const v = el.dataset.v;
+  switch (act) {
+    case 'ltab': lifeTab = v; SFX.tap(); renderLife(); return true;
+    case 'job': doJob(v); return true;
+    case 'eat': eat(v); return true;
+    case 'sleep': sleep(v); return true;
+    case 'explore': explore(); return true;
+    case 'claimq': claimQ(v); return true;
+    case 'editchar': editChar(); return true;
+    case 'planrm': S.plan = (S.plan || []).filter(x => x !== v); save(); renderLife(); return true;
+    case 'planclr': S.plan = []; save(); renderLife(); return true;
+    case 'planadd': if (!(S.plan || []).includes(el.dataset.id)) { S.plan = (S.plan || []).concat(el.dataset.id).slice(0, 12); save(); toast(`🗺️ Đã thêm ${byId(el.dataset.id).short} vào kế hoạch (tab Cuộc sống)`); } return true;
+  }
+  return false;
+}
+
 /* --- Màn Hộ chiếu --- */
 function renderPassport() {
   const done = Object.keys(S.done).length, total = Object.values(S.done).reduce((s, d) => s + d.best, 0);
@@ -4474,7 +4932,7 @@ function renderDetail(id) {
   const l = byId(id), d = S.done[id], h = S.hints[id] || 0, here = id === S.at;
   let go;
   if (here) go = `<button class="btn red big" data-act="opencam" data-id="${id}">${IC.cam} Mở máy ảnh</button>
-    <p class="small" style="text-align:center;margin-top:10px">${ph3() ? 'Đi bộ quanh địa danh, tìm đúng chỗ đứng và hướng nhìn như ảnh mẫu' : 'Kéo và phóng to khung ngắm cho khớp ảnh mẫu'} · đạt ${PASS}% nhận ${l.rewardCoins} Xu${d ? ' (đã nhận)' : ''} · ★★ từ 85% · ★★★ từ 95%</p>`;
+    <p class="small" style="text-align:center;margin-top:10px">${ph3() ? 'Đi bộ quanh địa danh, tìm đúng chỗ đứng và hướng nhìn như ảnh mẫu' : 'Kéo và phóng to khung ngắm cho khớp ảnh mẫu'} ${feeOf(id) ? ` · vé ${feeOf(id)} Xu${tkPaid(id) ? ' (đã mua)' : ''}` : ''} · đạt ${PASS}% nhận ${l.rewardCoins} Xu${d ? ' (đã nhận)' : ''} · ★★ từ 85% · ★★★ từ 95%</p>`;
   else { const opts = tripOptions(here(), l), t = cheapest(opts); go = `<div class="box"><b>Bạn chưa ở đây.</b><div class="small">Cách vị trí hiện tại ${fmtKm(kmTo(here(), l))} · ${opts.map(o => MODES[o.m].e).join(' ')} · rẻ nhất ${t.cost} Xu (${MODES[t.m].n.toLowerCase()})</div></div>
     <button class="btn red big" data-act="pin" data-id="${id}">Lên đường tới ${esc(l.short)}</button>`; }
   $('#v-detail').innerHTML = `
@@ -4487,6 +4945,7 @@ function renderDetail(id) {
       ${h >= 2 ? `<div class="hint" style="margin-top:8px"><p>${esc(l.hintDetail)}</p></div>` : `<button class="btn ghost" style="margin-top:10px" data-act="hint2" data-id="${id}">Gợi ý chi tiết · ${HINT_COST} Xu</button>`}
     </div>
     ${d ? `<div class="fact"><b>Sự thật thú vị</b>${esc(l.fact)}</div>` : ''}
+    ${assetBlock(id)}
     <div class="box trip"><h4>🧳 Cẩm nang nếu đi thật</h4>
       <p><b>Địa chỉ:</b> ${esc(l.province)}${l.oldProvince !== l.province ? ` (trước 1/7/2025 thuộc tỉnh ${esc(l.oldProvince)})` : ''} · ${LANDMARKS.filter(x => x.province === l.province).length} điểm đến trong tỉnh</p>
       ${l.bestTime ? `<p><b>Nên đi:</b> ${esc(l.bestTime)}</p>` : ''}
@@ -4625,7 +5084,8 @@ function renderScore(id, s, cv) {
     const now = Date.now(), thumb = mk(300, 400); drawCover(thumb.getContext('2d'), cv, 300, 400);
     const record = !prev || s.total > prev.best;
     const bonus = Math.max(0, st - Math.max(1, oldSt)) * 25; // thưởng thêm mỗi sao mới
-    if (first) { S.coins += l.rewardCoins + bonus; rewardHTML = `<span class="reward">${IC.coin} +${l.rewardCoins + bonus} Xu</span>`; }
+    dqAdd('photo'); const pxp = first ? 40 + st * 10 : st > oldSt ? 15 : 0, lvUp = pxp ? gainXP(pxp) : 0;
+    if (first) { S.coins += l.rewardCoins + bonus; rewardHTML = `<span class="reward">${IC.coin} +${l.rewardCoins + bonus} Xu · +${pxp} XP${lvUp ? ` · lên cấp ${lvUp}!` : ''}</span>`; }
     else { S.coins += bonus; rewardHTML = record ? `<span class="reward">Kỷ lục mới! ${prev.best}% → ${s.total}%${bonus ? ` · +${bonus} Xu` : ''}</span>` : `<span class="reward" style="background:var(--soft);color:var(--ink)">Kỷ lục vẫn là ${prev.best}%</span>`; }
     if (record) S.done[id] = { best: s.total, date: now, photo: thumb.toDataURL('image/jpeg', .72), stars: Math.max(st, oldSt) };
     newBadges = checkBadges();
@@ -4728,8 +5188,10 @@ function confetti() {
 document.addEventListener('click', async e => {
   const el = e.target.closest('[data-act]'); if (!el) return;
   const act = el.dataset.act, id = el.dataset.id;
+  if (act === 'gpsstart' || act === 'pickstart') { const pc = readCharForm(el.closest('.sheet')); if (pc) { S.pc = pc; applyLook(); } }
+  if (lifeAct(act, el)) return;
   switch (act) {
-    case 'tab': SFX.tap(); if (el.dataset.v === 'passport') renderPassport(); else renderHome(); show(el.dataset.v); break;
+    case 'tab': SFX.tap(); if (el.dataset.v === 'passport') renderPassport(); else if (el.dataset.v === 'life') renderLife(); else renderHome(); show(el.dataset.v); break;
     case 'detail': SFX.tap(); curId = id; renderDetail(id); show('detail'); break;
     case 'drive': if (!MAPS.busy) { SFX.tap(); setTimeout(() => driveSheet(id), document.querySelector('.scrim') ? 320 : 0); } break;
     case 'dgo': driveStart(el.dataset.m, DRV.pendWp); break;
@@ -4759,7 +5221,7 @@ document.addEventListener('click', async e => {
     case 'hint2':
       if (S.coins < HINT_COST) { SFX.fail(); toast(`Cần ${HINT_COST} Xu cho gợi ý chi tiết`); break; }
       S.coins -= HINT_COST; S.hints[id] = 2; save(); SFX.coin(); renderHeader(true); renderDetail(id); break;
-    case 'opencam': if (id !== S.at) { toast('Hãy lên đường tới đây trước đã'); break; } SFX.tap(); openCam(id); break;
+    case 'opencam': if (id !== S.at) { toast('Hãy lên đường tới đây trước đã'); break; } SFX.tap(); needTicket(id, () => openCam(id)); break;
     case 'closecam': closeCam(); break;
     case 'grid': $('#gridov').classList.toggle('off'); break;
     case 'vreset': if (CAM.m3) cam3Reset(); else { CAM.v = { x: 0, y: 0, w: WW }; camClamp(); } break;
@@ -4777,7 +5239,8 @@ $('#opac').addEventListener('input', applyOpacity);
 addEventListener('resize', () => { if ($('#cam').classList.contains('on')) sizeVF(); applyVB(); });
 
 function welcome() {
-  sheet(`<div class="welcome"><h2>Chào nhà săn ảnh!</h2><p class="sub">Hành trình xuyên Việt ngay trên bản đồ: chọn điểm đến, chọn phương tiện, đến nơi thì căn máy ảnh cho khớp khung ảnh mẫu. Bạn có ${START_COINS} Xu để bắt đầu.</p>
+  sheet(`<div class="welcome"><h2>Vietnam Adventure</h2><p class="sub">Sống một chuyến xuyên Việt: bạn chỉ có ${START_COINS} Xu. Đi làm kiếm tiền, ăn ngủ, lên kế hoạch, rồi đi khắp đất nước, khám phá văn hóa, ẩm thực và chụp ảnh các địa danh.</p>
+    <h3 style="margin:4px 0 8px">1 · Tạo nhân vật</h3>${charForm(S.pc)}<h3 style="margin:14px 0 8px">2 · Chọn điểm xuất phát</h3>
     <button class="opt" data-close data-act="gpsstart"><i style="background:var(--red)">${IC.pin}</i><div><b>Xuất phát từ vị trí của tôi</b><span>Dùng GPS một lần để đặt nhân vật đúng nơi bạn đang đứng. Vị trí chỉ lưu gần đúng (khoảng 1 km) trên máy bạn.</span></div></button>
     <button class="opt" data-close data-act="pickstart"><i style="background:var(--jade)">🗺️</i><div><b>Tự chọn điểm xuất phát</b><span>Bắt đầu tại một trong 112 địa danh, ví dụ Hồ Gươm hay chợ nổi Cái Răng.</span></div></button>
     <p class="small" style="margin:6px 2px 0">Đi lại bằng 🚶 đi bộ, 🚲 xe đạp, 🛵 xe máy, 🚗 ô tô, 🚌 xe khách, 🚆 tàu hỏa, ✈️ máy bay hay ⛴️ tàu cao tốc — mỗi chuyến tốn vé và tiền ăn ở theo số giờ trên đường. Đạt ${PASS}% độ khớp nhận xu và tem hộ chiếu.</p></div>`);
@@ -4789,7 +5252,7 @@ function welcome() {
 function start(hotData) {
   load(hotData);
   if (REL && navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
-  shownCoins = S.coins; renderHeader(false); renderHome(); renderPassport();
+  shownCoins = S.coins; renderHeader(false); renderHome(); renderPassport(); applyLook(); loadAssets();
   requestAnimationFrame(() => { const l = here(); centerOn(MX(l.lng), focusY(MY(l.lat), 400), 400); });
   new ResizeObserver(() => applyVB()).observe($('#v-home'));
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { Object.keys(stampCache).forEach(k => delete stampCache[k]); renderHome(); renderPassport(); });

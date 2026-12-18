@@ -14,9 +14,9 @@ STATIC = os.path.join(ROOT, 'static')
 VERSION = open(os.path.join(ROOT, 'VERSION')).read().strip()
 SITE_URL = os.environ.get('SITE_URL', '').rstrip('/')
 
-TITLE = 'Săn Ảnh Xuyên Việt'
-DESC = ('Game du lịch ảo xuyên Việt: đi trên bản đồ qua 112 địa danh trên 34 tỉnh, thành, '
-        'căn máy ảnh trong game khớp khung ảnh mẫu để nhận xu và tem hộ chiếu. Chơi được ngoại tuyến.')
+TITLE = 'Vietnam Adventure · Săn Ảnh Xuyên Việt'
+DESC = ('Game mô phỏng du lịch xuyên Việt: tạo nhân vật, đi làm kiếm tiền, ăn ở, lên kế hoạch chuyến đi '
+        'và chụp ảnh 112 địa danh trên 34 tỉnh, thành. Chơi được ngoại tuyến.')
 
 
 def fail(msg):
