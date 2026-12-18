@@ -113,15 +113,17 @@ manifest = {
 }
 json.dump(manifest, open(os.path.join(DIST, 'manifest.webmanifest'), 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
 
-precache = ['./', 'index.html', 'manifest.webmanifest'] + [f for f in static_files if f != 'og-image.png']
+# đường chi tiết (roads/t*.bin) chỉ tải khi người chơi tới gần, lưu vào bộ nhớ đệm riêng
+ROADS_VER = hashlib.sha256(b''.join(open(os.path.join(STATIC, f), 'rb').read() for f in static_files if f.startswith('roads/t'))).hexdigest()[:8]
+precache = ['./', 'index.html', 'manifest.webmanifest'] + [f for f in static_files if f != 'og-image.png' and not re.match(r'roads/t-?\d+_-?\d+\.bin$', f)]
 sw = f'''/* Săn Ảnh Xuyên Việt service worker · v{VERSION} · build {BUILD} */
-const CACHE = 'saxv-{BUILD}';
+const CACHE = 'saxv-{BUILD}', ROADS = 'saxv-roads-{ROADS_VER}';
 const ASSETS = {json.dumps(precache, ensure_ascii=False)};
 self.addEventListener('install', e => {{
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
 }});
 self.addEventListener('activate', e => {{
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('saxv-') && k !== CACHE).map(k => caches.delete(k))))
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('saxv-') && k !== CACHE && k !== ROADS).map(k => caches.delete(k))))
     .then(() => self.clients.claim()));
 }});
 self.addEventListener('fetch', e => {{
@@ -131,6 +133,10 @@ self.addEventListener('fetch', e => {{
     // Trang: ưu tiên mạng để nhận bản mới, mất mạng thì dùng bản đã lưu
     e.respondWith(fetch(req).then(r => {{ const cp = r.clone(); caches.open(CACHE).then(c => c.put('index.html', cp)); return r; }})
       .catch(() => caches.match(req, {{ ignoreSearch: true }}).then(r => r || caches.match('index.html'))));
+    return;
+  }}
+  if (/\\/roads\\/t-?\\d+_-?\\d+\\.bin$/.test(req.url)) {{
+    e.respondWith(caches.open(ROADS).then(c => c.match(req).then(r => r || fetch(req).then(res => {{ if (res.ok) c.put(req, res.clone()); return res; }}))));
     return;
   }}
   e.respondWith(caches.match(req, {{ ignoreSearch: true }}).then(r => r || fetch(req).then(res => {{
