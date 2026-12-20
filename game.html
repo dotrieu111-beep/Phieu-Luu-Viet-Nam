@@ -477,6 +477,22 @@ nav button{flex-direction:column;gap:1px;font-size:13px;min-height:54px}
 .realph{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.realph figure{margin:0}.realph img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px}.realph figcaption{font-size:11px;color:var(--mute)}
 .simnote{background:var(--soft);border-radius:12px;padding:8px 10px;margin:12px 0}
 #me.nohat path[fill="url(#chHat)"],#me.nohat path[stroke="#b8913f"]{display:none}
+
+/* ---- Tài khoản ---- */
+body.authon #app{visibility:hidden}
+#auth{position:fixed;inset:0;z-index:50;overflow-y:auto;background:radial-gradient(120% 80% at 50% 0%,#1f4a40 0%,#0d2420 55%,#081613 100%);color:#f3ead8;display:flex;justify-content:center;padding:calc(28px + env(safe-area-inset-top)) 18px 30px}
+.authc{width:100%;max-width:420px}.authlogo{font-size:44px;text-align:center}#auth h1{text-align:center;margin:4px 0 0;font-size:30px;letter-spacing:.5px;color:#fff}
+.authsub{text-align:center;margin:2px 0 18px;color:#bcd6cc}.authtabs button:disabled{opacity:.45}
+#authForm{display:grid;gap:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:16px;margin-bottom:12px}
+#auth label.small{display:grid;gap:4px;color:#cfe3da}#auth label.small:focus-within,.sheet label.small:focus-within,.authchk:focus-within{outline:0}#auth input[type=password],#auth input:not([type]),.codein,.codebox{width:100%;min-height:46px;border-radius:12px;border:1px solid rgba(127,127,127,.4);background:var(--card);color:var(--ink);padding:9px 11px;font:inherit;font-size:16px}
+.codebox{font-family:ui-monospace,monospace;font-size:12px;word-break:break-all;resize:vertical}
+.authchk{display:flex;gap:8px;align-items:center;font-size:14px;color:#dfeee8}.authchk input{width:20px;height:20px;accent-color:#2fa58a}
+.authmsg{background:#fbe3dc;color:#8f1a20;border-radius:12px;padding:9px 12px;font-weight:700;margin:0 0 10px}
+.authnote{color:#9fbdb2;text-align:center}.authusers{display:grid;gap:8px}
+.authu input{position:absolute;opacity:0}.authu span{display:grid;grid-template-columns:40px 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;border:2px solid rgba(255,255,255,.15);border-radius:14px;padding:8px 10px;cursor:pointer}
+.authu span svg{grid-row:span 2}.authu b{color:#fff}.authu i{font-style:normal;font-size:13px;color:#bcd6cc}.authu input:checked+span{border-color:var(--gold);background:rgba(244,180,26,.12)}
+.accrow{display:flex;gap:12px;align-items:center;margin-bottom:10px}.accbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}.accbtns .btn{font-size:14px;min-height:42px}
+.linkbtn{border:0;background:none;color:var(--mute);text-decoration:underline;font-size:13px;margin-top:10px;width:100%}
 </style>
 </head>
 <body>
@@ -2764,20 +2780,21 @@ const defState = () => ({ coins: START_COINS, at: 'hoan-kiem', home: null, km: 0
 let S = defState(), lsOK = true;
 function load(hotData) {
   let raw = null;
-  try { raw = localStorage.getItem(KEY); } catch (e) { lsOK = false; }
+  try { raw = localStorage.getItem(UID ? skeyOf(UID) : KEY); } catch (e) { lsOK = false; }
   let d = null; try { d = raw ? JSON.parse(raw) : null; } catch (e) { d = null; }
   if (!d && hotData && hotData.s) d = hotData.s;
   const old = d && d.v !== 3; // bản cũ (GPS) → lối chơi bản đồ, giữ xu và tem, xem lại hướng dẫn
   S = Object.assign(defState(), d || {});
   if (!(S.at === 'home' ? S.home : /^@-?[\d.]+,-?[\d.]+$/.test(S.at) || byId(S.at))) S.at = 'hoan-kiem';
-  if (!S.pc && S.seen) S.pc = { name: 'Lữ khách', g: 'nam', skin: 1, outfit: 0, hat: 1 };
+  if (!S.pc && S.seen) S.pc = { name: (ACC.users[UID] || {}).name || 'Lữ khách', g: 'nam', skin: 1, outfit: 0, hat: 1 };
   if (old) { S.v = 3; S.seen = false; delete S.unlocked; delete S.test; if (S.coins < START_COINS) S.coins = START_COINS; }
 }
 function save() {
-  try { localStorage.setItem(KEY, JSON.stringify(S)); }
+  if (!UID) return; // chưa đăng nhập thì không ghi
+  try { localStorage.setItem(skeyOf(UID), JSON.stringify(S)); }
   catch (e) {
     // hết dung lượng: bỏ ảnh cũ nhất để vẫn giữ tiến độ
-    try { const ids = Object.keys(S.done).filter(k => S.done[k].photo); if (ids.length) { delete S.done[ids[0]].photo; localStorage.setItem(KEY, JSON.stringify(S)); } } catch (e2) { lsOK = false; }
+    try { const ids = Object.keys(S.done).filter(k => S.done[k].photo); if (ids.length) { delete S.done[ids[0]].photo; localStorage.setItem(skeyOf(UID), JSON.stringify(S)); } } catch (e2) { lsOK = false; }
   }
 }
 
@@ -4888,6 +4905,11 @@ function lifeAct(act, el) {
     case 'editchar': editChar(); return true;
     case 'planrm': S.plan = (S.plan || []).filter(x => x !== v); save(); renderLife(); return true;
     case 'planclr': S.plan = []; save(); renderLife(); return true;
+    case 'accexport': exportSheet(); return true;
+    case 'accimport': importSheet(false); return true;
+    case 'accpw': pwSheet(); return true;
+    case 'acclogout': logout(); return true;
+    case 'accdel': delSheet(); return true;
     case 'planadd': if (!(S.plan || []).includes(el.dataset.id)) { S.plan = (S.plan || []).concat(el.dataset.id).slice(0, 12); save(); toast(`🗺️ Đã thêm ${byId(el.dataset.id).short} vào kế hoạch (tab Cuộc sống)`); } return true;
   }
   return false;
@@ -4913,6 +4935,7 @@ function renderPassport() {
       return `<div class="slot"><div class="pol" data-act="postcard" data-id="${l.id}">${d.photo ? `<img src="${d.photo}" alt="Ảnh bạn chụp ${esc(l.name)}">` : thImg(l.id, esc(l.name))}<div class="cap">${esc(l.short)}</div></div><span class="sc">${d.best}%</span><img class="stamp" src="${stampURL(l.id)}" alt=""><span class="starb">${'★'.repeat(d.stars || 1)}</span></div>`;
     }).join('')}</div>`).join('')}`).join('')}
     <p class="small" style="text-align:center;margin:18px 0 8px">Chạm vào ảnh để xem và tải bưu thiếp Polaroid.${lsOK ? '' : ' Trình duyệt đang chặn bộ nhớ, tiến độ sẽ mất khi tải lại trang.'}</p>
+    ${accBox()}
     <button class="btn ghost" data-act="reset">Chơi lại từ đầu</button>
     ${REL ? `${INSTALL ? `<button class="btn jade" style="margin-top:10px" data-act="install">${IC.dl} Cài game lên màn hình chính</button>` : ''}
       <p class="small legal"><a href="privacy.html">Quyền riêng tư</a> · <a href="privacy.html#gioi-thieu">Giới thiệu</a> · Phiên bản ${esc(REL.version)}<br>Dữ liệu đường © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors</p>` : ''}`;
@@ -5240,7 +5263,7 @@ addEventListener('resize', () => { if ($('#cam').classList.contains('on')) sizeV
 
 function welcome() {
   sheet(`<div class="welcome"><h2>Vietnam Adventure</h2><p class="sub">Sống một chuyến xuyên Việt: bạn chỉ có ${START_COINS} Xu. Đi làm kiếm tiền, ăn ngủ, lên kế hoạch, rồi đi khắp đất nước, khám phá văn hóa, ẩm thực và chụp ảnh các địa danh.</p>
-    <h3 style="margin:4px 0 8px">1 · Tạo nhân vật</h3>${charForm(S.pc)}<h3 style="margin:14px 0 8px">2 · Chọn điểm xuất phát</h3>
+    <h3 style="margin:4px 0 8px">1 · Tạo nhân vật</h3>${charForm(S.pc || { name: (ACC.users[UID] || {}).name || '' })}<h3 style="margin:14px 0 8px">2 · Chọn điểm xuất phát</h3>
     <button class="opt" data-close data-act="gpsstart"><i style="background:var(--red)">${IC.pin}</i><div><b>Xuất phát từ vị trí của tôi</b><span>Dùng GPS một lần để đặt nhân vật đúng nơi bạn đang đứng. Vị trí chỉ lưu gần đúng (khoảng 1 km) trên máy bạn.</span></div></button>
     <button class="opt" data-close data-act="pickstart"><i style="background:var(--jade)">🗺️</i><div><b>Tự chọn điểm xuất phát</b><span>Bắt đầu tại một trong 112 địa danh, ví dụ Hồ Gươm hay chợ nổi Cái Răng.</span></div></button>
     <p class="small" style="margin:6px 2px 0">Đi lại bằng 🚶 đi bộ, 🚲 xe đạp, 🛵 xe máy, 🚗 ô tô, 🚌 xe khách, 🚆 tàu hỏa, ✈️ máy bay hay ⛴️ tàu cao tốc — mỗi chuyến tốn vé và tiền ăn ở theo số giờ trên đường. Đạt ${PASS}% độ khớp nhận xu và tem hộ chiếu.</p></div>`);
@@ -5249,7 +5272,177 @@ function welcome() {
 /* ============================================================
    9. KHỞI ĐỘNG
    ============================================================ */
+/* ============================================================
+   11. TÀI KHOẢN NGƯỜI CHƠI (lưu trên máy)
+   Mỗi tài khoản có tiến trình riêng; mật khẩu băm PBKDF2 có muối, chỉ để tách
+   người chơi trên cùng một máy. Không có máy chủ: chuyển máy bằng mã sao lưu.
+   ============================================================ */
+const AKEY = 'vnAdventure.accounts', SESS = 'vnAdventure.session';
+let ACC = { users: {}, cur: null, legacy: false }, UID = null;
+function accLoad() { try { const a = JSON.parse(localStorage.getItem(AKEY) || 'null'); if (a && a.users) ACC = Object.assign({ users: {}, cur: null }, a); } catch (e) { lsOK = false; } }
+function accSave() { try { localStorage.setItem(AKEY, JSON.stringify(ACC)); } catch (e) { lsOK = false; } }
+const uidOf = name => norm(name).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const skeyOf = uid => KEY + ':' + uid;
+const b64 = u8 => { let s = ''; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s); };
+const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+async function pwHash(pw, salt) {
+  const enc = new TextEncoder();
+  if (window.crypto && crypto.subtle) {
+    try {
+      const k = await crypto.subtle.importKey('raw', enc.encode(pw), 'PBKDF2', false, ['deriveBits']);
+      const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: enc.encode(salt), iterations: 120000 }, k, 256);
+      return 'p2:' + b64(new Uint8Array(bits));
+    } catch (e) {}
+  }
+  let h = 2166136261 >>> 0; const s = salt + ':' + pw; // dự phòng khi trình duyệt không có Web Crypto
+  for (let r = 0; r < 4000; r++) for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i) ^ r, 16777619) >>> 0;
+  return 'f1:' + h.toString(36);
+}
+const legacyRaw = () => { try { return localStorage.getItem(KEY); } catch (e) { return null; } };
+const legacyFree = () => { const r = legacyRaw(); if (!r || ACC.legacy) return false; try { const d = JSON.parse(r); return !!(d && (d.seen || Object.keys(d.done || {}).length)); } catch (e) { return false; } };
+const accSummary = uid => { try { const d = JSON.parse(localStorage.getItem(skeyOf(uid)) || 'null'); return d ? { lv: lvOf(d.xp), done: Object.keys(d.done || {}).length, coins: d.coins, pc: d.pc } : null; } catch (e) { return null; } };
+
+/* màn đăng nhập / đăng ký (toàn màn hình, trước khi vào game) */
+function authScreen(mode, msg) {
+  const users = Object.entries(ACC.users).sort((a, b) => (b[1].last || 0) - (a[1].last || 0));
+  mode = mode || (users.length ? 'login' : 'reg');
+  let el = $('#auth'); if (!el) { el = document.createElement('div'); el.id = 'auth'; document.body.appendChild(el); }
+  const sel = users.length ? users[0][0] : '';
+  el.innerHTML = `<div class="authc"><div class="authlogo">🇻🇳</div><h1>Vietnam Adventure</h1><p class="authsub">Săn Ảnh Xuyên Việt · mô phỏng du lịch</p>
+    <div class="ltabs authtabs"><button class="${mode === 'login' ? 'on' : ''}" data-auth="login" ${users.length ? '' : 'disabled'}>Đăng nhập</button><button class="${mode === 'reg' ? 'on' : ''}" data-auth="reg">Đăng ký</button></div>
+    ${msg ? `<p class="authmsg">${esc(msg)}</p>` : ''}
+    <form id="authForm" autocomplete="on">${mode === 'login' ? `
+      <div class="authusers">${users.map(([u, a]) => { const s = accSummary(u); return `<label class="authu"><input type="radio" name="u" value="${esc(u)}" ${u === sel ? 'checked' : ''}><span>${avatarSVG(s && s.pc, 40)}<b>${esc(a.name)}</b><i>${s ? `Cấp ${s.lv} · ${s.done} tem · ${s.coins} Xu` : 'Chưa chơi'}</i></span></label>`; }).join('')}</div>
+      <label class="small">Mật khẩu<input id="aPw" type="password" autocomplete="current-password" required minlength="4"></label>` : `
+      <label class="small">Tên đăng nhập<input id="aName" autocomplete="username" required minlength="3" maxlength="18" placeholder="ví dụ: minhanh"></label>
+      <label class="small">Mật khẩu (ít nhất 4 ký tự)<input id="aPw" type="password" autocomplete="new-password" required minlength="4"></label>
+      <label class="small">Nhập lại mật khẩu<input id="aPw2" type="password" autocomplete="new-password" required minlength="4"></label>
+      ${legacyFree() ? '<label class="authchk"><input type="checkbox" id="aLegacy" checked> Giữ tiến trình đang chơi dở trên máy này cho tài khoản mới</label>' : ''}`}
+      <label class="authchk"><input type="checkbox" id="aRem" checked> Ghi nhớ đăng nhập trên máy này</label>
+      <button class="btn red big" type="submit">${mode === 'login' ? 'Đăng nhập' : 'Tạo tài khoản và chơi'}</button></form>
+    <p class="small authnote">Tài khoản và tiến trình được lưu ngay trên máy này, không gửi lên máy chủ. Muốn chơi tiếp ở máy khác, dùng “Mã sao lưu” trong tab Hộ chiếu.</p>
+    <button class="btn ghost" type="button" data-auth="import">📥 Khôi phục từ mã sao lưu</button></div>`;
+  el.querySelectorAll('[data-auth]').forEach(b => b.onclick = () => b.dataset.auth === 'import' ? importSheet(true) : authScreen(b.dataset.auth));
+  el.querySelector('#authForm').onsubmit = async e => {
+    e.preventDefault();
+    const pw = el.querySelector('#aPw').value, rem = el.querySelector('#aRem').checked, btn = el.querySelector('[type=submit]');
+    btn.disabled = true;
+    try {
+      if (mode === 'reg') {
+        const name = el.querySelector('#aName').value.trim(), uid = uidOf(name);
+        if (uid.length < 3) return authScreen('reg', 'Tên đăng nhập cần ít nhất 3 chữ cái hoặc số.');
+        if (ACC.users[uid]) return authScreen('reg', 'Tên này đã có trên máy. Hãy chọn tên khác hoặc đăng nhập.');
+        if (pw !== el.querySelector('#aPw2').value) return authScreen('reg', 'Hai lần nhập mật khẩu không giống nhau.');
+        const salt = b64(crypto.getRandomValues ? crypto.getRandomValues(new Uint8Array(12)) : new TextEncoder().encode(String(Math.random())));
+        ACC.users[uid] = { name, salt, hash: await pwHash(pw, salt), created: Date.now() };
+        const lg = el.querySelector('#aLegacy');
+        if (lg && lg.checked) { try { localStorage.setItem(skeyOf(uid), legacyRaw()); } catch (err) {} ACC.legacy = true; }
+        enter(uid, rem);
+      } else {
+        const r = el.querySelector('input[name=u]:checked'), uid = r && r.value, a = uid && ACC.users[uid];
+        if (!a) return authScreen('login', 'Hãy chọn tài khoản.');
+        if (await pwHash(pw, a.salt) !== a.hash) { SFX.fail(); return authScreen('login', 'Sai mật khẩu.'); }
+        enter(uid, rem);
+      }
+    } finally { btn.disabled = false; }
+  };
+  setTimeout(() => { const f = el.querySelector(mode === 'login' ? '#aPw' : '#aName'); if (f && matchMedia('(pointer:fine)').matches) f.focus(); }, 50);
+}
+function enter(uid, rem) {
+  ACC.users[uid].last = Date.now(); ACC.cur = rem ? uid : null; accSave();
+  try { sessionStorage.setItem(SESS, uid); } catch (e) {}
+  location.reload();
+}
+function logout() {
+  save(); ACC.cur = null; accSave(); try { sessionStorage.removeItem(SESS); } catch (e) {}
+  location.reload();
+}
+
+/* mã sao lưu: VNA1 = nén gzip, VNA0 = không nén (trình duyệt cũ) */
+async function packSave(withPhotos) {
+  const d = withPhotos ? S : Object.assign({}, S, { done: Object.fromEntries(Object.entries(S.done).map(([k, v]) => [k, { best: v.best, date: v.date, stars: v.stars }])) });
+  const json = JSON.stringify({ app: 'vietnam-adventure', v: 1, name: ACC.users[UID] ? ACC.users[UID].name : '', at: Date.now(), s: d }), raw = new TextEncoder().encode(json);
+  if (window.CompressionStream) { try { const buf = await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer(); return 'VNA1:' + b64(new Uint8Array(buf)); } catch (e) {} }
+  return 'VNA0:' + b64(raw);
+}
+async function unpackSave(code) {
+  code = String(code || '').trim().replace(/\s+/g, '');
+  const m = /^VNA([01]):(.+)$/.exec(code); if (!m) throw new Error('Mã không đúng định dạng');
+  let bytes = unb64(m[2]);
+  if (m[1] === '1') { if (!window.DecompressionStream) throw new Error('Trình duyệt này không giải nén được mã'); bytes = new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()); }
+  const j = JSON.parse(new TextDecoder().decode(bytes)); if (!j || j.app !== 'vietnam-adventure' || !j.s) throw new Error('Mã không phải của Vietnam Adventure');
+  return j;
+}
+async function exportSheet() {
+  save(); const code = await packSave(false), name = (ACC.users[UID] || {}).name || 'nguoi-choi';
+  sheet(`<h2>Mã sao lưu</h2><p class="sub">Sao chép mã này (hoặc tải tệp) rồi dán vào máy khác ở mục “Khôi phục từ mã sao lưu”. Mã chứa toàn bộ tiến trình, trừ ảnh đã chụp. Tệp tải về thì có kèm ảnh. Hãy giữ kín mã như giữ mật khẩu.</p>
+    <textarea id="exCode" readonly rows="5" class="codebox">${code}</textarea>
+    <div class="row" style="margin-top:10px"><button class="btn jade" id="exCopy">📋 Sao chép mã</button><button class="btn ghost" id="exFile">${IC.dl} Tải tệp (kèm ảnh)</button></div>
+    <button class="btn ghost" data-close style="margin-top:10px">Đóng</button>`, s => {
+    s.querySelector('#exCopy').onclick = async () => { const t = s.querySelector('#exCode'); try { await navigator.clipboard.writeText(code); } catch (e) { t.select(); document.execCommand && document.execCommand('copy'); } toast('Đã sao chép mã sao lưu'); };
+    s.querySelector('#exFile').onclick = async () => { const full = await packSave(true), a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([full], { type: 'text/plain' })); a.download = `vietnam-adventure-${uidOf(name) || 'save'}-${new Date().toISOString().slice(0, 10)}.txt`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); };
+  });
+}
+/* fromAuth: khôi phục khi chưa đăng nhập → tạo tài khoản mới từ mã */
+function importSheet(fromAuth) {
+  sheet(`<h2>Khôi phục từ mã sao lưu</h2><p class="sub">${fromAuth ? 'Dán mã (hoặc chọn tệp) rồi đặt tên đăng nhập và mật khẩu cho máy này.' : 'Tiến trình hiện tại của tài khoản này sẽ được thay bằng tiến trình trong mã.'}</p>
+    <textarea id="imCode" rows="5" class="codebox" placeholder="VNA1:…"></textarea>
+    <label class="btn ghost" style="margin-top:8px">📄 Chọn tệp sao lưu<input type="file" id="imFile" accept=".txt,text/plain" hidden></label>
+    ${fromAuth ? `<label class="small">Tên đăng nhập<input id="imName" class="codein" maxlength="18" minlength="3" autocomplete="username"></label><label class="small">Mật khẩu (ít nhất 4 ký tự)<input id="imPw" class="codein" type="password" minlength="4" autocomplete="new-password"></label>` : ''}
+    <p class="small warn" id="imErr"></p><div class="row"><button class="btn ghost" data-close>Hủy</button><button class="btn red" id="imGo">Khôi phục</button></div>`, (s, close) => {
+    const err = m => { s.querySelector('#imErr').textContent = m; SFX.fail(); };
+    s.querySelector('#imFile').onchange = async e => { const f = e.target.files[0]; if (f) s.querySelector('#imCode').value = (await f.text()).trim(); };
+    s.querySelector('#imGo').onclick = async () => {
+      let j; try { j = await unpackSave(s.querySelector('#imCode').value); } catch (e) { return err(e.message || 'Mã không hợp lệ'); }
+      if (fromAuth) {
+        const name = (s.querySelector('#imName').value || j.name || '').trim(), uid = uidOf(name), pw = s.querySelector('#imPw').value;
+        if (uid.length < 3) return err('Tên đăng nhập cần ít nhất 3 chữ cái hoặc số.');
+        if (ACC.users[uid]) return err('Tên này đã có trên máy, hãy chọn tên khác.');
+        if (pw.length < 4) return err('Mật khẩu cần ít nhất 4 ký tự.');
+        const salt = b64(crypto.getRandomValues(new Uint8Array(12)));
+        ACC.users[uid] = { name, salt, hash: await pwHash(pw, salt), created: Date.now() };
+        try { localStorage.setItem(skeyOf(uid), JSON.stringify(j.s)); } catch (e) { return err('Bộ nhớ máy đã đầy, không lưu được.'); }
+        close(); enter(uid, true);
+      } else {
+        try { localStorage.setItem(skeyOf(UID), JSON.stringify(j.s)); } catch (e) { return err('Bộ nhớ máy đã đầy, không lưu được.'); }
+        close(); toast('Đã khôi phục tiến trình'); setTimeout(() => location.reload(), 600);
+      }
+    };
+  });
+}
+function pwSheet() {
+  sheet(`<h2>Đổi mật khẩu</h2><label class="small">Mật khẩu hiện tại<input id="pwOld" class="codein" type="password" autocomplete="current-password"></label><label class="small">Mật khẩu mới (ít nhất 4 ký tự)<input id="pwNew" class="codein" type="password" autocomplete="new-password"></label>
+    <p class="small warn" id="pwErr"></p><div class="row"><button class="btn ghost" data-close>Hủy</button><button class="btn red" id="pwGo">Lưu</button></div>`, (s, close) => {
+    s.querySelector('#pwGo').onclick = async () => {
+      const a = ACC.users[UID], o = s.querySelector('#pwOld').value, n = s.querySelector('#pwNew').value;
+      if (await pwHash(o, a.salt) !== a.hash) { s.querySelector('#pwErr').textContent = 'Mật khẩu hiện tại không đúng.'; return SFX.fail(); }
+      if (n.length < 4) { s.querySelector('#pwErr').textContent = 'Mật khẩu mới cần ít nhất 4 ký tự.'; return SFX.fail(); }
+      a.salt = b64(crypto.getRandomValues(new Uint8Array(12))); a.hash = await pwHash(n, a.salt); accSave(); close(); toast('Đã đổi mật khẩu');
+    };
+  });
+}
+function delSheet() {
+  sheet(`<h2>Xóa tài khoản này?</h2><p class="sub">Tài khoản “${esc(ACC.users[UID].name)}” và toàn bộ tiến trình sẽ bị xóa khỏi máy. Không thể hoàn tác, trừ khi bạn đã lưu mã sao lưu.</p>
+    <label class="small">Nhập mật khẩu để xác nhận<input id="delPw" class="codein" type="password"></label><p class="small warn" id="delErr"></p>
+    <div class="row"><button class="btn ghost" data-close>Hủy</button><button class="btn red" id="delGo">Xóa vĩnh viễn</button></div>`, s => {
+    s.querySelector('#delGo').onclick = async () => {
+      const a = ACC.users[UID];
+      if (await pwHash(s.querySelector('#delPw').value, a.salt) !== a.hash) { s.querySelector('#delErr').textContent = 'Sai mật khẩu.'; return SFX.fail(); }
+      try { localStorage.removeItem(skeyOf(UID)); } catch (e) {}
+      delete ACC.users[UID]; ACC.cur = null; accSave(); try { sessionStorage.removeItem(SESS); } catch (e) {} location.reload();
+    };
+  });
+}
+const accBox = () => UID && ACC.users[UID] ? `<div class="box accbox"><div class="accrow">${avatarSVG(S.pc, 44)}<div><b>${esc(ACC.users[UID].name)}</b><div class="small">Đã đăng nhập · tiến trình tự lưu trên máy này${ACC.cur === UID ? ' · ghi nhớ đăng nhập' : ''}</div></div></div>
+    <div class="accbtns"><button class="btn jade" data-act="accexport">📤 Mã sao lưu</button><button class="btn ghost" data-act="accimport">📥 Khôi phục</button><button class="btn ghost" data-act="accpw">🔑 Đổi mật khẩu</button><button class="btn ghost" data-act="acclogout">🚪 Đăng xuất / đổi người</button></div>
+    <button class="linkbtn" data-act="accdel">Xóa tài khoản này</button></div>` : '';
+
 function start(hotData) {
+  accLoad();
+  try { UID = sessionStorage.getItem(SESS) || ACC.cur; } catch (e) { UID = ACC.cur; }
+  if (!UID || !ACC.users[UID]) { UID = null; document.body.classList.add('authon'); authScreen(); return; }
+  ACC.users[UID].last = Date.now(); accSave(); try { sessionStorage.setItem(SESS, UID); } catch (e) {}
+  if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
   load(hotData);
   if (REL && navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
   shownCoins = S.coins; renderHeader(false); renderHome(); renderPassport(); applyLook(); loadAssets();
