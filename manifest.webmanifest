@@ -1,0 +1,35 @@
+{
+  "id": "./",
+  "name": "Vietnam Adventure · Săn Ảnh Xuyên Việt",
+  "short_name": "Săn Ảnh",
+  "description": "Game mô phỏng du lịch xuyên Việt: tạo nhân vật, đi làm kiếm tiền, ăn ở, lên kế hoạch chuyến đi và chụp ảnh 112 địa danh trên 34 tỉnh, thành. Chơi được ngoại tuyến.",
+  "lang": "vi",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fbf6ee",
+  "theme_color": "#c0262d",
+  "categories": [
+    "games",
+    "travel"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
